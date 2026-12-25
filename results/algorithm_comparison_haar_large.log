@@ -1,0 +1,6 @@
+# python experiments/algorithm_comparison.py haar 60 80   (regenerated 2026-12-21; seed 7, 4 frames per d)
+
+Haar frames, n = 2d: mean cost / d^{3/2} (local search started at alg = best found)
+  d     qr     dvs    lmv    alg    best   d(d+1)/d^1.5   LS gain over alg (%)
+ 60  0.810  0.784  0.724  0.696  0.688    7.875     1.11
+ 80  0.802  0.769  0.747  0.709  0.702    9.056     0.88

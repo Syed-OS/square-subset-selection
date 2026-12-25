@@ -1,0 +1,5 @@
+pi=2/3: best b=0.153892 a=0.926010 limit value=0.579557 (s=0.579557)
+m=3 v=40 S/v^2=0.58651 minN/v^2=0.60568 min/v^2=0.58651 excess/(p+r)=1.73 maxminor=1.000000
+m=4 v=121 S/v^2=0.58185 minN/v^2=0.58826 min/v^2=0.58185 excess/(p+r)=4.95 maxminor=1.000000
+m=5 v=364 S/v^2=0.58032 minN/v^2=0.58246 min/v^2=0.58032 excess/(p+r)=14.62 maxminor=nan
+m=6 v=1093 S/v^2=0.57981 minN/v^2=0.58052 min/v^2=0.57981 excess/(p+r)=43.62 maxminor=nan

@@ -1,0 +1,29 @@
+# python experiments/deim_mirror_check.py
+# 2D cases of Table SM2: test error of each selection and of its mirror image
+2D, d=10: method, mirror-invariant, test error, mirror image, ratio
+  DEIM           False 1.1464e-08 1.1469e-08 1.000
+  Q-DEIM         False 1.3265e-08 1.3338e-08 1.005
+  greedy         False 1.0255e-08 1.0229e-08 1.003
+  Q-DEIM+LS      False 8.8830e-09 8.8755e-09 1.001
+  Thm3.4 early   False 1.1954e-08 1.1962e-08 1.001
+  Thm3.4         False 1.1178e-08 1.1189e-08 1.001
+  relax.+LS      True  8.7437e-09 8.7437e-09 1.000
+  smallest for every choice of images: relax.+LS
+2D, d=20: method, mirror-invariant, test error, mirror image, ratio
+  DEIM           False 5.6219e-12 6.0521e-12 1.077
+  Q-DEIM         False 1.2648e-12 1.2991e-12 1.027
+  greedy         False 8.2862e-13 8.6729e-13 1.047
+  Q-DEIM+LS      False 9.1590e-13 9.8520e-13 1.076
+  Thm3.4 early   False 9.6226e-13 9.8644e-13 1.025
+  Thm3.4         False 9.8185e-13 1.0315e-12 1.051
+  relax.+LS      False 8.9210e-13 9.5820e-13 1.074
+  smallest for every choice of images: greedy
+2D, d=40: method, mirror-invariant, test error, mirror image, ratio
+  DEIM           False 3.8737e-18 3.9051e-18 1.008
+  Q-DEIM         False 3.3130e-18 3.3579e-18 1.014
+  greedy         False 2.2179e-18 2.1935e-18 1.011
+  Q-DEIM+LS      False 1.5931e-18 1.5905e-18 1.002
+  Thm3.4 early   False 2.3360e-18 2.3260e-18 1.004
+  Thm3.4         False 2.1163e-18 2.1398e-18 1.011
+  relax.+LS      False 1.6049e-18 1.6047e-18 1.000
+  smallest for every choice of images: Q-DEIM+LS

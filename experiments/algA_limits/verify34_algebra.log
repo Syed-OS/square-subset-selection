@@ -1,0 +1,49 @@
+large-corner contribution: OK
+k=4 form: OK
+k=4 at P=2u,R=2v: OK
+k=4 dPhi/dP: OK
+k=3 dPhi/dR: OK
+k=3 psi = Phi3(R=2v): OK
+k=3 psi rewrite: OK
+k=2d h: OK
+k=2d h(u,0): OK
+k=2d h(u,0)': OK
+k=2d h(u,3/4): OK
+k=2d case (i) bound: OK
+k=2a vertex (D=3/4,C=0): OK
+k=2a vertex (D=3/4,C=0), A=1: OK
+k=2a vertex (3/4,3/4): OK
+k=2a e,f rewrite: OK
+e^2-ef+f^2 = 3/4(e-f)^2+1/4(e+f)^2: OK
+k=2a crude (mu2=1,A=B=1): OK
+k=1 form: OK
+k=1 R<=3/4 crude: OK
+k=1 D=3/4: OK
+k=1 h2(v=0): OK
+k=1 h2(v=3/4): OK
+k=1 mu^2=1 endpoint, R=3/4+4v^2/3: OK
+12R-9 at R=3/4+4v^2/3: OK
+R<=3/4+4v^2/3 identity: OK
+S* excess: OK
+final constant: OK
+k=0 vertex values: OK
+k=3 coeff of d^2: OK
+k=3 mu=-1 at d=(v-1)/a: OK
+k=3 (15-24eps)/A <= 20 at A=3/4, eps=0: OK
+k=3 last step: OK
+k=2d dPhi/dP: OK
+k=2d dPhi/dR: OK
+k=2d case (i) at P=2: OK
+k=2a expanded form: OK
+k=2a d/dA (mu2=1): OK
+k=2a d/dA at A=1,B=3/4,C=0: OK
+k=2a case (i) constant: OK
+k=2a gamma+delta vertex: OK
+k=2a gamma*delta max: OK
+k=2a lead coeff |c|: OK
+k=2a lead coeff |d|: OK
+k=2a vertex (0,0): OK
+k=1 endpoint -sqrt3/2: OK
+k=1 mu^2=1 endpoint (paper chain): OK
+k=1 value at A=1: OK
+k=1 h2 aux identities: OK

@@ -1,0 +1,38 @@
+tau = 1.01; C_tau = d + tau^2 (3/4 dp + 7/12 (n-1)) is the guarantee of Theorem 3.4
+
+Part A: Haar frames, n = 2d
+  d=16: early-stop outcomes: stopped early; LMV: 0 exchanges; 1 exchanges; 2 exchanges; 3 exchanges
+  d=32: early-stop outcomes: stopped early; LMV: 1 exchanges; 2 exchanges; 3 exchanges; 4 exchanges; 6 exchanges; 7 exchanges
+  d=64: early-stop outcomes: stopped early; LMV: 1 exchanges; 10 exchanges; 2 exchanges; 3 exchanges; 4 exchanges; 5 exchanges; 9 exchanges
+  d=128: early-stop outcomes: stopped early; LMV: 12 exchanges; 4 exchanges; 6 exchanges; 8 exchanges; 9 exchanges
+  d=256: early-stop outcomes: stopped early; LMV: 10 exchanges; 6 exchanges; 7 exchanges
+  d=512: early-stop outcomes: stopped early; LMV: -
+                          QR          greedy           QR+LS             LMV             ALG           early          ALG+LS
+        d=16   0.799   0.00s   0.756   0.00s   0.739   0.00s   0.740   0.00s   0.732   0.00s   0.757   0.00s   0.721   0.00s
+        d=32   0.817   0.00s   0.773   0.00s   0.730   0.00s   0.707   0.01s   0.703   0.01s   0.755   0.00s   0.700   0.01s
+        d=64   0.792   0.00s   0.748   0.01s   0.705   0.00s   0.685   0.14s   0.682   0.14s   0.748   0.00s   0.682   0.14s
+       d=128   0.907   0.05s   0.792   0.13s   0.758   0.07s   0.734   3.42s   0.722   3.42s   0.841   0.06s   0.719   3.42s
+       d=256   0.921   0.14s   0.873   0.43s   0.820   0.17s   0.799 157.61s   0.782 157.61s   0.880   0.21s   0.767 157.64s
+       d=512   1.072   0.19s   0.953   4.33s   0.935   0.42s               -               -   1.005   0.26s               -
+  (entries: mean cost / d^{3/2}, mean seconds)
+  cost(QR)/C_tau, max over trials: d=16: 0.264, d=32: 0.209, d=64: 0.142, d=128: 0.105, d=256: 0.079, d=512: 0.063
+
+Part B: n/d = 4, 8 at d = 64 (5 trials each)
+  n/d=4: early-stop outcomes: stopped early
+  n/d=8: early-stop outcomes: stopped early
+                          QR          greedy           QR+LS             LMV             ALG           early          ALG+LS
+       n/d=4   0.074   0.00s   0.071   0.02s   0.068   0.02s   0.065   1.37s   0.065   1.37s   0.071   0.03s   0.064   1.37s
+       n/d=8   0.059   0.03s   0.055   0.26s   0.053   0.09s   0.053   5.45s   0.052   5.46s   0.056   0.09s   0.052   5.48s
+  (entries: mean cost / d(p+1), mean seconds)
+
+Part C: structured frames, c = 0.999 (cost / d(p+1); B(U) where known)
+  rank-one: B(U)/d(p+1) = 0.0726 ; early: full, 0 exchanges
+  rank-1+1e-3: B(U) not known ; early: stopped early
+  design(a): B(U)/d(p+1) = 0.0720 ; early: stopped early
+  design(b): B(U) not known ; early: stopped early
+                          QR          greedy           QR+LS             LMV             ALG           early          ALG+LS
+    rank-one   0.998   0.00s   0.073   0.00s   0.073   0.00s   0.998   0.01s   0.073   0.01s   0.073   0.01s   0.073   0.01s
+  rank-1+1e-3   0.072   0.00s   0.072   0.00s   0.072   0.00s   0.072   0.01s   0.072   0.01s   0.072   0.00s   0.072   0.01s
+   design(a)   0.511   0.00s   0.072   0.00s   0.511   0.00s   0.511   0.01s   0.511   0.01s   0.511   0.00s   0.511   0.01s
+   design(b)   0.027   0.00s   0.027   0.00s   0.027   0.00s   0.027   0.01s   0.027   0.01s   0.027   0.00s   0.027   0.01s
+  (entries: mean cost / d(p+1), mean seconds)

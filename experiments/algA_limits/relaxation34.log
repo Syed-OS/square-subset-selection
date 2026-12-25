@@ -1,0 +1,8 @@
+sum of probs 1.0  max|mu| 1.0
+E[Sigma/4] = 0.75
+row CS  E[(a2b2+c2d2)/2] = 0.5625  s^2 = 0.5625
+col CS  E[(a2c2+b2d2)/2] = 0.5625
+IND     E[(a2d2+b2c2)/2] = 0.5625
+C4      E[abcd] = 0.1875
+pivot constraint at v=1 (t=3/4): 0.0 (>= 0 required)
+Phi on support: [0. 0. 0. 0. 0. 0.]

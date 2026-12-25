@@ -1,0 +1,1215 @@
+\documentclass[review,hidelinks,onefignum,onetabnum]{siamart250211}
+% SIAM macro package, version of February 2025 (siamart250211.cls and siamplain.bst are part of
+% SIAM's macro distribution and are not redistributed here; see paper/SIAM_CLASS.md).
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\externaldocument[][nocite]{supplement}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+\numberwithin{algorithm}{section}
+\newsiamthm{conjecture}{Conjecture}
+\newsiamremark{remark}{Remark}
+\headers{Subset selection below volume sampling}{S. M. Ahamed}
+\ifpdf\hypersetup{pdftitle={Square Subset Selection below the Volume-Sampling Bound},
+  pdfauthor={S. M. Ahamed}}\fi
+\emergencystretch=3em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Rk}{\mathcal{R}_k}
+
+\title{Square Subset Selection below the Volume-Sampling Bound\thanks{Submitted to the editors
+\today.}}
+\author{Syed Mahir Ahamed\thanks{Union College, Schenectady, NY 12308, USA
+(\email{ahameds@union.edu}).}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an $n\times d$ matrix $U$ with orthonormal columns, let $B(U)$ be the minimum of
+$\|U_J^{-1}\|_F^2$ over invertible $d\times d$ row submatrices $U_J$, and let $B_{n,d}$ be its
+supremum over all such $U$. This is the worst case of square subset selection and of A-optimal
+design with budget equal to the dimension, and volume sampling and its derandomizations give
+$B_{n,d}\le d(n-d+1)$. We show that at any invertible $U_J$ whose volume $|\det U_J|$ cannot be increased by exchanging one
+or two rows, $\|U_K^{-1}\|_F^2\le\frac34d(n-d)+O(n)$ for $K=J$ or for some $K$ obtained from $J$ by
+one further exchange. This gives a
+deterministic algorithm that uses $O(n^6)$ operations and guarantees
+$(\frac34+o(1))\,d(n-d+1)$ as $d,n-d\to\infty$, which is, to our knowledge, the first polynomial-time guarantee for general $U$ below the
+volume-sampling bound. No analysis based on one- and two-row local maximality
+followed by one exchange can give a constant below $0.5795$, and the algorithm's own worst-case
+constant is at least $\frac12$. Through an averaging argument of Zamarashkin and Osinsky, the guarantee
+carries over to selecting $d$ columns of a matrix whose trailing right singular vectors are
+Haar-distributed given the leading ones. We
+also show that for no exponent $\alpha$ does the mean cost under sampling proportionally to
+$|\det U_J|^{2\alpha}$ certify $B_{2d,d}=O(d^{2-\varepsilon})$, and we give an explicit range of
+finite contrasts in which volume sampling is not tight for Nystr\"om approximation of kernels with
+two eigenvalues.
+\end{abstract}
+
+\begin{keywords}
+column subset selection, volume sampling, maximal volume, determinantal point processes,
+Nystr\"om approximation, A-optimal design
+\end{keywords}
+
+\begin{MSCcodes}
+65F55, 15A23, 68W20, 62K05
+\end{MSCcodes}
+
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+For $U\in\R^{n\times d}$ with $U^\top U=I_d$ define
+\begin{equation}\label{eq:B}
+B(U)=\min_{\substack{|J|=d\\ \det U_J\ne0}}\|U_J^{-1}\|_F^2,\qquad
+B_{n,d}=\sup_{U^\top U=I}B(U),\qquad B_d=B_{2d,d}.
+\end{equation}
+Such $U$ are called \emph{frames} (their rows form a Parseval frame of $\R^d$); $n=2d$ is the
+\emph{balanced} case. The quantity $B(U)$ appears in three guises. Since
+$\|U_J^{-1}\|_F^2=\tr\bigl((U_J^\top U_J)^{-1}\bigr)$, it is the optimal A-design value with budget
+equal to the dimension. In the notation of~\cite[Def.~2]{osinsky23} and~\cite[eq.~(1)]{kospectral},
+$B_{n,d}=t_F(d,d,n)^2$ is the square case of the worst-case inverse-Frobenius subset-selection
+quantity, whose values are unknown~\cite{kospectral}. Finally, $B_{n,d}$ governs the high-contrast limit of a question of Amsel
+et~al.~\cite[Problem~4.7]{amsel} on the worst case of Nystr\"om approximation over orientations of a
+fixed spectrum (section~\ref{sec:nystrom}).
+
+\subsection{State of the art}\label{sec:sota}
+Volume sampling on the rows of $U$ gives $B_{n,d}\le{}$\mbox{$d(n-d+1)$}~\cite{avronboutsidis,derezinskiwarmuth}. It can
+be implemented in polynomial time~\cite{deshpanderademacher,guruswamisinop}, deterministic algorithms
+attain the same bound~\cite{avronboutsidis,kovolume,osinsky24,osinsky}, and Kozyrev and
+Osinsky~\cite{kovolume} describe $d(n-d+1)$ as the tightest known bound. For an arbitrary full-rank
+$X\in\R^{d\times n}$, the factor $n-d+1$ in the ratio $\min_J\|X_J^{-1}\|_F^2/\|X^\dagger\|_F^2$
+cannot be improved~\cite{osinsky24} (see also~\cite[section~1.4.2]{kospectral}; take $X=\operatorname{diag}(\delta,1,\dots,1)U^\top$
+with $U=u\oplus I_{d-1}$, $u$ the normalized all-ones vector of $\R^{n-d+1}$, and $\delta\to0$), so an
+improvement on $d(n-d+1)$ must use that $X=U^\top$ has orthonormal rows.
+The only earlier improvement we know of is an existence result in a recent unrefereed
+manuscript~\cite{bb}: sampling proportionally to $\det(U_J)^4$ gives
+$\limsup B_{n,d}/(d(n-d+1))\le\frac13$ as $d,n-d\to\infty$, but no efficient sampler for this law is
+known. The same manuscript reports $B_d\ge d^{3/2}/2000$ and conjectures that $B_d=O(d^{3/2})$.
+
+A \emph{basis} is a $d$-set $J$ with $\det U_J\ne0$, and $\cost(J)=\|U_J^{-1}\|_F^2$; it is a
+\emph{$\tau$-local maximum} of the volume if no exchange of one row (or, where stated, of one or two
+rows) multiplies $|\det U_J|$ by more than $\tau$. We write $\pi_\alpha(J)\propto|\det U_J|^{2\alpha}$,
+so that $\pi_1$ is volume sampling, and call $U$ a \emph{Haar frame} if it is uniformly distributed
+on $\{U:U^\top U=I_d\}$. Table~\ref{tab:known} summarizes known bounds and our results ($p=n-d$).
+
+\begin{table}[t]
+\caption{Bounds on $B_{n,d}$ and limits of methods ($p=n-d$; asymptotic statements are for
+$d,p\to\infty$). ``Unrefereed'' marks results of the manuscript~\cite{bb}.}
+\label{tab:known}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Method & Source\\
+\midrule
+$B_{n,d}\le d(p+1)$ & volume sampling, derandomized & \cite{avronboutsidis,kovolume,osinsky}\\
+$\cost\le d+\tau^2dp$ at a $\tau$-local max. & local maximum volume & \cite{osinsky24,kosexchange}\\
+$B_{n,d}\le(\frac34+o(1))\,d(p+1)$ & exchanges; polynomial time & Theorem~\ref{thm:algo}\\
+$B_{n,d}\le(\frac13+o(1))\,d(p+1)$ & $\det^4$ sampling (existence) & \cite{bb}, unrefereed\\
+\midrule
+$B_d\ge d^{3/2}/2000$, $\liminf B_d/d^{3/2}\ge0.552$ & random constructions & \cite{bb}, unrefereed\\
+$B_d=O(d^{3/2})$ & conjecture & \cite{bb}\\
+\midrule
+max.\ volume alone: $\cost\to d(p+1)$ for some $U$ & limit of max.\ volume & Proposition~\ref{prop:rankone}\\
+local max.\ + one exchange: $\ge0.5795\,dp$, $n=2d$ & limit of the analysis & Proposition~\ref{prop:half}\\
+Alg.~\ref{alg:main}, $\tau\downarrow1$: $\cost\ge(\frac12-o(1))\,dp$ for some $U$ & limit of the algorithm & Proposition~\ref{prop:algconst}\\
+$\sup_U\E_{\pi_\alpha}[\cost]=\Omega\bigl(d^2\frac{\log\log d}{\log d}\bigr)$, $n=2d$ & power samplers, all $\alpha$ & Theorem~\ref{thm:barrier}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main results}\label{sec:results}
+Maximum-volume submatrices underlie cross approximation, rank-revealing factorizations, point
+selection for empirical interpolation, and exchange algorithms for optimal design. For the cost
+$\|U_J^{-1}\|_F^2$, their available worst-case guarantee at the square size is the volume-sampling
+value $d(n-d+1)$. We show that this value is not the limit of such methods for frames. The
+contribution is theoretical; the experiments of section~\ref{sec:numerics} illustrate it.
+\begin{enumerate}
+\item \textbf{One exchange from a local maximum of the volume} (section~\ref{sec:algo}). If $d,p\ge2$ and no
+exchange of one or two rows increases $|\det U_J|$, then $J$ itself or some single exchange gives a
+basis of cost at most $d+\frac34dp+\frac7{12}(n-1)$ (Theorem~\ref{thm:A}), whereas a maximum-volume
+basis alone can cost nearly $d(p+1)$ (Proposition~\ref{prop:rankone}). With $\tau$-local maxima ($\tau>1$)
+this gives a deterministic algorithm whose guarantee is $(\frac34+O(\tau-1)+o(1))\,d(p+1)$ as
+$d,p\to\infty$, and $(\frac34+o(1))\,d(p+1)$ in $O(n^6)$ operations for $\tau=1+1/n$
+(Theorem~\ref{thm:algo}); we know of no other polynomial-time guarantee below
+$d(n-d+1)$ for general frames. The limits are explicit: the inequalities of the proof cannot give
+less than $\frac34$, since, as $d,p\to\infty$, an explicit block law satisfies all of them with equality
+(Remark~\ref{rem:ingredients}); no analysis that uses only one- and two-row local maximality
+followed by one exchange can give less than $0.5795$ (Proposition~\ref{prop:half}); and the
+worst-case constant $\kappa(\tau)=\limsup_{d,p\to\infty}\sup_U\cost(J_\tau(U))/(d(p+1))$ of the
+algorithm, where $J_\tau(U)$ is its output, is at least $1/(2\tau^2)$
+(Proposition~\ref{prop:algconst}).
+\item \textbf{Column selection} (section~\ref{sec:colsel}). Through an averaging argument of Zamarashkin and
+Osinsky~\cite{zo21}, the algorithm selects $d$ columns of a matrix $A$ whose trailing right singular
+vectors are Haar-distributed given the leading ones, with expected error at most
+$1+\tau^2(\frac34d+\frac76)$ times $\|A-A_d\|_F^2$ for $d\ge2$ and $n\ge2d$ (Corollary~\ref{cor:semirandom}),
+against $d+1$ for volume sampling. In this model the worst case of the expected optimal factor is
+exactly $1+(B_{n,d}-d)/(n-d)$ (Proposition~\ref{prop:sharp}; cf.~\cite[Thms.~3 and~5]{osinsky23}).
+\item \textbf{Limits of determinantal-power sampling} (section~\ref{sec:power}). If $dp\ge3$, then
+$\sup_U\E_{\pi_\alpha}[\cost]\ge d+c_0\,dp\ln\ln(dp)/\ln(dp)$ with $c_0=(1-e^{-1})/2$ for every
+$\alpha>0$, even if $\alpha$ depends on $n$ and $d$ (Theorem~\ref{thm:barrier}). Hence the mean of
+determinantal-power sampling, the method behind the bounds of~\cite{avronboutsidis} and~\cite{bb},
+cannot certify $B_d=O(d^{2-\varepsilon})$; this says nothing about the best of many samples or about
+postprocessing.
+\item \textbf{Nystr\"om approximation at high contrast} (section~\ref{sec:nystrom}). For kernels whose
+spectrum consists of $p$ ones and $r$ copies of $(1+t)^{-1}$, with $t\sim c\,rp$ and $k=p$ retained
+indices, if $c>1.343$, then as $r,p\to\infty$ the indices returned by Algorithm~\ref{alg:main} with
+$\tau$ close to $1$ have
+a trace error smaller than the expected error of volume sampling by a constant factor, for every
+orientation of the spectrum (Proposition~\ref{prop:contrast}).
+\item \textbf{Experiments} (section~\ref{sec:numerics}). Lower bounds for $B_{n,d}$ ($n\le12$) and
+$B_d$ ($d\le9$) are certified in exact arithmetic. On Haar frames with $n=2d$, the algorithm with
+local search reaches $0.68$--$0.77\,d^{3/2}$ for $30\le d\le256$. In sensor placement for the discrete
+empirical interpolation method (DEIM), the algorithm lowers the noise amplification of pivoted QR (Q-DEIM) by up
+to $19\%$; Q-DEIM followed by local search on the cost lowers it by up to $22\%$ and does at least
+as well as the algorithm in every test case.
+\end{enumerate}
+
+\subsection{Related work}\label{sec:related}
+Volume sampling was introduced for low-rank approximation in~\cite{drvw} and sharpened for
+column-based reconstruction in~\cite{guruswamisinop}; see~\cite{belabbaswolfe} for Nystr\"om
+approximation, \cite{derezinskiwarmuth} for regression, \cite{cortinoviskressner,deshpanderademacher} for column
+subset selection, \cite{derezinskimahoney} for a survey of determinantal point processes in
+randomized numerical linear algebra, and~\cite{ipsenwentworth} for uniform sampling of rows of matrices with
+orthonormal columns. With repetitions allowed, proportional volume sampling~\cite{nst} guarantees the factor $k/(k-d+1)$
+relative to a convex relaxation at budget $k$, also deterministically~\cite{lwz,nst}. For $k=d$ the factor
+is $d$, and for equal leverage scores the relaxation value is $n$ (for $M=U^\top\operatorname{diag}(x)U$
+with $\sum_ix_i=d$, $\tr M=d^2/n$, so $\tr(M^{-1})\ge n$, with equality at $x\equiv d/n$); this
+approach thus gives only $dn>d(n-d+1)$. The regret-minimization method of~\cite{azlsw} needs a budget that is
+a large constant multiple of $d$.
+
+Strong rank-revealing QR~\cite{gueisenstat} and maximum-volume
+methods~\cite{gostz,goreinovtyrtyshnikov,mikhalevoseledets} bound the entries of the tableau
+$U_{J^c}U_J^{-1}$ (section~\ref{sec:prelim}) by a constant $f\ge1$, which gives
+$\cost(J)\le d+f^2dp$, the volume-sampling value for $f=1$. A local maximum of the volume gives the
+same value~\cite{osinsky24}, and Osinsky and Kozyrev~\cite{kosexchange} give faster exchange schemes
+with the guarantee $d+\tau^2dp$; finding a maximum-volume $d\times d$ submatrix of a $d\times n$ matrix is
+NP-hard~\cite{disumma}. Greedy selection~\cite[Alg.~2]{osinsky}, the greedy minimization of
+$\|U_S^\dagger\|_F^2$, attains $d(n-d+1)$ in $O(nd^2)$ operations and, for frames with all $d\times d$
+minors nonzero, coincides with the derandomized volume sampling
+of~\cite[Thm.~1, Rem.~3]{kovolume}. In optimal design, with budget $d$, the local optima of Fedorov's
+single-exchange method for the D-criterion~\cite{fedorov} are the local maximum-volume bases for
+single exchanges, and local search for the A-criterion is
+analyzed in~\cite{msttx} for budgets exceeding $d$; we know of no guarantee there below $d(n-d+1)$
+at budget $d$. The square problem is studied
+in~\cite{dehoogmattheij}. For a general full-rank $X\in\R^{d\times n}$ (A-optimal design with budget
+$d$), minimizing $\|X_J^{-1}\|_F$ is NP-hard to approximate within some constant factor~\cite{nst}, as recalled
+in~\cite{kospectral}; this does not transfer directly to frames~\cite{kosexchange}, since
+$\|X_J^{-1}\|_F$ is not invariant under $X\mapsto RX$. Our cost $\|U_J^{-1}\|_F^2$ is also the noise
+amplification in sensor selection for DEIM~\cite{chaturantabut}, where pivoted QR (Q-DEIM) is a standard
+choice~\cite{drmacgugercin,drmacsaibaba,sorensenembree}; see~\cite{peherstorferdg} for noisy samples
+and~\cite{joshiboyd} for convex relaxation followed by local swaps for the D-criterion.
+
+The quantity $B(U)$ also measures how stably a tight frame can be inverted from the best $d$ of its
+coefficients; the literature on erasures~\cite{casazzakovacevic,holmespaulsen} studies the worst
+case. For graphic frames
+(Remark~\ref{rem:barrier}(d)), $\cost(J)$ is the total stretch of a spanning
+tree~\cite{avronboutsidis}, which connects $B(U)$ to low-stretch spanning trees~\cite{spielmanwoo}:
+for a graph with $V$ vertices and $n$ edges, trees of total stretch $O(n\log V\log\log V)$ are found
+in polynomial time~\cite{abrahamneiman}, smaller than $d(n-d+1)=(V-1)(n-V+2)$ by a factor tending
+to infinity unless $n-V=O(\log V\log\log V)$.
+
+The manuscripts~\cite{bbtwo,bb} are publicly available on Zenodo but, to our knowledge, have not been
+refereed; theorem numbers refer to the Zenodo version 1.0.0 of~\cite{bb}. Its high-contrast
+reduction~\cite[Prop.~3.1]{bb}, whose construction also appears in~\cite[Thm.~3, Rem.~3]{osinsky23}, is
+reproved after Proposition~\ref{prop:contrast}. All other results of~\cite{bbtwo,bb} are quoted for
+comparison only, and no numbered result of this paper depends on them.
+
+\subsection{Outline}\label{sec:outline}
+Section~\ref{sec:prelim} collects preliminaries, sections~\ref{sec:algo}--\ref{sec:numerics} treat
+items 1--5 above in order (section~\ref{sec:power} does not depend on sections~\ref{sec:algo}
+and~\ref{sec:colsel}), section~\ref{sec:conclusion} lists open problems, and
+Appendix~\ref{app:lemma31} proves Lemma~\ref{lem:2x2}. The supplementary
+materials contain further experiments and a list of the code behind every numerical statement
+(section~\ref{SM-repro}); code, data, and tests are at
+\url{https://github.com/Syed-OS/square-subset-selection}.
+
+%=====================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $U\in\R^{n\times d}$, $U^\top U=I_d$, $p=n-d$, and $P=UU^\top$. A \emph{basis} is a
+$d$-set $J$ with $\det U_J\ne0$; write $w_J=\det(U_J)^2$ and $\cost(J)=\|U_J^{-1}\|_F^2$.
+By the Cauchy--Binet formula, $\sum_Jw_J=1$.
+
+\paragraph{Tableau} For a basis $J$ put $T=U_{J^c}U_J^{-1}\in\R^{p\times d}$; its rows are indexed
+by $i\in J^c$ and its columns by $j\in J$, so that $t_{ij}$ is the coefficient of row $j$ of $U$ in
+row $i$. Since
+$U_J^{-\top}U_J^{-1}=I+T^\top T$,
+\begin{equation}\label{eq:tableau}
+\cost(J)=d+\|T\|_F^2 .
+\end{equation}
+The rows of $U_KU_J^{-1}$ indexed by $K\cap J$ are rows of $I_d$ and the others are rows of $T$, so
+$w_K/w_J=\det(T_{K\setminus J,\,J\setminus K})^2$ for every $d$-set $K$. In particular $t_{ij}^2=w_{J-j+i}/w_J$, where $J-j+i=(J\setminus\{j\})\cup\{i\}$, so $\cost(J)-d=\sum_{J'\sim J}w_{J'}/w_J$, the sum over
+bases adjacent to $J$ in the Johnson graph.
+
+\paragraph{Duality} If $[U\ U_\perp]$ is orthogonal, then by the CS decomposition $U_J$ and $(U_\perp)_{J^c}$ have the
+same singular values apart from ones, so $\cost_U(J)-d=\cost_{U_\perp}(J^c)-p$. In particular
+$B_{n,d}-d=B_{n,p}-p$.
+
+\paragraph{Volume-sampling identities} For $|H|=d-1$ let $g_H=\det P_{HH}$ and, if $g_H>0$,
+$c_i(H)=\det P_{H+i,H+i}/g_H$ (the conditional variances; $\sum_{i\notin H}c_i(H)=1$). Cofactor
+expansion gives, for every basis $J$,
+\begin{equation}\label{eq:cofactor}
+w_J\cost(J)=\sum_{H\subset J,\ |H|=d-1}g_H .
+\end{equation}
+
+\begin{proposition}[Determinantal-power means]\label{prop:alpha}
+For $\alpha>0$ let $\pi_\alpha(J)\propto w_J^\alpha$ on bases. Then
+\[
+\E_{\pi_\alpha}[\cost]=d\,\frac{\sum_Hg_H^{\alpha}\,\sum_{i}c_i(H)^{\alpha-1}}
+{\sum_Hg_H^\alpha\sum_ic_i(H)^\alpha},
+\]
+where the outer sums run over the $(d-1)$-sets $H$ with $g_H>0$ and the inner sums over $i\notin H$
+with $c_i(H)>0$. In particular
+$\E_{\pi_1}[\cost]=\sum_Hg_H|S_H|\le d(n-d+1)$, $S_H=\{i\notin H:c_i(H)>0\}$, with equality if and only if
+$|S_H|=n-d+1$ whenever $g_H>0$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:cofactor}, $\sum_Jw_J^\alpha\cost(J)=\sum_Jw_J^{\alpha-1}\sum_{H\subset J}g_H
+=\sum_Hg_H\sum_iw_{H+i}^{\alpha-1}$ and $w_{H+i}=g_Hc_i(H)$. Also
+$\sum_Jw_J^\alpha=d^{-1}\sum_H\sum_iw_{H+i}^\alpha$, since each basis has $d$ facets. For
+$\alpha=1$, $\sum_Hg_H=e_{d-1}(\operatorname{spec}\,P)=d$ ($e_j$: elementary symmetric polynomials).
+\end{proof}
+
+The case $\alpha=2$ is the starting point of~\cite[Thm.~3.2]{bb}. For $\alpha=1$, equality holds
+if and only if all $d\times d$ minors of $U$ are nonzero (if a $d$-set $S$ is singular, extend a
+maximal independent subset of $S$ to an independent $(d-1)$-set $H$; then $g_H>0$, and
+$c_i(H)=0$ for the elements $i\in S\setminus H$, of which there is at least one), so the often-quoted identity $\sum_Jw_J\cost(J)=d(n-d+1)$ holds only for such
+frames.
+
+%=====================================================================
+\section{A constructive bound in polynomial time}\label{sec:algo}
+
+The proof of the constructive bound averages the exchange identity of Lemma~\ref{lem:pivot} over the
+large tableau entries with weights $t_{ij}^2(4t_{ij}^2-3)_+$, using a sharp inequality for $2\times2$
+blocks (Lemma~\ref{lem:2x2}) together with Cauchy--Schwarz for row and column norms.
+Throughout this section, $W(x)=\max\{0,4x^2-3\}$, and an entry $x$ of a matrix is \emph{large} if
+$x^2\ge\frac34$ and \emph{small} if $x^2\le\frac34$; at equality, where $W$ vanishes, it is both. In
+Lemma~\ref{lem:2x2} and its proof, the letters
+$a,b,c,d$ denote the entries of a $2\times2$ block, so $d$ is not the dimension there; we write
+$\alpha=a^2$, $\beta=b^2$, $\gamma=c^2$, $\delta=d^2$, and in the block sums of the proof of Theorem~\ref{thm:A}, $\alpha,\beta,\gamma,\delta,\mu$ refer to such a block.
+
+\subsection{Two lemmas}\label{sec:lemmas}
+\begin{lemma}[Local inequality]\label{lem:2x2}
+Let $a,b,c,d\in[-1,1]$ with $|\mu|\le1$, $\mu=ad-bc$. Then
+\[
+\Phi:=\sum_{x=a,b,c,d}W(x)\bigl(4\mu^2-3x^2\bigr)+12(\alpha+\delta)(\beta+\gamma)-9(\alpha+\beta+\gamma+\delta)\le0,
+\]
+with equality at $0$, at $(1,1,1,0)$ and at $(x,x,x,x)$, $x^2\ge\frac34$, and at their images under
+the symmetries listed in Appendix~\ref{app:lemma31}.
+\end{lemma}
+\begin{proof}
+The proof is a case analysis on the number $\ell$ of entries $x$ with $x^2\ge\frac34$; it is
+given in Appendix~\ref{app:lemma31}, one claim per case.
+\end{proof}
+
+\begin{lemma}[Exchange identity]\label{lem:pivot}
+If $t_{ij}\ne0$ and $T^{(ij)}$ is the tableau of $J-j+i$, then
+\[
+t_{ij}^2\|T^{(ij)}\|_F^2=1+\sum_{l\ne j}t_{il}^2+\sum_{k\ne i}t_{kj}^2
++\sum_{k\ne i,\,l\ne j}(t_{ij}t_{kl}-t_{kj}t_{il})^2 ,
+\]
+equivalently $t_{ij}^2(\|T^{(ij)}\|_F^2-\|T\|_F^2)=(1+R_i)(1+C_j)-2t_{ij}^2-2t_{ij}(TT^\top T)_{ij}$
+with $R_i,C_j$ the squared row and column norms of $T$.
+\end{lemma}
+
+\begin{proof}
+Write $u_k$ for the rows of $U$, so $u_k=\sum_{l\in J}t_{kl}u_l$ for $k\notin J$. Solving the
+equation for $u_i$ gives $u_j=t_{ij}^{-1}\bigl(u_i-\sum_{l\ne j}t_{il}u_l\bigr)$, and substituting this
+into $u_k$, $k\notin J$, $k\ne i$, gives $u_k=t_{ij}^{-1}\bigl(t_{kj}u_i+\sum_{l\ne j}(t_{ij}t_{kl}-t_{kj}t_{il})u_l\bigr)$.
+These are the rows of $T^{(ij)}$ multiplied by $t_{ij}$: the row of $j$ has entries $1$ and $-t_{il}$, and the row of
+$k\ne i$ has entries $t_{kj}$ and $t_{ij}t_{kl}-t_{kj}t_{il}$. Summing squares gives the first form.
+For the second, expand the squares; the cross terms sum to
+$-2t_{ij}\sum_{k\ne i,l\ne j}t_{kj}t_{kl}t_{il}=-2t_{ij}\bigl((TT^\top T)_{ij}-t_{ij}(R_i+C_j)+t_{ij}^3\bigr)$,
+the remaining terms to $t_{ij}^2(\|T\|_F^2-R_i-C_j+t_{ij}^2)+(C_j-t_{ij}^2)(R_i-t_{ij}^2)$, and
+collecting gives the stated identity.
+\end{proof}
+
+\subsection{Local maxima and the algorithm}\label{sec:alg}
+\begin{theorem}[Local maxima of the volume]\label{thm:A}
+Let $d,p\ge2$ and let $J$ be a basis whose tableau $T$ satisfies $|t_{ij}|\le1$ and
+$|t_{ij}t_{kl}-t_{il}t_{kj}|\le1$ for all $i\ne k$, $j\ne l$; by section~\ref{sec:prelim} this holds when
+$|\det U_J|$ cannot be increased by exchanging one or two rows. Let $S=\|T\|_F^2$ and
+\[
+S_*=\tfrac34dp+\frac{dp(n-2)}{4(2dp-n)}\le\tfrac34dp+\tfrac{n-2}4.
+\]
+If $S>S_*$, then some exchange
+$J-j+i$ with $t_{ij}^2>\frac34$ satisfies
+\[
+\|T^{(ij)}\|_F^2\le\tfrac34(p-1)(d-1)+\tfrac43(n-1).
+\]
+Consequently, applied to a basis of maximum volume, this gives $B(U)\le d+\frac34dp+\frac7{12}(n-1)$.
+\end{theorem}
+
+\begin{proof}
+Write $F_4=\sum t_{ij}^4\le S$, $W_{ij}=W(t_{ij})$,
+$\mu_{ij,kl}=t_{ij}t_{kl}-t_{il}t_{kj}$ and $Q_{ij}=\sum_{k\ne i,l\ne j}\mu_{ij,kl}^2$. The weights
+$W_{ij}$ vanish on small entries, so the average at the end of the proof runs only over pivots with $t_{ij}^2>\frac34$,
+where $1<\frac43t_{ij}^2$ absorbs the constant term of Lemma~\ref{lem:pivot}.
+Apply Lemma~\ref{lem:2x2} to every ordered block $(t_{ij},t_{il},t_{kj},t_{kl})$ in the roles of
+$(a,b,c,d)$ ($i\ne k$, $j\ne l$) and sum; there are $p(p-1)\,d(d-1)$ such blocks. Each entry
+$(i,j)$ is a corner of $4(p-1)(d-1)$ blocks, and for each $(k,l)$ with $k\ne i$, $l\ne j$ exactly
+four of them have $(k,l)$ as the opposite corner, where $|\mu|=|\mu_{ij,kl}|$. The product
+$(\alpha+\delta)(\beta+\gamma)$ is the sum of the four products of squares of two corners in a
+common row or column, and $\sum_i\sum_{j\ne l}t_{ij}^2t_{il}^2=\sum_iR_i^2-F_4$. Hence, summing over
+blocks,
+\begin{gather*}
+\sum W(x)(4\mu^2-3x^2)=4\sum_{ij}W_{ij}\bigl(4Q_{ij}-3(p-1)(d-1)t_{ij}^2\bigr),\\
+\sum(\alpha+\beta+\gamma+\delta)=4(p-1)(d-1)S,\\
+\sum(\alpha+\delta)(\beta+\gamma)=2(p-1)\Bigl(\sum_iR_i^2-F_4\Bigr)+2(d-1)\Bigl(\sum_jC_j^2-F_4\Bigr),
+\end{gather*}
+and dividing the summed inequality by $4$ gives
+\begin{multline*}
+\sum_{ij}W_{ij}\bigl(4Q_{ij}-3(p-1)(d-1)t_{ij}^2\bigr)\\
+\le9(p-1)(d-1)S-6(p-1)\Bigl(\sum_iR_i^2-F_4\Bigr)-6(d-1)\Bigl(\sum_jC_j^2-F_4\Bigr).
+\end{multline*}
+By Cauchy--Schwarz $\sum_iR_i^2\ge S^2/p$ and $\sum_jC_j^2\ge S^2/d$, so the right-hand side is at
+most $6S\bigl(\frac{p-1}p+\frac{d-1}d\bigr)(S_*-S)$, which is negative if $S>S_*$. Then
+$\max t_{ij}^2\ge S/(pd)>\frac34$, so $\Lambda=\{(i,j):t_{ij}^2>\frac34\}\ne\emptyset$, and
+$\sum_\Lambda W_{ij}Q_{ij}\le\frac34(p-1)(d-1)\sum_\Lambda W_{ij}t_{ij}^2$. For $(i,j)\in\Lambda$,
+Lemma~\ref{lem:pivot}, $R_i-t_{ij}^2\le d-1$, $C_j-t_{ij}^2\le p-1$, and $1<\frac43t_{ij}^2$ give
+$t_{ij}^2\|T^{(ij)}\|_F^2\le\frac43(n-1)t_{ij}^2+Q_{ij}$. Averaging with weights $W_{ij}t_{ij}^2$ gives the
+exchange. If $S\le S_*$ then $\cost(J)\le d+S_*$, and both cases are at most
+$d+\frac34dp+\frac7{12}(n-1)$.
+\end{proof}
+
+\begin{algorithm}[tb]
+\caption{Local maximum of the volume followed by one exchange}\label{alg:main}
+\textbf{Input:} $U\in\R^{n\times d}$ with $U^\top U=I_d$, and a parameter $\tau>1$.
+\par\noindent\textbf{Output:} a basis $J$.
+\begin{enumerate}
+\item[(1)] Column-pivoted QR on $U^\top$ gives $J_0$ with $w_{J_0}\ge\binom nd^{-1}$.
+\item[(2)] While some single exchange $J\to J-j+i$ or double exchange $J\to{}$\mbox{$J-\{j,l\}+\{i,k\}$}
+multiplies $|\det U_J|$ by more than $\tau$, perform it (the result is a \emph{$\tau$-local maximum-volume
+basis} for such exchanges).
+\item[(3)] Perform the single exchange minimizing $\|T^{(ij)}\|_F^2$ over $t_{ij}\ne0$ if it lowers the cost.
+\end{enumerate}
+\end{algorithm}
+
+\begin{theorem}[Polynomial time]\label{thm:algo}
+Let $d,p\ge2$ and $\tau>1$. Algorithm~\ref{alg:main} uses
+$O\bigl(nd^2+p^2d^2(1+d\log(en/d)/\log\tau)\bigr)$ arithmetic operations on reals (counted at unit cost),
+which is $O(n^6)$ for $\tau=1+1/n$, and returns a basis with
+\[
+\|U_J^{-1}\|_F^2\le d+\tau^2\bigl(\tfrac34dp+\tfrac7{12}(n-1)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+In step (1), after $s$ pivots the residuals of the columns of $U^\top$ orthogonal to the chosen
+ones have total squared norm $\tr(I_d-\Pi_s)=d-s$, where $\Pi_s$ is the orthogonal projection onto
+the span of the chosen columns, and the $s$ chosen columns have zero residual. The next pivot
+therefore has squared residual at least $(d-s)/(n-s)$, and
+$w_{J_0}=\prod_{s<d}(\text{squared residual})\ge\prod_{s<d}\frac{d-s}{n-s}=\binom nd^{-1}$.
+Every basis determinant is at most $1$ in modulus, so step (2) performs at most
+$\log\binom nd/(2\log\tau)\le d\log(en/d)/(2\log\tau)\le n/(2\log\tau)$ exchanges, since $x\log(en/x)$
+increases on $(0,n]$. Each is found by inspecting the
+$O(pd)$ entries and $O(p^2d^2)$ minors of the current tableau, which is then updated by one or two pivots in $O(pd)$
+operations, and one more such scan confirms termination. Step (1) and the initial tableau cost $O(nd^2)$ operations. At termination $T'=T/\tau$ has entries at most $1$ and
+$2\times2$ minors at most $1/\tau\le1$. If $\|T'\|_F^2>S_*$, the proof of Theorem~\ref{thm:A}
+applied to $T'$ (primes mark its quantities for $T'$) bounds $\sum_{\Lambda'}W'_{ij}Q'_{ij}$, and Lemma~\ref{lem:pivot} for $T=\tau T'$
+gives, for $(i,j)\in\Lambda'$, $t_{ij}^2\|T^{(ij)}\|_F^2\le1+\tau^2(n-2)+\tau^4Q'_{ij}$, so, as
+$t_{ij}^2=\tau^2(t'_{ij})^2$ and $(t'_{ij})^2>\frac34$,
+$\|T^{(ij)}\|_F^2\le\frac43\tau^{-2}+\frac43(n-2)+\tau^2Q'_{ij}/(t'_{ij})^2$. Averaging with weights
+$W'_{ij}(t'_{ij})^2$ over $\Lambda'$ and using $\sum_{\Lambda'}W'_{ij}Q'_{ij}\le\frac34(p-1)(d-1)\sum_{\Lambda'}W'_{ij}(t'_{ij})^2$
+yields an exchange with
+$\|T^{(ij)}\|_F^2\le\frac43\tau^{-2}+\frac43(n-2)+\frac34\tau^2(p-1)(d-1)\le\tau^2(\frac34dp+\frac7{12}(n-1))$;
+otherwise $\|T\|_F^2\le\tau^2S_*$. Step (3) finds the best exchange exactly via
+Lemma~\ref{lem:pivot} in $O(nd^2)$ operations.
+\end{proof}
+
+Returning the better of this basis and the output of greedy selection~\cite[Alg.~2]{osinsky}, of
+cost at most $d(p+1)$, guarantees $\min\{d(p+1),\,d+\tau^2(\frac34dp+\frac7{12}(n-1))\}$; the second
+term is the smaller one if $\tau^2(9dp+7(n-1))<12dp$, for instance if $\tau\le1.01$ and $d,p\ge5$.
+
+\paragraph{Implementation} Since $\cost(J)=d+\|T\|_F^2$ is read off the tableau, step (2) may stop as
+soon as $\cost(J)\le C_\tau:=d+\tau^2(\frac34dp+\frac7{12}(n-1))$, with step (3) still applied; the
+guarantee is unchanged, because step (3) never increases the cost, and on all Haar frames of
+Table~\ref{tab:ablation} this \emph{early stopping} makes step (2) unnecessary. The largest $2\times2$
+minor in two given rows of $T$ can be found in $O(d\log d)$ operations by a rotating-calipers
+argument, which improves the operation count to $O(n^5\log n)$ for $\tau=1+1/n$
+(section~\ref{SM-scan}). The analysis is in exact arithmetic, and we do not analyze rounding
+errors; our implementation recomputes the tableau from $U$ before every exchange, at cost $O(nd^2)$
+instead of the $O(pd)$ update assumed in the operation count, so that they do not accumulate.
+
+\subsection{Limits of the analysis and of the algorithm}\label{sec:limits}
+\begin{remark}\label{rem:ingredients}
+As $d,p\to\infty$, the guarantee is $(\frac34+O(\tau-1)+o(1))\,d(p+1)$, against $d(p+1)$, which the
+deterministic algorithms of~\cite{avronboutsidis,gueisenstat,kovolume,osinsky24,osinsky,kosexchange}
+guarantee either exactly or up to a factor $f^2$ or $\tau^2$, where $f>1$ or $\tau>1$ is needed for
+polynomial running time. In this limit, no argument that sums Lemma~\ref{lem:2x2} over the $2\times2$ blocks and uses only the bounds on
+entries and $2\times2$ minors, the Cauchy--Schwarz bounds on row and column norms, and the exchange
+identity averaged over large pivots can give a constant below $\frac34$, because the following block
+law satisfies every inequality used, with equality. The law on $\{0,1\}^{2\times2}$ that puts mass
+$\frac1{16}$ on the zero block, $\frac3{16}$ on the all-ones block, and $\frac3{16}$ on each block with
+one zero has $\E x^2=\frac34$. It satisfies the $2\times2$ constraints, the Cauchy--Schwarz
+inequalities $\E a^2b^2\ge(\E a^2)^2$ for entries in a common row or column (with equality), and
+$\E[\mu^2\mid a=1]=\frac34$. It is not the law of the $2\times2$ blocks of any matrix (a zero block
+without blocks with two or three zeros forces the matrix to vanish), so an argument of this type
+needs information on larger blocks to go below $\frac34$; other routes, such as further exchanges,
+are not excluded. The analogous linear-programming relaxation over laws of $3\times3$ blocks on
+finite grids has value about $0.684$, and about $0.657$ with further valid cuts (section~\ref{SM-lp3}): evidence,
+not a proof, that $3\times3$ blocks could improve on $\frac34$.
+\end{remark}
+
+Two-row local maximality cannot be dropped from Theorem~\ref{thm:A}. Every $p\times d$ matrix $T$
+is the tableau, at the basis of its first $d$ rows, of the frame $[I_d;T](I_d+T^\top T)^{-1/2}$.
+Let $d=p$, let $T$ be a Hadamard
+matrix of order $d$ (for instance, $d$ a power of $2$), and let $J$ be a basis at which the tableau is
+$T$. Then $J$ is a local maximum for single exchanges and $\|T\|_F^2=dp$, and
+Lemma~\ref{lem:pivot} with $TT^\top T=dT$ gives $\|T^{(ij)}\|_F^2=2d^2-1$ for every pivot, so the
+better of $J$ and one further exchange costs $d(p+1)$; the $2\times2$ minors of $T$ are $0$ or
+$\pm2$, so $J$ is not a local maximum for double exchanges.
+
+
+\begin{proposition}[Step (3) is needed]\label{prop:rankone}
+Let $d,p\ge2$, $x\in\{\pm1\}^p$, $y\in\{\pm1\}^d$, $0<c<1$, and let $J_I$ be the basis at which the
+frame $U=[I;T](I+T^\top T)^{-1/2}$ has tableau $T=c\,xy^\top$. Then $J_I$ is the unique
+maximum-volume basis and $\cost(J_I)=d+c^2dp$, every other basis costs $2d+p-2+c^{-2}$, and for
+$1<\tau<c^{-1}$ steps (1)--(2) of Algorithm~\ref{alg:main} return $J_I$ whatever step (1) returns.
+In particular $B(U)=2d+p-2+c^{-2}$ whenever $d+c^2dp\ge2d+p-2+c^{-2}$, and $\cost(J_I)/B(U)\to d(p+1)/(2d+p-1)$ as
+$c\uparrow1$.
+\end{proposition}
+
+\begin{proof}
+Since $T$ has rank one, the other bases are the $dp$ single exchanges, each of volume
+$c\,|\det U_{J_I}|$, and from each of them the exchange back to $J_I$ multiplies the volume by
+$c^{-1}>\tau$; so $J_I$ is the unique maximum-volume basis and the only basis at which step (2)
+can stop. Its cost is $d+\|T\|_F^2=d+c^2dp$. For a single exchange all $2\times2$ minors of $T$
+vanish, so Lemma~\ref{lem:pivot} gives $c^2\|T^{(ij)}\|_F^2=1+c^2(d-1)+c^2(p-1)$, that is
+$\cost=2d+p-2+c^{-2}$; at $c=1$ this is $2d+p-1\le d(p+1)$.
+\end{proof}
+
+Thus the guarantee $d+f^2dp$ of maximum-volume and rank-revealing methods is attained in the limit
+$c\uparrow1$, $f=1$, while step (3) moves to a basis of cost $B(U)$; in the worst case, steps
+(1)--(2) cannot guarantee a factor below $\tau^{-2}$, and step (3) brings it to at most
+$\frac34+o(1)$ as $\tau\downarrow1$. (This is also the frame of the proof of
+Theorem~\ref{thm:barrier}(iii); double-precision column-pivoted QR returns $J_I$ for $c=0.999$ and
+$(d,p)=(20,30),(40,40),(60,60)$; section~\ref{SM-structured}.)
+
+\begin{proposition}[Limits of the local analysis]\label{prop:half}
+Every matrix $T$ with $|t_{ij}|\le1$ and $2\times2$ minors bounded by $1$ is the tableau of a frame
+$[I;T](I+T^\top T)^{-1/2}$ at a basis $J$ satisfying the hypotheses of Theorem~\ref{thm:A}. For the
+following such matrices, $\min\{\|T\|_F^2,\min_{ij}\|T^{(ij)}\|_F^2\}$ is of order $dp$.
+\begin{enumerate}
+\item[(a)] Let $d$ and $p$ be even, and let $y,z\in\{\pm1\}^d$ agree in exactly half of the
+coordinates; the coordinates where they agree and those where they differ form the two
+\emph{classes} of columns. If half of the rows of $T$ are
+$\pm y/\sqrt2$ and the other half are $\pm z/\sqrt2$ (the two \emph{types} of rows), then all minors of $T$ of every order have modulus at most $1$, so $J$ is even a global maximum of
+$|\det U_J|$; the minimum equals $dp/2$, and every exchange gives $dp/2+n$.
+\item[(b)] Let $A$ be the incidence matrix of the complement of the point--hyperplane design
+of $\mathrm{PG}(m,3)$, a symmetric $2$-$(v,k,\lambda)$ design with $v=(3^{m+1}-1)/2$, $k=3^m$,
+$\lambda=2\cdot3^{m-1}$, let $\mathbf J$ be the all-ones matrix, and let $T=aA-b(\mathbf J-A)$ with
+$0\le b\le a$, $a(a+b)=1$. All $2\times2$ minors of $T$ lie in $[-1,1]$, every row and column has
+squared norm $R=ka^2+(v-k)b^2$, $\|T\|_F^2=vR$, and for a nonzero pivot $x=t_{ij}\in\{a,-b\}$
+\begin{equation}\label{eq:designpivot}
+\|T^{(ij)}\|_F^2=vR+\frac{(1+R)^2-2x^2-2x(\xi x+\eta\omega)}{x^2},
+\end{equation}
+where $\xi=(a+b)^2(k-\lambda)$, $\eta=(a+b)^2\lambda-2bk(a+b)+b^2v$, and \mbox{$\omega=ka-(v-k)b$}. For $b=0$
+the minimum of $\|T\|_F^2$ and the $\|T^{(ij)}\|_F^2$ is $(14/27+o(1))v^2$. For $b=0.153892$ it is
+at least $0.5795\,v^2$ for every $m\ge2$, and it tends to $0.5795568\ldots\,v^2$.
+\end{enumerate}
+Hence, under the hypotheses of Theorem~\ref{thm:A}, the bound
+$\min\{\|T\|_F^2,\min_{ij}\|T^{(ij)}\|_F^2\}\le\frac34dp+O(n)$ given by its proof cannot hold with
+$\frac34$ replaced by any constant below $0.5795$ (take (b) with $m\to\infty$, so $d=p=v$).
+\end{proposition}
+\begin{proof}
+(a) The matrix $T$ has rank $2$. A $2\times2$ minor vanishes if its rows have the same type or its
+columns the same class, and otherwise equals $\pm\frac12(y_jz_l-y_lz_j)=\pm1$. Through a pivot
+there are thus $dp/4$ minors $\pm1$, and Lemma~\ref{lem:pivot} gives
+$\|T^{(ij)}\|_F^2=2(1+\tfrac{d-1}2+\tfrac{p-1}2+\tfrac{dp}4)$. (b) A $2\times2$ minor is a difference of
+two products from $\{a^2,-ab,b^2\}$, hence at most $\max(a,b)(a+b)=1$ in modulus. Writing
+$T=(a+b)A-b\mathbf J$ and using $AA^\top=(k-\lambda)I+\lambda\mathbf J$, $A\mathbf J=\mathbf JA=k\mathbf J$
+gives $TT^\top=\xi I+\eta\mathbf J$, so $(TT^\top T)_{ij}=\xi t_{ij}+\eta\omega$, while
+$R_i=C_j=R$. Inserting these into the second form of Lemma~\ref{lem:pivot} gives
+\eqref{eq:designpivot}. With $\zeta=3^m$ we have $k/v=2\zeta/(3\zeta-1)$, so
+$\|T\|_F^2/v^2=\frac13(2a^2+b^2)+\frac{2(a^2-b^2)}{3(3\zeta-1)}$, which decreases to
+$\frac13(2a^2+b^2)$; for $b=0.153892$ this limit is $0.579557$. The right-hand side of
+\eqref{eq:designpivot} minus $0.5795\,v^2$ is, for each of $x=a$ and $x=-b$, a quadratic polynomial in
+$\zeta-9$ with positive coefficients;
+hence it is positive for all $m\ge2$. (The coefficients have the form $r+q\sqrt{b^2+4}$ with $r,q$
+rational, since $a=(\sqrt{b^2+4}-b)/2$, so their signs are decided exactly; they are listed in
+section~\ref{SM-twovalued}, together with the values for small $m$; the limit $0.5795568\ldots\,v^2$
+is that of the exchange value for $x=a$.) For $b=0$ the pivot
+$x=-b$ is excluded and the minimum is the exchange value
+$vk+(1+k)^2-2-2(k-\lambda)-2\lambda k=(14/27+o(1))v^2$.
+\end{proof}
+
+Local maximality for exchanges of up to three rows, which can still be checked in polynomial time,
+means that all minors of $T$ of order at most $3$ are bounded by $1$. The tableau of (a) satisfies
+this condition, so an analysis based on it cannot give a constant below $\frac12$; whether $\frac12$
+is its limit is open, and our experiments are not conclusive. Random two-valued tableaux, with a
+larger mean-field value ($0.5883$) than the designs of (b), are discussed in
+section~\ref{SM-twovalued}.
+
+\begin{proposition}[The constant of the algorithm itself]\label{prop:algconst}
+Let $T$ be as in Proposition~\ref{prop:half}(a), let $0<c<1$ and $1<\tau<c^{-1}$, and let $J$ be a
+basis of a frame $U$ at which the tableau is $cT$. Then Algorithm~\ref{alg:main} with
+parameter $\tau$ returns $J$, of cost $d+c^2dp/2$, whatever step (1) returns. Hence the worst-case constant
+$\kappa(\tau)$ of the algorithm, defined in section~\ref{sec:results}, satisfies
+$1/(2\tau^2)\le\kappa(\tau)\le3\tau^2/4$.
+\end{proposition}
+\begin{proof}
+Since $T$ has rank $2$ and all its minors have modulus at most $1$, the other bases are the $dp$ single exchanges, with
+volume $c\,|\det U_J|/\sqrt2$, and double exchanges, with volume $c^2|\det U_J|$; from each of them
+a single or double exchange back to $J$ multiplies the volume by at least $c^{-1}$, so for
+$1<\tau<c^{-1}$ steps (1)--(2) return $J$ whatever step (1) returns. The computation in the proof
+of Proposition~\ref{prop:half}(a), with pivot $ct_{ij}$, shows that every single exchange costs
+$2d+p-2+2c^{-2}+c^2dp/2>\cost(J)=d+c^2dp/2$, so step (3) keeps $J$. With $c\uparrow\tau^{-1}$, the
+algorithm with parameter $\tau$ returns bases whose cost approaches $d+dp/(2\tau^2)$, which gives the
+lower bound on $\kappa(\tau)$; the upper bound is Theorem~\ref{thm:algo}.
+\end{proof}
+
+On these frames the algorithm is far from optimal: by two applications of Lemma~\ref{lem:pivot},
+the double exchange of a row of each type for a column of each class costs $2d+p-4+2c^{-2}$, which
+equals $B(U)$ in exhaustive checks with $c=0.99$ and $d,p\in\{4,6,8\}$, so $\cost(J)/B(U)$ is at least of
+order $\min\{d,p\}$. The guarantee bounds the worst case $B_{n,d}$; it is not an approximation ratio.
+On the designs of Proposition~\ref{prop:half}(b) with $b=0.153892$, steps (2)--(3) started at the design basis
+return a cost of at least $0.5795\,v^2$, whereas from the output of column-pivoted QR the algorithm finds far cheaper bases
+($m\le4$; section~\ref{SM-structured}).
+
+%=====================================================================
+\section{Column selection with random trailing singular vectors}\label{sec:colsel}
+Let $A\in\R^{M\times n}$ have a full singular value decomposition $A=U_A\Sigma V^\top$,
+$V=[V_1\ V_2]$ with $V_1\in\R^{n\times d}$, let $A_d$ be the truncated decomposition of rank $d$,
+and write $A_{:,J}$ for the columns of $A$ indexed by $J$. Following Zamarashkin and
+Osinsky~\cite{zo21}, suppose that $V_2=V_2^0O$, where $V_2^0$ is an orthonormal basis of the orthogonal
+complement of the range of $V_1$ and $O$ is Haar-distributed on the orthogonal group $\mathrm{O}(n-d)$, independent of
+$U_A$, $\Sigma$, and $V_1$. Thus the dominant right singular subspace is arbitrary, and the trailing
+right singular vectors are random. This holds, for instance, when $V$ is Haar-distributed independently of
+$U_A$ and $\Sigma$.
+
+\begin{corollary}[Semi-random column selection]\label{cor:semirandom}
+In this model let $J$ be a $d$-set chosen as a function of $V_1$, with $\det(V_1)_J\ne0$. Then
+\[
+\E_O\|A-A_{:,J}A_{:,J}^\dagger A\|_F^2\le\Bigl(1+\frac{\|(V_1)_J^{-1}\|_F^2-d}{n-d}\Bigr)\|A-A_d\|_F^2 .
+\]
+For $d\ge2$, $n-d\ge2$, and the set returned by Algorithm~\ref{alg:main} with parameter $\tau>1$ applied to
+$U=V_1$, the factor is at most $1+\tau^2\bigl(\frac34d+\frac7{12}\frac{n-1}{n-d}\bigr)$, hence at most
+\mbox{$1+\tau^2(\frac34d+\frac76)$} for $n\ge2d$, which is $(\frac34+o(1))d$ for $\tau=1+1/n$. Volume sampling gives the factor $d+1$, also
+deterministically~\cite{cortinoviskressner,deshpanderademacher}; this factor is optimal for
+$n=d+1$~\cite{drvw}, where the model imposes no restriction.
+\end{corollary}
+
+\begin{proof}
+Let $U_A=[U_1\ U_2]$ and let $\Sigma_1,\Sigma_2$ be the diagonal blocks of $\Sigma$ of sizes
+$d\times d$ and $(M-d)\times(n-d)$, so that $\|\Sigma_2\|_F=\|A-A_d\|_F$. Write $\hat V=(V_1)_J$ and
+$(V_2)_J$ for the rows $J$ of $V_2$. Then
+$A_{:,J}=U_1\Sigma_1\hat V^\top+U_2\Sigma_2(V_2)_J^\top$, and with $Z=\hat V^{-\top}V_1^\top$,
+\[
+A-A_{:,J}Z=U_2\Sigma_2\bigl(V_2^\top-(V_2)_J^\top\hat V^{-\top}V_1^\top\bigr).
+\]
+Since $V_2^\top V_1=0$ and $V_1$ has orthonormal columns, the two terms are orthogonal and
+$\|A-A_{:,J}Z\|_F^2=\|\Sigma_2\|_F^2+\|\Sigma_2O^\top X\|_F^2$ with $X=(V_2^0)_J^\top\hat V^{-\top}$.
+As $\E\,O^\top XX^\top O=\frac{\|X\|_F^2}{n-d}I$, the expectation of the second term is
+$\|\Sigma_2\|_F^2\|X\|_F^2/(n-d)$. The rows of $[V_1\ V_2^0]$ are orthonormal, so
+$(V_2^0)_J(V_2^0)_J^\top=I-\hat V\hat V^\top$ and $\|X\|_F^2=\tr\bigl(\hat V^{-1}(I-\hat V\hat
+V^\top)\hat V^{-\top}\bigr)=\|\hat V^{-1}\|_F^2-d$. Finally $A_{:,J}A_{:,J}^\dagger A$ is the best
+approximation of $A$ with columns in the range of $A_{:,J}$. The second statement follows from
+Theorem~\ref{thm:algo} with $p=n-d$.
+\end{proof}
+
+The computation is due to Zamarashkin and Osinsky~\cite[Thm.~3, Rem.~5]{zo21} and is used in~\cite[Thm.~5, Rem.~4]{osinsky23}
+with the best $J$; we include the proof because we apply it to a set computed in polynomial time
+from one truncated singular value decomposition of $A$, as in~\cite{osinsky}. With the best $J$ the
+factor is at most \mbox{$1+(B(V_1)-d)/(n-d)$}, and this is sharp.
+
+\begin{proposition}[Sharpness]\label{prop:sharp}
+In the model above let $M\ge n$, $\Sigma_1=sI_d$, let all $n-d$ trailing singular values equal
+$\varepsilon$ with $0<\varepsilon\le s$, and put $\delta=\varepsilon/s$. For a $d$-set $J$ the error
+$E_J=\|A-A_{:,J}A_{:,J}^\dagger A\|_F^2$ does not depend on $O$, and:
+\begin{enumerate}
+\item[(a)] if $\hat V=(V_1)_J$ is invertible, then
+\[
+E_J=\varepsilon^2\Bigl(n-d+\sum_{i=1}^d\frac{(1-\delta^2)g_i}{1+\delta^2g_i}\Bigr),
+\]
+where $g_1,\dots,g_d$ are the eigenvalues of $X^\top X$, $X=(V_2^0)_J^\top\hat V^{-\top}$, so that
+$\sum_ig_i=\|\hat V^{-1}\|_F^2-d$;
+\item[(b)] if $\hat V$ is singular, then $E_J\ge s^2$;
+\item[(c)] as $s/\varepsilon\to\infty$, $\min_JE_J/\|A-A_d\|_F^2\to1+(B(V_1)-d)/(n-d)$.
+\end{enumerate}
+Consequently the supremum over the model, for any $M\ge n$, of the ratio of
+$\E_O\min_J\|A-A_{:,J}A_{:,J}^\dagger A\|_F^2$ to $\|A-A_d\|_F^2$ equals
+\[
+1+\frac{B_{n,d}-d}{n-d}=\frac{B_{n,n-d}}{n-d}.
+\]
+\end{proposition}
+
+\begin{proof}
+With $G=A^\top A$ we have $E_J=\tr G-\tr\bigl(G_{:,J}G_{J,J}^\dagger G_{J,:}\bigr)$, and
+$G=s^2V_1V_1^\top+\varepsilon^2(I-V_1V_1^\top)$ does not depend on $O$. Write
+$A=sU_1V_1^\top+\varepsilon U_2'V_2^\top$, where $U_2'$ consists of the first $n-d$ columns of $U_2$.
+(a) Since $(V_2)_J=(V_2^0)_JO$, we get $A_{:,J}\hat V^{-\top}=s(U_1+\delta\Xi)$ with $\Xi=U_2'O^\top X$,
+so $\operatorname{range}A_{:,J}=\operatorname{range}Y$ for $Y=U_1+\delta\Xi$. Here $U_1^\top\Xi=0$ and
+$\Xi^\top\Xi=X^\top X=:H$, so $Y^\top Y=I+\delta^2H$, and $Y^\top A=sV_1^\top+\delta\varepsilon X^\top
+OV_2^\top$ gives $Y^\top AA^\top Y=s^2I+\delta^2\varepsilon^2H$. Hence
+\[
+E_J=\|A\|_F^2-\tr\bigl((I+\delta^2H)^{-1}(s^2I+\delta^2\varepsilon^2H)\bigr)
+=ds^2+(n-d)\varepsilon^2-\sum_i\frac{s^2+\delta^2\varepsilon^2g_i}{1+\delta^2g_i},
+\]
+which is the stated formula because $s^2\delta^2=\varepsilon^2$. The trace of $H$ was computed in
+the proof of Corollary~\ref{cor:semirandom}. (b) Let $\hat Vu=0$, $\|u\|=1$. Then
+$AV_1u=sU_1u$, and since $\|V_1u\|=1$, $E_J\ge\|(I-P_J)AV_1u\|^2$, where $P_J$ is the orthogonal
+projector onto $\operatorname{range}A_{:,J}$. Every column of $A_{:,J}$ is
+$sU_1\hat V^\top e_j+\varepsilon U_2'(V_2)_J^\top e_j$; the first term is orthogonal to $U_1u$
+because $(\hat V^\top e_j)^\top u=e_j^\top\hat Vu=0$, and the second lies in the range of $U_2'$,
+which is orthogonal to $U_1$. Hence $\operatorname{range}A_{:,J}\perp U_1u$ and
+$E_J\ge\|sU_1u\|^2=s^2$. (c) Divide by
+$\|A-A_d\|_F^2=(n-d)\varepsilon^2$ and let $\delta\to0$ in (a) and (b). For the last statement,
+Corollary~\ref{cor:semirandom} with the best $J$ gives the upper bound, since
+$\E_O\min_J\le\min_J\E_O$, and (c) with $B(V_1)$ close to $B_{n,d}$ gives the lower bound; the
+equality with $B_{n,n-d}/(n-d)$ is the duality of section~\ref{sec:prelim}.
+\end{proof}
+
+Up to scaling and a left factor with orthonormal columns, which do not change the ratio, the matrices of
+Proposition~\ref{prop:sharp} are those of~\cite[Thm.~3]{osinsky23}. Osinsky observed that the
+lower bound and the averaged upper bound of~\cite{osinsky23} have the same form~\cite[section~5]{osinsky23}; the extremal
+matrices there have a flat trailing spectrum, so they lie in the model of~\cite[Rem.~4]{osinsky23}, and
+within this model the two bounds are one and the same constant. The results on $B_{n,d}$ are thus
+statements about column selection in this model. The optimal factor is at most $d+1$ by volume
+sampling and at most $(\frac34+o(1))d$ constructively for $n\ge2d$. At $n=2d$, according to the
+unrefereed manuscript~\cite{bb}, it lies between $(0.55-o(1))\sqrt d$
+and $\frac d3+O(\sqrt d)$, and it is conjectured there to be $O(\sqrt d)$. By
+section~\ref{sec:power}, whenever $n\le d^{O(1)}$, no determinantal-power sampler certifies a factor
+$O(d^{1-\eta})$ with $\eta>0$. For fixed $d$ the optimal factor tends to $1+\beta_d$ as $n\to\infty$, where
+$\beta_d=\lim_nB_{n,d}/n\le(d+2)/3$ as reported in~\cite{bb} (for $d=2$, \cite{bb} reports $\beta_2=\frac43$,
+so the factor tends to $\frac73$). For Haar $V$ at $n=2d$, the local-search estimates of section~\ref{sec:haar}
+correspond to factors of $0.68$--$0.77\sqrt d$ for $30\le d\le256$. The set returned by
+Algorithm~\ref{alg:main} depends on $V_1$ only through its range, so it can be computed from $A$
+whenever $\sigma_d>\sigma_{d+1}$.
+
+%=====================================================================
+\section{Determinantal samplers and their limits}\label{sec:power}
+
+The existential bounds of~\cite{avronboutsidis,bb} are $B(U)\le\E_{\pi_\alpha}[\cost]$ with
+$\alpha=1$ and $\alpha=2$. We show that no $\pi_\alpha\propto w_J^\alpha$ certifies
+$B_{2d,d}=O(d^{2-\varepsilon})$ through its mean, even if $\alpha$ depends on $n$ and $d$. Write
+$M_\alpha(n,d)=\sup_U\E_{\pi_\alpha}[\cost]$ and $N=dp$.
+
+\begin{theorem}[Power-sampler barrier]\label{thm:barrier}
+Let $n=d+p$, $p\ge1$, $N=dp$.
+\begin{enumerate}
+\item[(i)] $M_\alpha=+\infty$ for $0<\alpha<1$, and $M_1=d(p+1)$.
+\item[(ii)] For every $\alpha\ge1$, $M_\alpha\ge d+N/(2\alpha-1)$.
+\item[(iii)] For every $\alpha>0$, $M_\alpha\ge d+N^{1-1/\alpha}/2$.
+\item[(iv)] If $N\ge e^e$ and $\ell=\ln N$, then for every $\alpha>0$,
+$M_\alpha-d\ge N(\ln\ell-\ln\ln\ell)/(2\ell)$.
+\end{enumerate}
+In particular, $M_\alpha\ge d+c_0N\ln\ln N/\ln N$ for every $\alpha>0$ and $N\ge3$, with
+$c_0=(1-e^{-1})/2$; for $n=2d$ and any choice $\alpha=\alpha(d)$ this is
+$\sup_U\E_{\pi_\alpha}[\cost]\ge d+c_0d^2\ln\ln(d^2)/\ln(d^2)$ for $d\ge2$.
+\end{theorem}
+
+\begin{proof}
+(i) Let $V=[I_d;T]$ with $T$ generic except $t_{11}=\varepsilon$, and $U=V(V^\top V)^{-1/2}$
+(bases and ratios of the $w_J$ are unchanged). For $J_0=\{1,\dots,d\}$ and
+$J=J_0-\{1\}+\{d+1\}$ (the first row of $T$) we have $w_J=\varepsilon^2w_{J_0}$, and
+$\cost(J)\ge g_{J_0-\{1\}}/w_J\ge w_{J_0}/w_J$ by~\eqref{eq:cofactor}. Since $w\le1$,
+$\sum_Kw_K^\alpha\le\binom nd$, so
+$\E_{\pi_\alpha}[\cost]\ge\varepsilon^{2(\alpha-1)}w_{J_0}^\alpha/\binom nd\to\infty$ as
+$\varepsilon\to0$ when $\alpha<1$. The value of $M_1$ is Proposition~\ref{prop:alpha} together
+with (ii) at $\alpha=1$.
+
+(ii) Let $X\in\R^{n\times d}$ have i.i.d.\ standard Gaussian entries and $X=UR$ its thin QR
+factorization; $U$ is Haar on the Stiefel manifold and independent of $R$. For
+$J=\{1,\dots,d\}$ and $A=X_J$ we have $U_J=AR^{-1}$, so $\cost_U(J)=\|UU_J^{-1}\|_F^2=\|XA^{-1}\|_F^2$
+and $|\det A|^{2\alpha}=w_J^\alpha|\det R|^{2\alpha}$. By independence,
+$\E[|\det A|^{2\alpha}\|XA^{-1}\|_F^2]/\E|\det A|^{2\alpha}=\E[w_J^\alpha\cost_U(J)]/\E[w_J^\alpha]$.
+The rows outside $J$ are independent of $A$, so
+$\E[\|XA^{-1}\|_F^2\mid A]=d+p\|A^{-1}\|_F^2=d+p\sum_jh_j^{-2}$, where $h_j$ is the distance of
+row $j$ of $A$ from the span of the others. Conditionally on the other rows, $h_j=|Z|$ with
+$Z\sim N(0,1)$ and $|\det A|=|Z|\cdot\mathrm{vol}$ with $\mathrm{vol}$ independent of $Z$; hence
+the $|\det A|^{2\alpha}$-tilted mean of $h_j^{-2}$ is
+$\E|Z|^{2\alpha-2}/\E|Z|^{2\alpha}=1/(2\alpha-1)$. Thus
+$\E[w_J^\alpha\cost_U(J)]/\E[w_J^\alpha]=d+N/(2\alpha-1)$ for every $J$ by exchangeability, and
+summing over $J$ gives $\E[\mathcal Z_\alpha\,\E_{\pi_\alpha}[\cost]]/\E[\mathcal Z_\alpha]=d+N/(2\alpha-1)$ with
+$\mathcal Z_\alpha=\sum_Jw_J^\alpha$. A weighted average does not exceed the supremum.
+
+(iii) Let $x\in\{\pm1\}^p$, $y\in\{\pm1\}^d$, $c\in(0,1]$, and $V=[I_d;\,cxy^\top]$. The tableau of
+$J_0$ has rank one, so the bases are $J_0$ ($w\propto1$) and the $N$ single exchanges
+$J_0-j+i$ ($w\propto c^2$). By~\eqref{eq:tableau}, $\cost(J_0)=d+c^2N$; by the Johnson-graph form
+of section~\ref{sec:prelim}, a single exchange $J_1$ has basis neighbors $J_0$ (ratio $c^{-2}$)
+and the $(d-1)+(p-1)$ single exchanges sharing its entering or leaving index (ratio $1$), so
+$\cost(J_1)=2d+p-2+c^{-2}$. Hence
+\[
+\E_{\pi_\alpha}[\cost]=d+\frac{c^2N+Nc^{2\alpha}(d+p-2+c^{-2})}{1+Nc^{2\alpha}}
+\ge d+\frac{c^2N}{1+Nc^{2\alpha}},
+\]
+and $c^2=N^{-1/\alpha}$ gives (iii).
+
+(iv) Put $\alpha_0=\ell/(\ln\ell-\ln\ln\ell)\ge1$. For $\alpha<1$ use (i); for
+$1\le\alpha\le\alpha_0$, (ii) gives $M_\alpha-d\ge N/(2\alpha_0)$; for $\alpha\ge\alpha_0$, (iii)
+gives $M_\alpha-d\ge\tfrac12Ne^{-\ell/\alpha_0}=N\ln\ell/(2\ell)$. Both are at least the
+stated bound. For the last statement, $\ln x\le x/e$ with $x=\ln\ell$ turns (iv) into
+$M_\alpha-d\ge c_0N\ln\ell/\ell$ when $N\ge e^e$; for $3\le N<e^e$, (i) for $\alpha<1$, (ii) for $1\le\alpha\le2$ and (iii)
+for $\alpha\ge2$ give $M_\alpha-d\ge\min\{N/3,\sqrt N/2\}=\sqrt N/2$, and
+$\sqrt N/2\ge c_0N\ln\ln N/\ln N$ on this interval (their ratio decreases to $1.10$).
+\end{proof}
+
+\begin{remark}\label{rem:barrier}
+(a) Part (ii) at $\alpha=2$ is the Gaussian-tilt computation of~\cite[Prop.~3.4]{bb}, which shows
+that the constant $1/3$ is sharp for $\pi_2$. (b) Theorem~\ref{thm:barrier} does not exclude
+$M_\alpha\le d+C\,N/\alpha$ for $2\le\alpha\le\theta\ln N/\ln\ln N$ with $\theta\le1$ (part (iii) excludes it
+for $\alpha\ge\theta'\ln N/\ln\ln N$ with a fixed $\theta'>1$); with $\alpha\asymp\ln d/\ln\ln d$ this would give
+$B_d=O(d^2\ln\ln d/\ln d)$, the best that such means can certify by (iv). (c)~A frame-dependent
+choice of $\alpha$ is not covered.
+(d) If all nonzero $d\times d$ minors of $U$ have the same modulus, then $w_J$ is constant on bases
+and all $\pi_\alpha$ coincide with the uniform distribution on bases. This holds for the
+\emph{graphic frame} $U=X(X^\top X)^{-1/2}$ of a connected graph $G$ on $V$ vertices, where $X$ is
+its signed edge--vertex incidence matrix with one column deleted ($n$ edges, $d=V-1$); bases are spanning
+trees, and $\cost(J)$ is the total stretch of the edges of $G$ with respect to the tree
+$J$~\cite{avronboutsidis}. For a bounded-degree expander a breadth-first spanning tree has stretch
+$O(\log V)$ per edge, since the diameter is $O(\log V)$, so $B(U)=O(n\log n)$. The common mean of
+all $\pi_\alpha$ is the expected total stretch of the uniform spanning tree, which on random
+$4$-regular graphs with $V\in\{50,100,200,400,800\}$ we measured to be $0.69$--$0.81\sqrt V$ per edge
+(section~\ref{SM-ust}), consistent with the $\sqrt V$ scale of distances in uniform spanning trees
+of expanders~\cite{mns}. Determinantal samplers thus appear to be polynomially suboptimal
+on individual frames; this rests on measurements, not on a proof.
+\end{remark}
+
+%=====================================================================
+\section{Nystr\"om approximation at high contrast}\label{sec:nystrom}
+Let $K\succ0$ be an $n\times n$ kernel matrix with precision matrix
+$L=K^{-1}$. For a set $I$ of $k$ retained indices with complement $J$, the trace error of the
+Nystr\"om approximation is
+\[
+F_K(I)=\tr\bigl(K-K_{:,I}K_{II}^{-1}K_{I,:}\bigr)=\tr\bigl((L_{JJ})^{-1}\bigr).
+\]
+Under volume (``$k$-DPP'') sampling, $\Pr(I)\propto\det K_{II}$, the expected error is
+$y_k={}$\mbox{$(k+1)e_{k+1}(\lambda)/e_k(\lambda)$}~\cite{belabbaswolfe,guruswamisinop}, where the $e_j$ are the elementary symmetric polynomials of the
+spectrum $\lambda$ of $K$; hence the best deterministic choice satisfies $x_k:=\min_IF_K(I)\le y_k$.
+Amsel et al.~\cite[Problem~4.7]{amsel} asked whether this classical bound is tight in the worst case
+over orientations of a fixed spectrum. We formalize the question as follows: with
+$\Rk=\max_Q x_k(Q\Lambda Q^\top)/y_k$, where $Q$ ranges
+over the orthogonal matrices and $\Lambda=\operatorname{diag}(\lambda)$, is $\Rk$ bounded below by a
+positive constant independent of $n$, $k$, and $\lambda$, or even equal to one? For two eigenvalues,
+the larger of multiplicity $k$ and the smaller of multiplicity $m=n-k$, $\Rk\to B_{n,m}/(m(k+1))$ as
+their ratio tends to infinity (see the paragraph after Proposition~\ref{prop:contrast}), and the problem becomes column selection in
+$\bigl(\begin{smallmatrix}V_1^\top\\ \varepsilon I\end{smallmatrix}\bigr)$ as $\varepsilon\to0$, where the columns of $V_1\in\R^{n\times k}$ form an orthonormal basis of the eigenspace of the larger eigenvalue. Osinsky
+used these matrices for lower bounds on column approximation~\cite[Thm.~3]{osinsky23},
+Kozyrev and Osinsky~\cite[Rem.~1, Prop.~1]{kovolume} computed the volume-sampling value for them, and
+the manuscript~\cite[Prop.~3.1]{bb} states the reduction in this form. The next result gives an
+explicit, scale-free range of finite contrasts in which volume sampling is provably not tight and
+Algorithm~\ref{alg:main} outperforms it. (Greedy column selection for Nystr\"om approximation is compared
+with volume sampling in~\cite{fornacelindsey}.)
+
+\begin{proposition}[Finite contrast]\label{prop:contrast}
+Let $P$ be an orthogonal projection of rank $r$ on $\R^n$, $p=n-r$, $t>0$, $K=(I+tP)^{-1}$ and
+$k=p$, so that the spectrum consists of $p$ ones and $r$ copies of $(1+t)^{-1}$. Then
+\[
+\Rk\le\frac{B_{n,r}}{t\,y_k},\qquad
+\frac{t\,y_k}{r(p+1)}=\frac{t\sum_{j\ge0}\binom r{j+1}\binom pj(1+t)^{-j-1}}{r\sum_{j\ge0}\binom rj\binom pj(1+t)^{-j}},
+\]
+and, for $r,p\ge2$, the set $I=J^c$, where $J$ is returned by Algorithm~\ref{alg:main} with parameter $\tau>1$ applied to $U$ with
+$P=UU^\top$, satisfies
+\mbox{$F_K(I)\le\bigl(r+\tau^2(\frac34rp+\frac7{12}(n-1))\bigr)/t$}. If $r,p\to\infty$ and $t/(rp)\to c\in(0,\infty)$,
+then $t\,y_k/(r(p+1))\to g(c)$, where $g(c):=\sqrt c\,I_1(2/\sqrt c)/I_0(2/\sqrt c)$ and $I_0,I_1$ are modified
+Bessel functions of the first kind, and therefore
+\[
+\limsup \Rk\le\frac3{4g(c)},\qquad
+\limsup\frac{F_K(I)}{y_k}\le\frac{3\tau^2}{4g(c)}.
+\]
+Here $g$ is increasing, $g(c)\to0$ as $c\to0$ and $g(c)\to1$ as $c\to\infty$, and $g(c)>\frac34$
+for $c>c_*\approx1.34275$.
+\end{proposition}
+
+\begin{proof}
+Write $P=UU^\top$. For $|J|=r$, $L_{JJ}=I+tU_JU_J^\top$ has eigenvalues $1+t\sigma_i^2$, where
+$\sigma_i$ are the singular values of $U_J$, so
+$F_K(J^c)=\sum_i(1+t\sigma_i^2)^{-1}<t^{-1}\|U_J^{-1}\|_F^2$ for every basis $J$. Hence
+$x_k\le B(U)/t\le B_{n,r}/t$ for every orientation, and the same bound with $\cost(J)$ applies to the
+algorithm. The degree-$p$ and degree-$(p+1)$ elementary symmetric polynomials of the spectrum are
+$\sum_j\binom rj\binom pj a^j$ and $\sum_j\binom r{j+1}\binom pja^{j+1}$, $a=(1+t)^{-1}$, which gives the
+formula for $y_k=(p+1)e_{p+1}/e_p$. For the limit,
+$\binom rj\binom pja^j\to c^{-j}/j!^2$ and $t\binom r{j+1}\binom pja^{j+1}/r\to c^{-j}/(j!(j+1)!)$ for each
+$j$. Both are dominated by $(2/c)^j/j!^2$ once $t\ge c\,rp/2$, and the two series sum to
+$I_0(2/\sqrt c)$ and $\sqrt c\,I_1(2/\sqrt c)$. The first bound follows from the second by letting
+$\tau\downarrow1$, since $x_k\le F_K(I)$ for every orientation and $y_k$ does not depend on it.
+Finally, for $h>0$ let $S_\nu(h)=\sum_{i\ge0}h^i/(i!\,(i+\nu)!)$. Then $g(1/h)=S_1(h)/S_0(h)=\E[1/(X_h+1)]$
+with $\Pr(X_h=i)\propto h^i/i!^2$, a family with monotone likelihood ratio in $h$, so $g$ is
+increasing; its limits at $0$ and $\infty$ follow from $I_1(x)/I_0(x)\to1$ as $x\to\infty$
+and $I_1(x)/I_0(x)\sim x/2$ as $x\to0$.
+\end{proof}
+
+\paragraph{The limit of infinite contrast} For fixed $n$ and $r$, the first inequality of
+Proposition~\ref{prop:contrast} is asymptotically sharp as $t\to\infty$: both sides tend to
+$B_{n,r}/(r(p+1))$. Indeed, by the proof, $t\,F_K(J^c)=\sum_it/(1+t\sigma_i^2)$ increases with $t$ to
+$\cost(J)$ if $J$ is a basis and to $\infty$ otherwise, so $t\,x_k$ increases to $B(U)$ for each $U$;
+since each $t\,x_k$ is bounded by $B(U)\le B_{n,r}$, $\sup_Ut\,x_k\to B_{n,r}$, while
+$t\,y_k\to r(p+1)$ by the series of the proof.
+
+The series $S_\nu$ also appear in~\cite[Prop.~9.3]{bb}, and the inequality $x_k\le B(U)/t$ in the
+proof of~\cite[Thm.~7.4]{bb}; new here are its combination with Theorem~\ref{thm:algo}, which gives
+the range $c>c_*$, and the guarantee for the algorithm. The manuscript~\cite[Prop.~7.2]{bb} also
+reports that $\Rk\ge B_{n,r}/(r(p+1))$ at every contrast. Numerical checks, including Haar
+orientations, where the algorithm does much better than volume sampling, are in
+section~\ref{SM-nystrom}.
+
+%=====================================================================
+\section{Numerical experiments}\label{sec:numerics}
+
+\subsection{Lower bounds for \texorpdfstring{$B_{n,d}$}{B(n,d)}}\label{sec:lower}
+For each $(n,d)$ with $n\le12$ and $2\le d\le n/2$ we maximize $B(U)$ by an active-set
+polish on the Stiefel manifold (section~\ref{SM-cert}), from $40$ random starts, and certify the values in exact rational
+arithmetic: if $X\in\R^{n\times d}$ has full column rank and $U$ is an orthonormal basis of its column
+space, then $\det U_J\ne0$ if and only if $\det X_J\ne0$, and then
+$\|U_J^{-1}\|_F^2=\|XX_J^{-1}\|_F^2$, so every rational $X$ gives
+$B_{n,d}\ge\min_J\|XX_J^{-1}\|_F^2$. We evaluate this exactly on all $\binom nd$ subsets, for the
+stored double-precision frame, whose entries are dyadic rationals (section~\ref{SM-cert}), or for the
+frame of an integer $X$: the graphic frame of $K_3$ with every edge repeated
+$n/3$ times for $(n,2)$ with $n\in\{6,9,12\}$, the cographic frame of $K_{3,3}$ for $(9,4)$, the frame
+of $R_{10}$ for $(10,5)$, and a graphic frame for $B_9\ge39$. All values are rounded down; they are
+lower bounds for $B_{n,d}$ and are not claimed to be optimal.
+
+\begin{table}[t]
+\caption{Certified lower bounds for $B_{n,d}$ (exact values of $\min_J\|XX_J^{-1}\|_F^2$ for the
+frames of section~\ref{sec:lower}, rounded down to four decimals). $^\dagger$: the frame of the regular matroid $R_{10}$
+(section~\ref{SM-cert}), better than the multistart value $18.3722$. By duality
+$B_{n,n-d}=B_{n,d}+n-2d$.}
+\label{tab:extremal}
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n\backslash d$ & 2 & 3 & 4 & 5 & 6\\
+\midrule
+% generated from table_extremal.tex
+4 & 5.2360 &  &  &  &  \\
+5 & 6.5615 &  &  &  &  \\
+6 & 8.0000 & 9.1595 &  &  &  \\
+7 & 9.2749 & 10.6248 &  &  &  \\
+8 & 10.6055 & 12.1528 & 13.6626 &  &  \\
+9 & 12.0000 & 13.7429 & 16.0000 &  &  \\
+10 & 13.2915 & 15.4193 & 17.5371 & $20.0000^\dagger$ &  \\
+11 & 14.6234 & 16.8868 & 18.4230 & 20.4991 &  \\
+12 & 16.0000 & 18.3996 & 20.8828 & 22.2097 & 24.6055 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Small balanced values} We obtain $B_2\ge5.2360$, in agreement with the value $3+\sqrt5$ reported in~\cite{bbtwo}, $B_3\ge9.1595$,
+$B_4\ge13.6626$, $B_5\ge20$, $B_6\ge24.6055$ (numerically $21+\sqrt{13}$), $B_7\ge28.6983$, $B_8\ge34.7869$, $B_9\ge39$; in
+particular $B_d/(d(d+1))$ is at least $0.872$, $0.763$, $0.683$, $0.666$, $0.585$, $0.512$, $0.483$,
+$0.433$ for $d=2,\dots,9$. The values for $d=7,8,9$ come from graphic frames (Remark~\ref{rem:barrier}(d))
+of triangle-free graphs with $d+1$ vertices and $2d$ edges (section~\ref{SM-cert}), followed for
+$d=7,8$ by the polish; all these values are certified exactly as above. For most entries the best frame has many $d\times d$ minors that vanish or nearly vanish, so
+extremal frames tend to be far from generic.
+
+\subsection{Haar frames}\label{sec:haar}
+We drew Haar frames with $n=2d$ and $4\le d\le120$, from $20$ frames at $d=4$ to three at $d=120$,
+and ran local search from the output of Algorithm~\ref{alg:main} with $\tau=1+10^{-9}$ (step (2)
+used single exchanges throughout and double exchanges only for $d\le30$). The means over the frames
+lie between $0.69\,d^{3/2}$ and $0.89\,d^{3/2}$ ($0.69$--$0.73\,d^{3/2}$ for $30\le d\le120$;
+Figure~\ref{SM-fig-scaling}), and individual frames give $0.60$--$1.11\,d^{3/2}$. On the independent samples of Table~\ref{tab:ablation} the means are
+$0.682$, $0.719$, and $0.767\,d^{3/2}$ at $d=64,128,256$, a local exponent of about $1.58$. Local
+search gives upper estimates of $B(U)$, so these values do not determine the growth of $B(U)$ for
+Haar frames.
+
+For $4\le d\le10$ we compared with the exact $B(U)$, computed by enumeration on $64$ frames.
+Algorithm~\ref{alg:main} with $\tau=1.01$ was optimal on $53$ of them, within $6.8\%$ of the optimum
+on all, and within $0.35\%$ on average; the best of five local searches from random starts was
+optimal on $60$ but up to $20\%$ above the optimum on the others. On the $25$ multistart frames computed for
+Table~\ref{tab:extremal}, on which many bases tie at the minimum to the precision
+of the stored frames, the algorithm returns an optimal basis in every case, up to relative error
+$10^{-5}$, while greedy selection, the $\tau$-local maximum-volume basis for single exchanges, pivoted QR, and derandomized volume sampling are above the optimum
+on three to eight of them, by up to $12.5\%$ (section~\ref{SM-structured}).
+
+\begin{table}[t]
+\caption{Haar frames with $n=2d$, $\tau=1.01$: mean ${\cost}/d^{3/2}$ of the returned basis and,
+in parentheses, mean seconds (NumPy, one four-core machine), over $10,10,10,5,3,2$ frames for
+$d=16,\dots,512$. Early: with early stopping. LS: local search (best single exchanges until none
+lowers the cost). VS: best of $100$ independent volume samples per frame (seconds for all $100$). A dash: not run (running time).}
+\label{tab:ablation}
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$d$ & 16 & 32 & 64 & 128 & 256 & 512\\
+\midrule
+pivoted QR & 0.799 (0.00) & 0.817 (0.00) & 0.792 (0.00) & 0.907 (0.05) & 0.921 (0.14) & 1.072 (0.19)\\
+greedy selection & 0.756 (0.00) & 0.773 (0.00) & 0.748 (0.01) & 0.792 (0.13) & 0.873 (0.43) & 0.953 (4.33)\\
+QR + LS & 0.739 (0.00) & 0.730 (0.00) & 0.705 (0.00) & 0.758 (0.07) & 0.820 (0.17) & 0.935 (0.42)\\
+Alg.~\ref{alg:main}, early & 0.757 (0.00) & 0.755 (0.00) & 0.748 (0.00) & 0.841 (0.06) & 0.880 (0.21) & 1.005 (0.26)\\
+Alg.~\ref{alg:main} & 0.732 (0.00) & 0.703 (0.01) & 0.682 (0.14) & 0.722 (3.42) & 0.782 (158) & --\\
+Alg.~\ref{alg:main} + LS & 0.721 (0.00) & 0.700 (0.01) & 0.682 (0.14) & 0.719 (3.42) & 0.767 (158) & --\\
+\midrule
+VS, best of $100$ & 1.002 (0.04) & 1.334 (0.10) & 1.937 (0.30) & 2.540 (1.13) & 3.626 (10.2) & 5.434 (114)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation and running time}\label{sec:ablation}
+Table~\ref{tab:ablation} separates the steps of Algorithm~\ref{alg:main} on Haar frames and adds a
+cheap baseline: pivoted QR followed by local search on the cost (best single exchange by
+Lemma~\ref{lem:pivot}, repeated until none lowers the cost). For $d\le256$, step (2) performed at
+most $12$ exchanges, against the bound $\log\binom nd/(2\log\tau)\approx4000$ already at $d=60$. On
+every frame the basis of step (1) satisfies $\cost(J)\le0.27\,C_\tau$, so early stopping makes no
+exchange in step (2); its output is $3$--$16\%$ above that of the full algorithm. The baseline has no
+worst-case guarantee beyond that of its starting basis, but on Haar frames it closes most of the gap
+between pivoted QR and the algorithm; the algorithm is $1$--$5\%$ better than the baseline, at a much
+higher cost, dominated by the $O(p^2d^2)$ scan of the double exchanges. The best of $100$ volume samples, $1.0$--$5.4\,d^{3/2}$,
+is above every deterministic method. On Haar frames every method is thus far below the worst-case
+guarantees.
+
+On the structured frames of section~\ref{sec:limits} with $d=p=40$ and $c=0.999$, however, the steps
+matter. On the rank-one frame of Proposition~\ref{prop:rankone}, pivoted QR and step~(2) return
+$J_I$, of cost $0.998\,d(p+1)$, and step (3) brings it down to $0.073\,d(p+1)=B(U)$. On the rank-two
+frame of Proposition~\ref{prop:algconst}, every method that starts from pivoted QR, local search
+included, returns $0.511\,d(p+1)$, while greedy selection returns $0.072\,d(p+1)$. In practice we
+therefore recommend returning the best of the bases computed by the algorithm, by greedy selection,
+and by QR with local search, which keeps the guarantee of Theorem~\ref{thm:algo}. Other tolerances,
+ratios $n/d$, perturbed versions of these frames, graphic frames, and kernel frames are compared in
+section~\ref{SM-structured}.
+\subsection{Sensor placement}\label{sec:deim}
+DEIM~\cite{chaturantabut} reconstructs a function
+from its values at $d$ sensors $J$ as $\hat f=UU_J^{-1}f_J$, where $U$ is a proper
+orthogonal decomposition (POD) basis; with independent zero-mean sensor noise of variance
+$\sigma^2$, the expected squared error due to the noise is $\sigma^2\|U_J^{-1}\|_F^2$, our cost.
+On the two standard test functions of~\cite{chaturantabut} (Table~\ref{SM-tab-cost}), the original
+DEIM selection amplifies the noise $1.07$--$2.4$ times as much as Q-DEIM (pivoted
+QR~\cite{drmacgugercin}); Algorithm~\ref{alg:main} with $\tau=1.01$ lowers the amplification of Q-DEIM by $0$--$19\%$,
+and Q-DEIM followed by local search by $0$--$22\%$. The lowest cost is attained three times by each
+of Q-DEIM and the convex relaxation of the cost (the A-criterion analogue of~\cite{joshiboyd}),
+both followed by local search. The best cost found exceeds the
+lower bound from the relaxation by $2.2\%$ to $52\%$, a gap that may be due to the bound as well as to the methods.
+The noise-free test error, which the cost does not control, is smallest in every case for a method
+that uses the cost, and mirror images of sensor sets change none of these comparisons
+(section~\ref{SM-deim}).
+
+
+%=====================================================================
+\section{Concluding remarks}\label{sec:conclusion}
+Square subset selection admits the polynomial-time guarantee $(\frac34+o(1))\,d(n-d+1)$, the
+corresponding factor $(\frac34+o(1))\,d$ holds for column selection with random trailing singular
+vectors, and the mean of no determinantal-power law certifies $B_d=O(d^{2-\varepsilon})$. The following questions remain open.
+\begin{enumerate}
+\item Is $B_d=O(d^{3/2})$, as conjectured in~\cite{bb}? Even $B_d=o(d^2)$ is open. Equivalently
+(Proposition~\ref{prop:sharp}): for $2d$ columns with random trailing right singular vectors, can $d$
+columns always achieve expected error $o(d)\,\|A-A_d\|_F^2$? For Haar frames, our upper estimates
+$0.68$--$0.77\,d^{3/2}$ for $30\le d\le256$ cannot decide whether $\E B(U)=O(d^{3/2})$.
+\item Is there a polynomial-time algorithm achieving the $d^2/3$ bound of~\cite{bb}, for instance by
+efficient sampling from $\pi_2\propto\det(U_J)^4$ (derandomizing it requires the sums
+$\sum_{J\supseteq S}\det(U_J)^4$), or one beating it? By Theorem~\ref{thm:barrier},
+an algorithm reaching $O(d^{2-\varepsilon})$ cannot be analyzed through the mean of a
+determinantal-power law.
+\item What is the best constant for a local maximum of the volume for exchanges of one or two rows followed by one exchange (between
+$0.5795$ and $\frac34$; the relaxation of section~\ref{SM-lp3} gives numerical evidence, not a
+proof, that $3\times3$ information could lower the upper bound to about $0.66$), and
+what is $\kappa(\tau)$? For local maxima with respect to exchanges of up to three rows, and for global
+maxima, the constant lies between $\frac12$ and $\frac34$; is it $\frac12$?
+\item Does an analogue of Theorem~\ref{thm:A} hold for $|J|=k>d$, where volume sampling gives a
+guarantee that decreases with $k$~\cite{avronboutsidis}, or for the spectral norm~\cite{kospectral}?
+\item In the setting of Proposition~\ref{prop:contrast} with $r/n\to\rho\in(0,1)$, for which growth
+of the contrast $t$ does volume sampling lose a constant factor, that is, $\limsup\Rk<1$? It does for
+$t\sim c\,rp$ with $c>1.343$; does it for some $t=o(rp)$?
+\item Determine $B_d$ exactly for small $d$, possibly by computer-assisted proofs.
+\end{enumerate}
+
+%=====================================================================
+\appendix
+\section{Proof of Lemma~\ref{lem:2x2}}\label{app:lemma31}
+We use the notation of Lemma~\ref{lem:2x2}, write $\alpha=a^2$, $\beta=b^2$, $\gamma=c^2$,
+$\delta=d^2$, and call the entries $a,b,c,d$ the \emph{corners}.
+
+\paragraph{Reduction} For a large corner $W(x)(4\mu^2-3X)-9X=4\mu^2(4X-3)-12X^2$ ($X=x^2$), so with $\mathcal L$ the set of
+large corners
+\begin{equation}\label{eq:phi}
+\Phi=4\mu^2\sum_{\mathcal L}(4X-3)-12\sum_{\mathcal L}X^2-9\sum_{\notin \mathcal L}X+12(\alpha+\delta)(\beta+\gamma);
+\end{equation}
+both expressions agree when $X=\frac34$. Row and column swaps, transposition, and sign changes of
+rows and columns preserve $\Phi$; they act transitively on corners and can make any three
+corners nonnegative. Put $u=|ad|$, $v=|bc|$. If $abcd\ge0$ then $\mu^2=(u-v)^2$; otherwise
+$\mu^2=(u+v)^2$, which is admissible only if $u+v\le1$. If $X,Y\in[0,\sigma]$ then
+$X+Y\le\sigma+XY/\sigma$. Let $\ell=|\mathcal L|$.
+
+The proof is a case analysis on $\ell$; each case is stated as a claim. A pattern with $\ell$ large
+corners is determined up to the symmetries above by $\ell$ and, for $\ell=2$, by whether the two
+large corners lie on a diagonal ($a,d$) or in a common row ($a,b$).
+
+\paragraph{No large corner} \emph{Claim: $\Phi\le0$ if $\ell=0$.} Here $\Phi=12st-9s-9t$ with $s=\alpha+\delta$, $t=\beta+\gamma\in[0,\frac32]$ is bilinear with vertex values
+$0,-\frac{27}2,-\frac{27}2,0$.
+
+\paragraph{Four large corners} \emph{Claim: $\Phi\le0$ if $\ell=4$.} Here $u,v\in[\frac34,1]$, so $\mu^2=(u-v)^2$. With $s=\alpha+\delta\in[2u,1+u^2]$ and
+$t=\beta+\gamma\in[2v,1+v^2]$,
+$\Phi=16(u-v)^2(s+t-3)+12(st-s^2-t^2+2u^2+2v^2)$, and
+$\partial_s\Phi=16(u-v)^2+12t-24s\le1+24-36<0$, likewise for $t$. Hence
+$\Phi\le(u-v)^2\bigl(32(u+v)-72\bigr)\le0$.
+
+\paragraph{Three large corners} \emph{Claim: $\Phi\le0$ if $\ell=3$.} Let $d$ be small and $a,b,c\ge0$, so $v=bc\in[\frac34,1]$ and, with $\Gamma=4(\alpha+\beta+\gamma)-9\ge0$,
+$\Phi=4\Gamma(ad-v)^2-12(\alpha^2+\beta^2+\gamma^2)+12(\alpha+\delta)(\beta+\gamma)-9\delta$, which is convex in $d$ (the coefficient of
+$d^2$ is $4\Gamma\alpha+12(\beta+\gamma)-9>0$) on the admissible interval $[(v-1)/a,\sqrt3/2]$ (note $(v-1)/a\ge-1/(2\sqrt3)$). At $d=\sqrt3/2$ all squares lie in $[\frac34,1]$ and $abcd\ge0$,
+so the case $\ell=4$ applies. At $d=(v-1)/a$ we have $\mu^2=1$ and $\delta=(1-v)^2/\alpha\le\frac1{12}$;
+as $\beta^2+\gamma^2=t^2-2v^2$, $\Phi$ depends on $\beta,\gamma$ only through $t=\beta+\gamma\ge2v$, and
+$\partial_t\Phi=16-24t+12(\alpha+\delta)\le16-36+13<0$. At $t=2v$,
+$\Phi=16\alpha+32v-36-12\alpha^2-24v^2+24\alpha v+(24v-9)\delta$; with $\rho=1-\alpha$,
+$\varepsilon=1-v\in[0,\frac14]$, $\delta=\varepsilon^2/\alpha$ and $(15-24\varepsilon)/\alpha\le20$ (as $\alpha\ge\frac34$),
+\[
+\Phi\le-12(\alpha-v)^2-16\rho-8\varepsilon-12\varepsilon^2+\varepsilon^2(15-24\varepsilon)/\alpha
+\le-12(\alpha-v)^2-16\rho-8\varepsilon(1-\varepsilon)\le0 .
+\]
+
+\paragraph{Two large corners on a diagonal} \emph{Claim: $\Phi\le0$ if exactly $a$ and $d$ are large.} Here $u\in[\frac34,1]$, $v\le\frac34$, $s=\alpha+\delta\in[\frac32,2]$,
+$t=\beta+\gamma\le\frac34+\frac43v^2$, and $\Phi=4\mu^2(4s-6)-12(s^2-2u^2)-9t+12st$. If $u+v\le1$, then
+$v\le\frac14$, $t\le\frac56$, and $\mu^2\le1$, $u^2\le s^2/4$ give
+$\Phi\le-6s^2+26s-\frac{63}2\le-\frac72$. If $u+v>1$, then $\mu^2=(u-v)^2$, and $\Phi$ decreases in $s$
+($\partial_s\Phi=16\mu^2-24s+12t\le16-36+18<0$, as $t\le\frac32$) and increases in $t$
+($\partial_t\Phi=12s-9>0$); with $s\ge2u$ this gives $\Phi\le h(u,v)=4(u-v)^2(8u-6)-24u^2+(24u-9)(\frac34+\frac43v^2)$,
+which is convex in $v$ (as $8u-6\ge0$ and $24u-9>0$), with $h(u,0)=32u^3-48u^2+18u-\frac{27}4\le h(1,0)=-\frac{19}4$ (as $\partial_uh(u,0)=6(4u-1)(4u-3)\ge0$) and
+$h(u,\frac34)=\frac12(4u-3)^2(4u-6)\le0$.
+
+\paragraph{Two large corners in a row} \emph{Claim: $\Phi\le0$ if exactly $a$ and $b$ are large.} With $\Gamma=4(\alpha+\beta)-6\in[0,2]$,
+$\Phi=4\mu^2\Gamma-12(\alpha^2+\beta^2)+12\alpha\beta+\gamma(12\alpha-9)+\delta(12\beta-9)+12\gamma\delta$. If $u+v\le1$ then
+$\frac{\sqrt3}2(|c|+|d|)\le u+v\le1$, so $\gamma\delta\le\frac19$ and, maximizing the convex function
+$\gamma+\delta$ over the vertices of $\{|c|,|d|\le\frac{\sqrt3}2,\ |c|+|d|\le\frac2{\sqrt3}\}$,
+$\gamma+\delta\le\frac34+\frac1{12}=\frac56$; with $\mu^2\le1$ the bound increases in $\alpha$ (its
+$\alpha$-derivative is $16-24\alpha+12\beta+12\gamma\ge1$) and likewise in $\beta$, and at $\alpha=\beta=1$ equals $-4+3(\gamma+\delta)+12\gamma\delta\le-\frac16$. If $u+v>1$ then
+the sign pattern with $abcd<0$ is inadmissible, so $\mu^2=(|a||d|-|b||c|)^2$, and we bound the
+resulting expression on the whole square $|c|,|d|\in[0,\sqrt3/2]$. It is separately convex in
+$|c|$ and $|d|$, being a quadratic in each with leading coefficients $4\Gamma\beta+12\alpha-9+12\delta\ge0$ and
+$4\Gamma\alpha+12\beta-9+12\gamma\ge0$, so its maximum is attained at a vertex. At the vertices it equals $-12(\alpha^2-\alpha\beta+\beta^2)$ at $(0,0)$; at $(|c|,|d|)=(0,\frac{\sqrt3}2)$, and with
+$\alpha\leftrightarrow\beta$ at $(\frac{\sqrt3}2,0)$,
+$24\alpha\beta-18\alpha-12\beta^2+9\beta-\frac{27}4\le-\frac{15}4$ (it increases in $\alpha$ as $24\beta\ge18$, and
+at $\alpha=1$ in $\beta\le1<\frac{11}8$); and $3\Gamma(|a|-|b|)^2-12(e^2-ef+f^2)$ at $(\frac{\sqrt3}2,\frac{\sqrt3}2)$, with
+$e=\alpha-\frac34$, $f=\beta-\frac34$; since $e^2-ef+f^2=\frac34(e-f)^2+\frac14(e+f)^2\ge\frac34(\alpha-\beta)^2\ge\frac94(|a|-|b|)^2$ (as
+$(|a|+|b|)^2\ge3$), the last
+value is at most $(6-27)(|a|-|b|)^2=-21(|a|-|b|)^2$.
+
+\paragraph{One large corner} \emph{Claim: $\Phi\le0$ if $\ell=1$.} Let $a$ be large and $a,b,c\ge0$, so $v=bc\le\frac34$, $t=\beta+\gamma\le\frac34+\frac43v^2$ and
+$\Phi=4\mu^2(4\alpha-3)-12\alpha^2+(12\alpha-9)t+(12t-9)\delta$. If $t\le\frac34$ then
+$\Phi\le-12\alpha^2+25\alpha-\frac{75}4<0$. Otherwise $\Phi$ is convex in $d$ (as $4\alpha-3\ge0$ and $12t-9>0$) on
+$[\max\{-\sqrt3/2,(v-1)/a\},\sqrt3/2]$. At $d=\sqrt3/2$,
+$\Phi\le4(4\alpha-3)(\frac{\sqrt3}2a-v)^2-12\alpha^2+12\alpha(\frac34+\frac43v^2)-\frac{27}4$, convex in $v$, with
+values $-\frac{27}4$ at $v=0$ and $-12\sqrt3(a-\frac{\sqrt3}2)^2(a+\frac{\sqrt3}2)$ at $v=\frac34$
+(use $\frac{\sqrt3}2a-\frac34=\frac{\sqrt3}2(a-\frac{\sqrt3}2)$, $4\alpha-3=4(a-\frac{\sqrt3}2)(a+\frac{\sqrt3}2)$
+and $-12\alpha^2+18\alpha-\frac{27}4=-\frac34(4\alpha-3)^2$).
+The endpoint $d=-\sqrt3/2$ occurs only if $v\le1-\frac{\sqrt3}2a\le\frac14$; then $t\le\frac56$ and
+$\Phi\le-12\alpha^2+26\alpha-\frac{75}4<0$. At $d=(v-1)/a$, $\mu^2=1$, $\delta=(1-v)^2/\alpha$, $12t-9\le16v^2$ and $t\le\frac32$; as $v^2(1-v)^2\le\frac1{16}$ and $\alpha\ge\frac34$,
+$\Phi\le4(4\alpha-3)-12\alpha^2+\frac32(12\alpha-9)+\frac43=-12\alpha^2+34\alpha-\frac{51}2+\frac43<0$
+(it increases on $[\frac34,1]$ and is $-\frac{13}6$ at $\alpha=1$).
+
+\paragraph{Computer checks} Every identity and one-variable bound used above is checked symbolically, the two-variable bounds also on fine grids, and $\Phi\le0$
+is checked numerically by sampling, a dense grid, and local maximization in each of the $16$
+large/small patterns (largest value found $2\cdot10^{-8}$, at the equality set); the scripts, and a
+document that pairs each step of the proof with its check, are listed in section~\ref{SM-repro}. These
+computations are independent checks; no step of the proof relies on them.
+
+\section*{Acknowledgments}
+The author developed the main ideas and hypotheses, made the research plan, led the project, and
+decided on its aims, scope, and direction. Claude (Anthropic, Opus 5.5, September 2026) assisted
+the author with the theorem proofs, programming, and writing. The author has checked all proofs and
+takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{abrahamneiman} {\sc I.~Abraham and O.~Neiman}, \emph{Using petal-decompositions to build a low
+stretch spanning tree}, SIAM J. Comput., 48 (2019), pp.~227--248, \url{https://doi.org/10.1137/17M1115575}.
+\bibitem{azlsw} {\sc Z.~Allen-Zhu, Y.~Li, A.~Singh, and Y.~Wang}, \emph{Near-optimal discrete
+optimization for experimental design: A regret minimization approach}, Math.\ Program., 186
+(2021), pp.~439--478, \url{https://doi.org/10.1007/s10107-019-01464-2}.
+\bibitem{amsel} {\sc N.~Amsel, Y.~Baumann, P.~Beckman, P.~B\"urgisser, C.~Cama\~no, T.~Chen, E.~Chow,
+A.~Damle, M.~Derezi\'nski, M.~Embree, E.~N.~Epperly, R.~Falgout, M.~Fornace, A.~Greenbaum,
+C.~Greif, D.~Halikias, Z.~Huang, E.~Jarlebring, Y.~Koutis, D.~Kressner, R.~Kyng, J.~Liesen,
+J.~Lok, R.~A.~Meyer, Y.~Nakatsukasa, K.~Pearce, R.~Peng, D.~Persson, E.~Rebrova, R.~Schneider,
+R.~Shah, E.~Solomonik, N.~Srivastava, A.~Townsend, R.~J.~Webber, and J.~Williams}, \emph{Linear
+systems and eigenvalue problems: Open questions from a {S}imons workshop}, preprint,
+arXiv:2602.05394, 2026.
+\bibitem{avronboutsidis} {\sc H.~Avron and C.~Boutsidis}, \emph{Faster subset selection for matrices
+and applications}, SIAM J. Matrix Anal.\ Appl., 34 (2013), pp.~1464--1499, \url{https://doi.org/10.1137/120867287}.
+\bibitem{belabbaswolfe} {\sc M.-A.~Belabbas and P.~J.~Wolfe}, \emph{Spectral methods in machine
+learning and new strategies for very large datasets}, Proc.\ Natl.\ Acad.\ Sci.\ USA, 106 (2009),
+pp.~369--374, \url{https://doi.org/10.1073/pnas.0810600105}.
+\bibitem{bbtwo} {\sc The Blank Beyond}, \emph{The price of choosing two}, manuscript, version 0.2.0-preliminary, Zenodo, November 28, 2026,
+\url{https://doi.org/10.5281/zenodo.24876046}.
+\bibitem{bb} {\sc The Blank Beyond}, \emph{Volume sampling under spectral reorientation: Sharp
+constants and asymptotic reductions}, manuscript, version 1.0.0, Zenodo, December 6, 2026,
+\url{https://doi.org/10.5281/zenodo.24886911}.
+\bibitem{casazzakovacevic} {\sc P.~G.~Casazza and J.~Kova\v{c}evi\'c}, \emph{Equal-norm tight frames
+with erasures}, Adv.\ Comput.\ Math., 18 (2003), pp.~387--430, \url{https://doi.org/10.1023/A:1021349819855}.
+\bibitem{chaturantabut} {\sc S.~Chaturantabut and D.~C.~Sorensen}, \emph{Nonlinear model reduction via
+discrete empirical interpolation}, SIAM J. Sci.\ Comput., 32 (2010), pp.~2737--2764, \url{https://doi.org/10.1137/090766498}.
+\bibitem{cortinoviskressner} {\sc A.~Cortinovis and D.~Kressner}, \emph{Low-rank approximation in the
+Frobenius norm by column and row subset selection}, SIAM J. Matrix Anal.\ Appl., 41 (2020),
+pp.~1651--1673, \url{https://doi.org/10.1137/19M1281848}.
+\bibitem{dehoogmattheij} {\sc F.~R.~de Hoog and R.~M.~M.~Mattheij}, \emph{Subset selection for
+matrices}, Linear Algebra Appl., 422 (2007), pp.~349--359, \url{https://doi.org/10.1016/j.laa.2006.08.034}.
+\bibitem{derezinskimahoney} {\sc M.~Derezi\'nski and M.~W.~Mahoney}, \emph{Determinantal point processes in
+randomized numerical linear algebra}, Notices Amer.\ Math.\ Soc., 68 (2021), pp.~34--45, \url{https://doi.org/10.1090/noti2202}.
+\bibitem{derezinskiwarmuth} {\sc M.~Derezi\'nski and M.~K.~Warmuth}, \emph{Reverse iterative volume
+sampling for linear regression}, J. Mach.\ Learn.\ Res., 19 (2018), 23.
+\bibitem{deshpanderademacher} {\sc A.~Deshpande and L.~Rademacher}, \emph{Efficient volume sampling for
+row/column subset selection}, in Proceedings of the 51st Annual IEEE Symposium on Foundations of
+Computer Science, IEEE Computer Society, Los Alamitos, CA, 2010, pp.~329--338, \url{https://doi.org/10.1109/FOCS.2010.38}.
+\bibitem{drvw} {\sc A.~Deshpande, L.~Rademacher, S.~Vempala, and G.~Wang}, \emph{Matrix approximation
+and projective clustering via volume sampling}, Theory Comput., 2 (2006), pp.~225--247, \url{https://doi.org/10.4086/toc.2006.v002a012}.
+\bibitem{disumma} {\sc M.~Di Summa, F.~Eisenbrand, Y.~Faenza, and C.~Moldenhauer}, \emph{On largest volume
+simplices and sub-determinants}, in Proceedings of the Twenty-Sixth Annual ACM-SIAM Symposium on Discrete
+Algorithms, SIAM, Philadelphia, 2015, pp.~315--323, \url{https://doi.org/10.1137/1.9781611973730.23}.
+\bibitem{drmacgugercin} {\sc Z.~Drma\v{c} and S.~Gugercin}, \emph{A new selection operator for the
+discrete empirical interpolation method---improved a priori error bound and extensions}, SIAM J.
+Sci.\ Comput., 38 (2016), pp.~A631--A648, \url{https://doi.org/10.1137/15M1019271}.
+\bibitem{drmacsaibaba} {\sc Z.~Drma\v{c} and A.~K.~Saibaba}, \emph{The discrete empirical interpolation
+method: Canonical structure and formulation in weighted inner product spaces}, SIAM J. Matrix Anal.\
+Appl., 39 (2018), pp.~1152--1180, \url{https://doi.org/10.1137/17M1129635}.
+\bibitem{fedorov} {\sc V.~V.~Fedorov}, \emph{Theory of Optimal Experiments}, Academic Press, New York,
+1972.
+\bibitem{fornacelindsey} {\sc M.~Fornace and M.~Lindsey}, \emph{Column and row subset selection using
+nuclear scores: Algorithms and theory for Nystr\"om approximation, CUR decomposition, and graph
+Laplacian reduction}, Found.\ Comput.\ Math., to appear; preprint, arXiv:2407.01698, 2024.
+\bibitem{gostz} {\sc S.~A.~Goreinov, I.~V.~Oseledets, D.~V.~Savostyanov, E.~E.~Tyrtyshnikov, and
+N.~L.~Zamarashkin}, \emph{How to find a good submatrix}, in Matrix Methods: Theory, Algorithms and
+Applications, V.~Olshevsky and E.~Tyrtyshnikov, eds., World Scientific, Hackensack, NJ, 2010, pp.~247--256, \url{https://doi.org/10.1142/9789812836021_0015}.
+\bibitem{goreinovtyrtyshnikov} {\sc S.~A.~Goreinov and E.~E.~Tyrtyshnikov}, \emph{The maximal-volume
+concept in approximation by low-rank matrices}, in Structured Matrices in Mathematics, Computer Science, and Engineering I, V.~Olshevsky, ed., vol.~280 of Contemp.\ Math., AMS, Providence, RI, 2001, pp.~47--51, \url{https://doi.org/10.1090/conm/280/4620}.
+\bibitem{gueisenstat} {\sc M.~Gu and S.~C.~Eisenstat}, \emph{Efficient algorithms for computing a
+strong rank-revealing QR factorization}, SIAM J. Sci.\ Comput., 17 (1996), pp.~848--869, \url{https://doi.org/10.1137/0917055}.
+\bibitem{guruswamisinop} {\sc V.~Guruswami and A.~K.~Sinop}, \emph{Optimal column-based low-rank
+matrix reconstruction}, in Proceedings of the Twenty-Third Annual ACM-SIAM Symposium on Discrete Algorithms,
+SIAM, Philadelphia, 2012, pp.~1207--1214, \url{https://doi.org/10.1137/1.9781611973099.95}.
+\bibitem{holmespaulsen} {\sc R.~B.~Holmes and V.~I.~Paulsen}, \emph{Optimal frames for erasures},
+Linear Algebra Appl., 377 (2004), pp.~31--51, \url{https://doi.org/10.1016/j.laa.2003.07.012}.
+\bibitem{ipsenwentworth} {\sc I.~C.~F.~Ipsen and T.~Wentworth}, \emph{The effect of coherence on sampling
+from matrices with orthonormal columns, and preconditioned least squares problems}, SIAM J. Matrix
+Anal.\ Appl., 35 (2014), pp.~1490--1520, \url{https://doi.org/10.1137/120870748}.
+\bibitem{joshiboyd} {\sc S.~Joshi and S.~Boyd}, \emph{Sensor selection via convex optimization}, IEEE
+Trans.\ Signal Process., 57 (2009), pp.~451--462, \url{https://doi.org/10.1109/TSP.2008.2007095}.
+\bibitem{kovolume} {\sc I.~Kozyrev and A.~I.~Osinsky}, \emph{Subset selection for matrices by volume
+sampling}, preprint, arXiv:2610.08576, 2026.
+\bibitem{kospectral} {\sc I.~Kozyrev and A.~I.~Osinsky}, \emph{Subset selection for matrices in spectral
+norm}, BIT Numer.\ Math., 66 (2026), 45, \url{https://doi.org/10.1007/s10543-026-01138-4}.
+\bibitem{lwz} {\sc L.~C.~Lau, R.~Wang, and H.~Zhou}, \emph{Experimental design using interlacing
+polynomials}, in Proceedings of the Symposium on Simplicity in Algorithms (SOSA 2025), SIAM, Philadelphia,
+2025, pp.~452--464, \url{https://doi.org/10.1137/1.9781611978315.33}.
+\bibitem{msttx} {\sc V.~Madan, M.~Singh, U.~Tantipongpipat, and W.~Xie}, \emph{Combinatorial algorithms
+for optimal design}, in Proceedings of the 32nd Conference on Learning Theory (COLT 2019),
+vol.~99 of Proc.\ Mach.\ Learn.\ Res., PMLR, 2019, pp.~2210--2258.
+\bibitem{mns} {\sc P.~Michaeli, A.~Nachmias, and M.~Shalev}, \emph{The diameter of uniform spanning
+trees in high dimensions}, Probab.\ Theory Related Fields, 179 (2021), pp.~261--294, \url{https://doi.org/10.1007/s00440-020-00999-2}.
+\bibitem{mikhalevoseledets} {\sc A.~Mikhalev and I.~V.~Oseledets}, \emph{Rectangular maximum-volume
+submatrices and their applications}, Linear Algebra Appl., 538 (2018), pp.~187--211, \url{https://doi.org/10.1016/j.laa.2017.10.014}.
+\bibitem{nst} {\sc A.~Nikolov, M.~Singh, and U.~Tantipongpipat}, \emph{Proportional volume sampling
+and approximation algorithms for A-optimal design}, Math.\ Oper.\ Res., 47 (2022), pp.~847--877, \url{https://doi.org/10.1287/moor.2021.1129}.
+\bibitem{osinsky23} {\sc A.~I.~Osinsky}, \emph{Lower bounds for column matrix approximations}, Comput.\
+Math.\ Math.\ Phys., 63 (2023), pp.~2024--2037,
+\url{https://doi.org/10.1134/S0965542523110167}.
+\bibitem{osinsky24} {\sc A.~I.~Osinsky}, \emph{Volume-based subset selection}, Numer.\ Linear Algebra
+Appl., 31 (2024), e2525, \url{https://doi.org/10.1002/nla.2525}.
+\bibitem{osinsky} {\sc A.~I.~Osinsky}, \emph{Close to optimal column approximation using a single SVD},
+Linear Algebra Appl., 725 (2025), pp.~359--377, \url{https://doi.org/10.1016/j.laa.2025.07.016}.
+\bibitem{kosexchange} {\sc A.~I.~Osinsky and I.~Kozyrev}, \emph{Subset selection for matrices by column
+exchange}, preprint, arXiv:2604.14418, 2026.
+\bibitem{peherstorferdg} {\sc B.~Peherstorfer, Z.~Drma\v{c}, and S.~Gugercin}, \emph{Stability of
+discrete empirical interpolation and gappy proper orthogonal decomposition with randomized and
+deterministic sampling points}, SIAM J. Sci.\ Comput., 42 (2020), pp.~A2837--A2864, \url{https://doi.org/10.1137/19M1307391}.
+\bibitem{sorensenembree} {\sc D.~C.~Sorensen and M.~Embree}, \emph{A {DEIM} induced {CUR} factorization},
+SIAM J. Sci.\ Comput., 38 (2016), pp.~A1454--A1482, \url{https://doi.org/10.1137/140978430}.
+\bibitem{spielmanwoo} {\sc D.~A.~Spielman and J.~Woo}, \emph{A note on preconditioning by low-stretch
+spanning trees}, preprint, arXiv:0903.2816, 2009.
+\bibitem{zo21} {\sc N.~L.~Zamarashkin and A.~I.~Osinsky}, \emph{On the accuracy of cross and column
+low-rank maxvol approximations in average}, Comput.\ Math.\ Math.\ Phys., 61 (2021),
+pp.~786--798, \url{https://doi.org/10.1134/S0965542521050171}.
+\end{thebibliography}
+
+\end{document}
+

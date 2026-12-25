@@ -1,0 +1,44 @@
+# Summary printed by `bash experiments/cluster/run_lp3x3.sh --pack` on the cluster, Dec 22 2026
+# (copied verbatim from the terminal). Jobs 4039 (tasks 0-3), 4040 (task 4), 4042 (task 6); task 5
+# (step:0.1, 21 values, streamed) was not run. Task 4 (step:0.125, 17 values) was killed for memory
+# at 32 GB (sacct: OUT_OF_MEMORY after 14 min); its resubmission with 200 GB (job 4069) was
+# cancelled while queued (not needed).
+# sacct: 4039_0 1:54, 4039_1 1:38, 4039_2 8:02, 4039_3 21:52 (MaxRSS 1.19 GB), 4042_6 1:35:18
+# (MaxRSS 1.58 GB), all COMPLETED.
+  grid=h3rt2  cons=base                   crossing: LP(s, t=s) feasible at s=0.6834375000000001, infeasible at s=0.6837500000000001  (bound s* in [0.6834375000000001, 0.6837500000000001])  solves=7 total=0.09s
+  grid=h3rt2  cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=10 total=1.45s
+  grid=h3rt2  cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=8 total=2.64s
+  h3rt2  base                   c3=False bound3x3=0.6800  [2x2: 0.7500] crossing s* in [0.6834375000000001, 0.6837500000000001]
+  h3rt2  base+dis1+dis2+hank    c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+  h3rt2  base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+task 0 grid h3rt2 end Tue Dec 22 02:13:47 AM UTC 2026 status 0 (3 = time limit reached: resubmit this task)
+  grid=q4     cons=base                   crossing: LP(s, t=s) feasible at s=0.6837500000000001, infeasible at s=0.6840625  (bound s* in [0.6837500000000001, 0.6840625])  solves=6 total=0.09s
+  grid=q4     cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=12 total=1.9s
+  grid=q4     cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=14 total=5.3s
+  q4     base                   c3=False bound3x3=0.6800  [2x2: 0.7500] crossing s* in [0.6837500000000001, 0.6840625]
+  q4     base+dis1+dis2+hank    c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+  q4     base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+task 1 grid q4 end Tue Dec 22 02:13:32 AM UTC 2026 status 0 (3 = time limit reached: resubmit this task)
+  grid=q4h3   cons=base                   crossing: LP(s, t=s) feasible at s=0.6837500000000001, infeasible at s=0.6840625  (bound s* in [0.6837500000000001, 0.6840625])  solves=6 total=0.11s
+  grid=q4h3   cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=26 total=11.9s
+  grid=q4h3   cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=95 total=118.24s
+  q4h3   base                   c3=False bound3x3=0.6800  [2x2: 0.7500] crossing s* in [0.6837500000000001, 0.6840625]
+  q4h3   base+dis1+dis2+hank    c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+  q4h3   base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+task 2 grid q4h3 end Tue Dec 22 02:19:56 AM UTC 2026 status 0 (3 = time limit reached: resubmit this task)
+  grid=fine6  cons=base                   crossing: LP(s, t=s) feasible at s=0.6837500000000001, infeasible at s=0.6840625  (bound s* in [0.6837500000000001, 0.6840625])  solves=6 total=0.26s
+  grid=fine6  cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=17 total=11.55s
+  grid=fine6  cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=117 total=221.47s
+  fine6  base                   c3=False bound3x3=0.6800  [2x2: 0.7500] crossing s* in [0.6837500000000001, 0.6840625]
+  fine6  base+dis1+dis2+hank    c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+  fine6  base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+task 3 grid fine6 end Tue Dec 22 02:33:46 AM UTC 2026 status 0 (3 = time limit reached: resubmit this task)
+/var/spool/slurmd/job04040/slurm_script: line 75: 3990186 Killed                  python3 experiments/cluster/lp3x3_relax.py --grid "$GRID" --cons base base+dis1+dis2+hank base+dis1+dis2+hank+piv2 --s-list 0.64,0.66,0.68,0.70,0.75 --tol 1e-4 --crossing --cross-tol 5e-4 --compare2x2 --mode cg --hours 22.5 --resume --out "results/lp3x3_cluster/lp3x3_$TAG" $EXTRA
+task 4 grid step:0.125 end Tue Dec 22 02:25:56 AM UTC 2026 status 137 (3 = time limit reached: resubmit this task)
+  grid=vals:0.29,0.47,0.66,0.83,0.94 cons=base                   crossing: LP(s, t=s) feasible at s=0.6837500000000001, infeasible at s=0.6840625  (bound s* in [0.6837500000000001, 0.6840625])  solves=7 total=0.36s
+  grid=vals:0.29,0.47,0.66,0.83,0.94 cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=35 total=45.45s
+  grid=vals:0.29,0.47,0.66,0.83,0.94 cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.6565624999999999, infeasible at s=0.656875  (bound s* in [0.6565624999999999, 0.656875])  solves=38 total=188.91s
+  vals:0.29,0.47,0.66,0.83,0.94 base                   c3=False bound3x3=0.6800  [2x2: 0.7500] crossing s* in [0.6837500000000001, 0.6840625]
+  vals:0.29,0.47,0.66,0.83,0.94 base+dis1+dis2+hank    c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+  vals:0.29,0.47,0.66,0.83,0.94 base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6533  [2x2: 0.7500] crossing s* in [0.6565624999999999, 0.656875]
+task 6 grid vals:0.29,0.47,0.66,0.83,0.94 end Tue Dec 22 03:47:12 AM UTC 2026 status 0 (3 = time limit reached: resubmit this task)

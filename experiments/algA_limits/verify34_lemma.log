@@ -1,0 +1,23 @@
+(a) random: 47798858 admissible samples, max Phi = -5.577e-06 at [-1.     -0.9995 -0.9998 -0.9998]
+(b) grid of squares (81^4 points, worst signs): max Phi = 7.105e-15 at squares [0.8625 0.8625 0.8625 0.8625]
+(c) pattern (0, 0, 0, 0): max Phi = 3.553e-15
+(c) pattern (0, 0, 0, 1): max Phi = 3.553e-15
+(c) pattern (0, 0, 1, 0): max Phi = 3.553e-15
+(c) pattern (0, 0, 1, 1): max Phi = 7.105e-15
+(c) pattern (0, 1, 0, 0): max Phi = 1.066e-14
+(c) pattern (0, 1, 0, 1): max Phi = 3.553e-15
+(c) pattern (0, 1, 1, 0): max Phi = 3.553e-15
+(c) pattern (0, 1, 1, 1): max Phi = 1.411e-08
+(c) pattern (1, 0, 0, 0): max Phi = 3.553e-15
+(c) pattern (1, 0, 0, 1): max Phi = 3.553e-15
+(c) pattern (1, 0, 1, 0): max Phi = 3.553e-15
+(c) pattern (1, 0, 1, 1): max Phi = 1.736e-08
+(c) pattern (1, 1, 0, 0): max Phi = 7.105e-15
+(c) pattern (1, 1, 0, 1): max Phi = 1.143e-08
+(c) pattern (1, 1, 1, 0): max Phi = 2.108e-08
+(c) pattern (1, 1, 1, 1): max Phi = 1.421e-14
+(c) overall SLSQP max = 2.108e-08
+(d) k=3 psi(A,v) on [3/4,1]^2: max = 0.0
+(d) k=2 diagonal h(u,v), u in [3/4,1], v in [0,3/4]: max = 0.0
+(d) k=1 h2(a,v), a in [sqrt3/2,1], v in [0,3/4]: max = 0.0
+(d) k=1 h1(A,v) (mu^2=1 endpoint): max = -2.9375

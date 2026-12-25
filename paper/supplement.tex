@@ -1,0 +1,490 @@
+\documentclass[supplement,review,hidelinks,onefignum,onetabnum]{siamart250211}
+% Supplementary materials, typeset with the SIAM macro package (see paper/SIAM_CLASS.md).
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\externaldocument[][nocite]{main}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+\newsiamthm{conjecture}{Conjecture}
+\newsiamremark{remark}{Remark}
+\headers{Square subset selection}{S. M. Ahamed}
+\ifpdf\hypersetup{pdftitle={Supplementary Materials: Square Subset Selection below the
+  Volume-Sampling Bound}, pdfauthor={S. M. Ahamed}}\fi
+\emergencystretch=3em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Rk}{\mathcal{R}_k}
+
+
+\title{Square Subset Selection below the Volume-Sampling Bound\thanks{Submitted to the editors
+\today.}}
+\author{Syed Mahir Ahamed\thanks{Union College, Schenectady, NY 12308, USA
+(\email{ahameds@union.edu}).}}
+
+\begin{document}
+\maketitle
+
+\noindent These supplementary materials support, but are not needed for, the
+main text: an implementation detail (section~\ref{SM-scan}), numerical evidence on the limits of the
+analysis and the exact coefficients of the sign check in Proposition~\ref{prop:half}(b)
+(sections~\ref{SM-lp3} and~\ref{SM-twovalued}), further experiments and numerical details
+(sections~\ref{SM-ust}--\ref{SM-deim}, including Figure~\ref{SM-fig-scaling} on the growth of
+$B(U)$ for balanced frames and the sensor-placement costs in Table~\ref{SM-tab-cost}), details of the certified lower bounds
+(section~\ref{SM-cert}), and a list of the code behind every numerical statement
+(section~\ref{SM-repro}). Numbers such as Theorem~\ref{thm:algo} or Table~\ref{tab:ablation} refer
+to the main text.
+
+\section{A faster scan of the \texorpdfstring{$2\times2$}{2x2} minors}\label{SM-scan}
+Step (2) of Algorithm~\ref{alg:main} needs, for a tableau $T$, the largest $2\times2$
+minor; the direct scan costs $O(p^2d^2)$ operations. For rows $i,k$ of $T$ the minors are $\det(v_j,v_l)$ with
+$v_j=(t_{ij},t_{kj})\in\R^2$. Since $\det(x,y)$ is linear in each argument, its maximum over
+$H\times H$, $H=\operatorname{conv}\{\pm v_j\}$, is attained at two vertices of $H$, which are among
+the $\pm v_j$; by central symmetry it is therefore $\max_{j,l}|\det(v_j,v_l)|$. If $H$ is not a
+segment (otherwise all these minors vanish), $0$ is interior to $H$ and its vertices
+$q_0,\dots,q_{h-1}$, in counterclockwise order, have increasing arguments. For fixed $s$,
+$\det(q_s,x)=\langle q_s^\perp,x\rangle$, where $q_s^\perp$ is $q_s$ rotated counterclockwise by $\pi/2$, is maximized over $H$ at a
+vertex extreme in the direction $q_s^\perp$, and as $s$ increases this direction turns
+counterclockwise, so an extreme vertex can be chosen to turn counterclockwise too. A single pass
+with two pointers (rotating calipers) therefore finds the maximum after the hull is computed, and
+the largest minor in two given rows costs $O(d\log d)$ operations, a full scan $O(p^2d\log d)$ (or $O(d^2p\log p)$ with column pairs), and
+the operation count of Theorem~\ref{thm:algo} improves to
+$O\bigl(nd^2+pd\min\{p,d\}\log n\,(1+d\log(en/d)/\log\tau)\bigr)$, which is $O(n^5\log n)$ for
+$\tau=1+1/n$ and $O(d^4\log d)$ for fixed $\tau$ and $n\le Cd$ (implemented and checked against the direct scan; our experiments use the direct vectorized scan,
+which is faster at these sizes).
+
+\section{A relaxation over \texorpdfstring{$3\times3$}{3x3} blocks}\label{SM-lp3}
+Remark~\ref{rem:ingredients} shows that the ingredients of the proof of Theorem~\ref{thm:A}, which
+involve only $2\times2$ blocks of the tableau, cannot give a constant below $\frac34$. Numerically,
+$3\times3$ blocks carry information that $2\times2$ blocks lack: the linear-programming relaxation
+over laws of $3\times3$ blocks analogous to the $2\times2$ argument of Remark~\ref{rem:ingredients} (entries and $2\times2$ minors bounded by $1$, the moment, independence,
+Cauchy--Schwarz, and cycle constraints valid in the limit $d,p\to\infty$, and the pivot constraints), restricted
+to laws on value grids of up to $13$ points, including irregular grids with no special values, has
+value about $0.684$, and about $0.657$ with further valid cuts, on every grid tried, while the $2\times2$
+relaxation gives $\frac34$ on the same grids (Table~\ref{SM-tab-lp3}). So these constraints cannot give a constant below
+these values; since restricting to a grid can only lower the value of the relaxation, their
+stability across grids is evidence, not a proof, that $3\times3$ blocks could
+improve $\frac34$.
+
+The relaxation is a linear program over probability laws of the $3\times3$ block of a tableau
+formed by three random rows and three random columns, in the limit $d,p\to\infty$; each
+constraint is justified in the documentation of the code (section~\ref{SM-repro}). For a mean
+squared entry $s$, let $t^*(s)$ be the largest pivot threshold for which the program is feasible;
+the value reported is the crossing $s^*$ with $t^*(s^*)=s^*$, the analogue of the constant
+$\frac34$ of the $2\times2$ analysis, located by bisection. The further cuts are dissociation
+constraints (blocks in disjoint rows and columns are asymptotically independent) and Hankel
+(moment) inequalities. A second family of pivot constraints, added to these cuts, changes nothing
+on any grid; on its own, without the cuts, it lowers the base value on the grids run on a workstation from about
+$0.684$ to between $0.678$ and $0.681$.
+Table~\ref{SM-tab-lp3} lists the grids. Already the grid $\{0,\pm1\}$ gives the same values, and
+refining the grid, regularly or irregularly, changes them by less than the bisection tolerance.
+
+\begin{table}[t]
+\caption{Crossing values $s^*$ of the $3\times3$-block relaxation on the value grids $\pm V_+$
+(brackets from bisection; the $2\times2$ relaxation gives $\frac34$ on every grid). The first five
+grids were run on a cluster (bracket width $3.1\cdot10^{-4}$), the others on a workstation (bracket
+width $7.8\cdot10^{-4}$).}
+\label{SM-tab-lp3}
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$V_+$ & points & base constraints & with cuts\\
+\midrule
+$\{0,\frac12,\frac1{\sqrt2},\frac{\sqrt3}2,1\}$ & $9$ & $[0.6834,0.6838]$ & $[0.6565,0.6569]$\\
+$\{0,\frac14,\frac12,\frac34,1\}$ & $9$ & $[0.6837,0.6841]$ & $[0.6565,0.6569]$\\
+$\{0,\frac14,\frac12,\frac34,\frac{\sqrt3}2,1\}$ & $11$ & $[0.6837,0.6841]$ & $[0.6565,0.6569]$\\
+$\{0,\frac14,\frac12,\frac1{\sqrt2},\frac{\sqrt3}2,0.95,1\}$ & $13$ & $[0.6837,0.6841]$ & $[0.6565,0.6569]$\\
+$\{0,0.29,0.47,0.66,0.83,0.94,1\}$ & $13$ & $[0.6837,0.6841]$ & $[0.6565,0.6569]$\\
+\midrule
+$\{0,1\}$ & $3$ & $[0.6835,0.6844]$ & $[0.6562,0.6571]$\\
+$\{0,\frac12,1\}$ & $5$ & $[0.6835,0.6844]$ & $[0.6562,0.6571]$\\
+$\{0,\frac1{\sqrt2},1\}$ & $5$ & $[0.6835,0.6844]$ & $[0.6562,0.6571]$\\
+$\{0,\frac12,\frac{\sqrt3}2,1\}$ & $7$ & $[0.6835,0.6844]$ & $[0.6562,0.6571]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Two-valued tableaux}\label{SM-twovalued}
+Proposition~\ref{prop:half}(b) uses tableaux with two values $a$ and $-b$, where $a(a+b)=1$, so
+that all $2\times2$ minors lie in $[-1,1]$. Consider instead random $d\times d$ tableaux ($n=2d$)
+whose entries are independent, equal to $a=0.883352$ with probability $0.732705$ and to
+$-b=-0.248700$ otherwise. Replacing row and column norms and the entries of $TT^\top T$ by their means (a mean-field computation)
+gives $\min\{\|T\|_F^2,\min_{ij}\|T^{(ij)}\|_F^2\}/(dp)\to0.5883$, larger than the $0.5795$ of
+Proposition~\ref{prop:half}(b). The simulated values for $d=200,400,800,1600,3200$, however, are
+$0.5274$, $0.5485$, $0.5554$, $0.5642$, and $0.5650$, below $0.5795$, and we have not proved that they
+approach $0.5883$.
+
+\paragraph{Small $m$ in Proposition~\ref{prop:half}(b)}
+For $b=0.153892$ and $m\le12$, the minimum over the exchanges and the current basis is
+$\|T\|_F^2$, equal to $0.6009\,v^2$, $0.5865\,v^2$, $0.5819\,v^2$ for $m=2,3,4$; from $m=13$ on it is
+the exchange value for $x=a$, whose limit $0.5795568\,v^2$ lies slightly below the limit
+$0.5795572\,v^2$ of $\|T\|_F^2$ (the value of $b$ nearly balances the two). A short computer
+calculation also checks \eqref{eq:designpivot} against direct pivoting (section~\ref{SM-repro}).
+
+\paragraph{The exact sign check in Proposition~\ref{prop:half}(b)}
+Let $b=153892\cdot10^{-6}$, $s=\sqrt{b^2+4}$, $a=(s-b)/2$, and $y=\zeta-9$ with $\zeta=3^m$. For the
+exchange with pivot $x=a$, the right-hand side of \eqref{eq:designpivot} minus $0.5795\,v^2$ equals
+$N_a(y)/D_a$ with
+\begin{align*}
+N_a(y)&=(28175577097039451\cdot10^6\,s-56476624974781654806708)\,y^2\\
+&\quad+(433645466427631216\cdot10^6\,s-359501446230105976907328)\,y\\
+&\quad+(1682648124835524864\cdot10^6\,s+893606649994311592370688),\\
+D_a&=379440515187\cdot10^{12}-28854750000\cdot10^{12}\,s,
+\end{align*}
+and for $x=-b$ it equals $N_b(y)/D_b$ with
+\begin{align*}
+N_b(y)&=(183974199020996991988820-9333516765350915\cdot10^6\,s)\,y^2\\
+&\quad+(3692536885097241695218884-197370571598684823\cdot10^6\,s)\,y\\
+&\quad+(18504456979975702280875536-1020320286394739292\cdot10^6\,s),\\
+D_b&=4440515187\cdot10^{12}.
+\end{align*}
+Each coefficient, and $D_a$, has the form $r+qs$ with $r,q$ rational; its sign is decided exactly
+by comparing $r^2$ with $q^2(b^2+4)$, and all of them are positive. The same holds for
+$\|T\|_F^2-0.5795\,v^2$, whose coefficients in $y$ are
+$\frac{28956140187}{125\cdot10^9}-\frac{115419}{10^6}s$,
+$\frac{1127332688087}{25\cdot10^{10}}-\frac{2039069}{10^6}s$, and
+$\frac{2710180452109}{125\cdot10^9}-\frac{4501341}{5\cdot10^5}s$ (for $y^2$, $y$, and $1$). Hence all three
+quantities are positive for $\zeta\ge9$, that is, for every $m\ge2$.
+
+\section{Uniform spanning trees of random regular graphs}\label{SM-ust}
+The common mean of all $\pi_\alpha$ in Remark~\ref{rem:barrier}(d) is the expected total stretch of the uniform spanning tree, which for random
+$4$-regular graphs (four graphs for each $V$) we measured as $5.7,7.4,11.0,14.0,22.5$ per edge for $V=50,100,200,400,800$,
+between $0.69\sqrt V$ and $0.81\sqrt V$, consistent with the $\sqrt V$ scale of distances in
+uniform spanning trees of expanders~\cite{mns}. Determinantal samplers therefore appear to be
+polynomially suboptimal on individual frames: on the same graphs a breadth-first spanning tree has
+stretch $3.5$--$6.0$ per edge, which by Remark~\ref{rem:barrier}(d) gives $B(U)=O(n\log n)$ on
+expanders. This rests on the measurements above, not on a proof.
+
+\section{Further experiments on Haar and structured frames}\label{SM-structured}
+These experiments complement sections~\ref{sec:limits} and~\ref{sec:ablation}.
+
+\paragraph{The frames of section~\ref{sec:limits}}
+For the rank-one frames of Proposition~\ref{prop:rankone} with $c=0.999$, double-precision
+column-pivoted QR already returns the maximum-volume basis $J_I$ for $(d,p)=(20,30)$, $(40,40)$, and
+$(60,60)$. For the frames of Proposition~\ref{prop:algconst}, the claim that the double exchange
+costs $B(U)$ was checked exhaustively with $c=0.99$ and $d,p\in\{4,6,8\}$; for $c=0.999$ the
+implemented algorithm returns $J$, with $\cost(J)/(d(p+1))=0.507$ at $d=p=60$. For the designs of
+Proposition~\ref{prop:half}(b) with $b=0.153892$, scaled by $c=0.999$, steps (2)--(3) started at their basis stay
+there, at cost at least $0.5889\,v^2$ for $m=2,3,4$; column-pivoted QR does not return that basis,
+and from its output the algorithm finds bases of cost below $0.1\,v^2$. Hence $0.5795$ limits the
+analysis and runs started from adversarial bases, not what we observe when starting from the output
+of step (1).
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.75\textwidth]{fig_scaling.pdf}
+\caption{$B(U)/d^{3/2}$ for balanced frames. Circles: the certified lower bounds for $B_d$
+(Table~\ref{tab:extremal} for $d\le6$ and section~\ref{sec:lower} for $d=7,8,9$); triangles: Haar frames,
+mean and standard deviation of the best basis found by local search (an upper estimate of $B(U)$
+for each frame); open triangles: Algorithm~\ref{alg:main} with local search on the Haar frames of
+Table~\ref{tab:ablation} ($d=64,128,256$). Horizontal line: the lower bound $\liminf B_d/d^{3/2}\ge0.552$ reported in the unrefereed manuscript~\cite{bb}.}
+\label{SM-fig-scaling}
+\end{figure}
+
+\paragraph{Details for sections~\ref{sec:haar} and~\ref{sec:ablation}}
+In Table~\ref{tab:ablation}, steps (1)--(2) alone give $0.740$, $0.707$, $0.685$, $0.734$, $0.799$
+times $d^{3/2}$ for $d=16,\dots,256$, and Algorithm~\ref{alg:main} without early stopping was not run
+at $d=512$ because of its running time.
+In the experiment of Figure~\ref{SM-fig-scaling}, step (2) used single and double exchanges for $d\le30$
+and single exchanges only for $d>30$. On the $64$ frames with $4\le d\le10$, local search started
+from the output of Algorithm~\ref{alg:main} reached the optimum on the same $53$ frames as the
+algorithm. On four frames for each $d\in\{10,20,40,60,80,100,120\}$, pivoted QR, greedy selection, and the
+$\tau$-local maximum-volume basis for single exchanges ($\tau=1.01$) are $4$--$23\%$ above the value of
+local search started from the output of Algorithm~\ref{alg:main}, whereas volume sampling
+guarantees only $d(d+1)$, that is, $3.5$--$11.0\,d^{3/2}$ in this range; the algorithm returned a
+local optimum for single exchanges at $d=10,20$, and local search improved its output by $1.5\%$,
+$1.1\%$, $0.9\%$, $0.05\%$, and $0.4\%$ at $d=40,60,80,100,120$. On the $25$ multistart frames computed for
+Table~\ref{tab:extremal} (at $(10,5)$ the multistart frame with $B(U)=18.372$),
+greedy selection, the $\tau$-local maximum-volume basis for single exchanges, and pivoted QR are
+above the optimum on $6$, $7$, and $8$ frames, respectively, by at most $12.5\%$. Derandomized volume
+sampling, computed exactly by conditional expectations, is above the optimum on three frames, by at
+most $10.8\%$; it would coincide with greedy selection if all $d\times d$ minors were nonzero, but on
+most of these frames many minors vanish, exactly or to rounding precision. In the ablation, on three frames for each
+$d\in\{10,20,40,60\}$, step (2) performed at most six exchanges, and the whole algorithm took $0.14$
+seconds on average at $d=60$; on all frames of Table~\ref{tab:ablation}, $\cost(J)/C_\tau\le0.08$
+for the basis of step (1) when $d\ge256$. The means of the $100$ volume samples are $0.85$--$1.19$
+times $\E[\cost]=d(p+1)$, as expected for this heavy-tailed cost. On the rank-two frame of
+Proposition~\ref{prop:algconst}, the cost $0.072\,d(p+1)$ returned by greedy selection is
+essentially that of the double exchange described after that proposition.
+
+\paragraph{Tolerance, aspect ratio, and other frames} Unless stated otherwise, the frames are
+Haar frames with $n=2d$ and $\tau=1.01$. The tolerance matters little: for
+$\tau\in\{1.001,1.01,1.05,1.1\}$ and $d=32,64,128$ (five frames each) the mean cost varies by at
+most $4\%$ and the mean number of exchanges at $d=128$ falls from $8.2$ to $3.0$, while the time,
+dominated by the scans that confirm local maximality, varies between $2.5$ and $4.0$ seconds
+without a clear trend. With $n/d=4$ and $8$ at
+$d=64$ the comparison of Table~\ref{tab:ablation} between Algorithm~\ref{alg:main} and QR with local
+search is the same: ${\cost}/(d(p+1))$ is $0.065$ and $0.052$ for Algorithm~\ref{alg:main} and $0.068$ and $0.053$ for QR with local search. The rank-two frame of Proposition~\ref{prop:algconst} (section~\ref{sec:ablation}) survives small
+perturbations: with $c=0.98$ and Gaussian
+noise of size $10^{-3}$ added to the tableau, the QR-started methods still return $0.493\,d(p+1)$.
+With noise of size $10^{-2}$, pivoted QR, QR with local search, and early stopping still return $J$
+on one of five frames (mean $0.155\,d(p+1)$), but steps (2)--(3) escape it (mean $0.070\,d(p+1)$). On graphic frames of random connected graphs with $d+1$ vertices
+and $n$ edges (five frames, $d=p=40$, $\tau=1.01$) all bases (spanning trees) have the same volume, so steps (1)--(2) make no exchange
+and only step (3) acts: the algorithm returns $0.203\,d(p+1)$, against $0.152$ for greedy selection
+and $0.123$ for QR with local search. On frames with strongly nonuniform leverage scores ($\mathrm{diag}(s)G$, $G$ Gaussian, $s$ log-uniform on
+$[10^{-2},1]$) and on kernel eigenvector frames (the top $d$ eigenvectors of a Gaussian kernel of width
+$0.2$ on $n$ uniform points of the unit square), with the same sizes, pivoted QR alone is $12.5\%$ and $16\%$ above the best method, and all
+other methods are within $7\%$ of it.
+
+\section{Nystr\"om approximation: numerical checks}\label{SM-nystrom}
+This section supplements section~\ref{sec:nystrom}, whose notation it uses: $K=(I+tP)^{-1}$ with $P$
+an orthogonal projection of rank $r$, $p=n-r$, $k=p$, $x_k$ the optimal and $y_k$ the
+volume-sampling trace error, and $t\sim c\,rp$. Numerically, $t\,y_k/(r(p+1))$ is within
+$4\cdot10^{-3}$ of its limit $g(c)$ for
+$(r,p)=(100,100),(100,300)$ and within $4\cdot10^{-4}$ for $(1000,1000),(1000,3000)$
+($c\in\{0.1,0.5,1,4\}$), and on the best frames of the search of section~\ref{sec:lower} with
+$(n,r)=(8,4),(10,5),(12,6)$ (for $(10,5)$ the multistart frame with $B(U)=18.372$) the exact ratio
+$x_k/y_k$ at $c=8$ is $0.71$, $0.64$, $0.61$, below the bound $B(U)/(t\,y_k)$; for comparison, the asymptotic bound $3/(4g(8))$ of
+Proposition~\ref{prop:contrast} is $0.796$. On Haar orientations, which are typical rather than
+worst-case, the algorithm does much better than the volume-sampling mean: for $r=p\in\{20,40,60\}$
+and $c\in\{0.5,1,2,8\}$ the ratio $F_K(I)/y_k$ lies between $0.09$ and $0.27$ (means over three
+draws).
+
+\section{Sensor placement: costs, test errors, and mirror images}\label{SM-deim}
+\begin{table}[t]
+\caption{Sensor placement: noise amplification $\|U_J^{-1}\|_F^2$ on the test functions
+of~\cite{chaturantabut}, $n=500$ (1D) and $n=900$ (2D). LS: local search on the cost. Early: Algorithm~\ref{alg:main} with early
+stopping. Relax.: the relaxation $\min\{\tr((U^\top\operatorname{diag}(x)U)^{-1}):0\le x\le1,\
+\sum_ix_i=d\}$ (cf.~\cite{joshiboyd}), rounded to its $d$ largest entries as described below. LB:
+lower bound for $\min_J\|U_J^{-1}\|_F^2$ from the relaxation (rounded down). Bold: smallest cost (LB excluded).}
+\label{SM-tab-cost}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& & & & Q-DEIM & Alg.~\ref{alg:main} & & Relax. &\\
+case & DEIM & Q-DEIM & greedy & + LS & early & Alg.~\ref{alg:main} & + LS & LB\\
+\midrule
+1D, $d=10$ & 606.7 & 402.4 & 372.7 & 367.6 & 398.7 & 367.8 & \textbf{364.0} & 323.0\\
+1D, $d=20$ & 795.6 & 610.7 & 600.8 & \textbf{588.5} & 604.0 & 600.9 & 599.8 & 474.6\\
+1D, $d=30$ & 906.5 & 489.7 & 490.0 & 488.6 & 489.5 & 489.5 & \textbf{486.9} & 476.5\\
+2D, $d=10$ & 708.2 & 660.6 & 641.5 & \textbf{586.3} & 624.0 & 601.9 & 587.9 & 424.5\\
+2D, $d=20$ & 2107.1 & 893.2 & 817.3 & \textbf{761.6} & 859.4 & 837.2 & 763.7 & 515.9\\
+2D, $d=40$ & 1698.9 & 1100.5 & 944.0 & 855.0 & 968.2 & 893.8 & \textbf{849.9} & 559.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{SM-tab-cost}, the relaxation is the A-criterion analogue of~\cite{joshiboyd}; its
+solution is rounded to its $d$ largest entries, skipping any that would make $U_J$ singular, and
+ties between mirror-image entries are tried both ways. The lower bound LB is obtained from the
+duality gap of the relaxation, evaluated in floating point.
+Table~\ref{SM-tab-deim} gives the noise-free test errors behind the last comparison in
+section~\ref{sec:deim}; they come from the same runs as Table~\ref{SM-tab-cost}. The smallest test
+error is attained by relaxation with local search in three cases (one of them, 1D with $d=30$, at
+roundoff level), by the early-stopping variant of Algorithm~\ref{alg:main} in the one-dimensional case
+$d=20$ (with Q-DEIM within $0.1\%$ of it), by greedy selection in the two-dimensional case $d=20$, and
+by Q-DEIM with local search in the two-dimensional case $d=40$.
+
+\begin{table}[htbp]
+\caption{Noise-free test error in the sensor-placement problem of section~\ref{sec:deim}, divided by the
+smallest test error in the same row (last column). ``Early'' and ``LS'' are as in Table~\ref{SM-tab-cost};
+the best value in each row is $1.000$.}\label{SM-tab-deim}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc c@{}}
+\toprule
+ & & & & Q-DEIM & Alg.~\ref{alg:main} & Alg.~\ref{alg:main} & Relax. & smallest\\
+case & DEIM & Q-DEIM & greedy & + LS & early & & + LS & test error\\
+\midrule
+1D, $d=10$ & 3.113 & 1.145 & 1.084 & 1.063 & 1.155 & 1.034 & 1.000 & $3.94\cdot10^{-4}$\\
+1D, $d=20$ & 1.428 & 1.001 & 1.315 & 1.367 & 1.000 & 1.314 & 1.379 & $6.76\cdot10^{-12}$\\
+1D, $d=30$ & 4.463 & 1.345 & 1.350 & 1.238 & 1.332 & 1.332 & 1.000 & $2.00\cdot10^{-28}$\\
+2D, $d=10$ & 1.311 & 1.517 & 1.173 & 1.016 & 1.367 & 1.278 & 1.000 & $8.74\cdot10^{-9}$\\
+2D, $d=20$ & 6.785 & 1.526 & 1.000 & 1.105 & 1.161 & 1.185 & 1.077 & $8.29\cdot10^{-13}$\\
+2D, $d=40$ & 2.432 & 2.080 & 1.392 & 1.000 & 1.466 & 1.328 & 1.007 & $1.59\cdot10^{-18}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the two-dimensional problem of section~\ref{sec:deim} the POD basis is symmetric under
+$(x,y)\mapsto(y,x)$, so the mirror image of a sensor set has the same cost. On the random,
+nonsymmetric test set its noise-free test error differs by up to $8\%$; the method with the
+smallest test error in each case (Table~\ref{SM-tab-deim}) is the same for every choice
+among mirror images.
+
+\section{Certification of the lower bounds}\label{SM-cert}
+This section gives details of the search and the certification in section~\ref{sec:lower}. The
+entry $20$ at $(n,d)=(10,5)$ in Table~\ref{tab:extremal} is the frame of $X=[I_5;A^\top]$, where $A$
+is the circulant matrix with rows $(-1,1,0,0,1)$, $(1,-1,1,0,0)$, $(0,1,-1,1,0)$, $(0,0,1,-1,1)$,
+$(1,0,0,1,-1)$, a totally unimodular representation of the regular matroid $R_{10}$; all $162$ bases
+have equal volume, and their costs are $20$ and $22$. The values for $d=7,8,9$ come from all three triangle-free graphs with $d+1$ vertices and $2d$ edges for
+$d=7$, and from $24$ and $147$ sampled ones for $d=8$ and $d=9$; the best have minimum total stretch
+$28$, $34$, and $39$, and the polish raises the values for $d=7$ and $d=8$ by moving to non-graphic
+frames. The
+polish is an active-set sequential least-squares programming (SLSQP) method on the Stiefel manifold, with a
+slack variable $z$, constraints $\cost(J)\ge z$ on the active subsets, and analytic gradients. For
+the certificate, if $X\in\mathbb R^{n\times d}$ has full column rank and $U$ is an orthonormal basis
+of its column space, then $U=XM$ with $MM^\top=(X^\top X)^{-1}$, which gives the equivalence of
+$\det U_J\ne0$ and $\det X_J\ne0$ and the identity $\|U_J^{-1}\|_F^2=\|XX_J^{-1}\|_F^2$ used there.
+The stored double-precision frames are dyadic rational ($2^EX$ is an integer matrix with
+$E\le65$); for each of the $\binom nd$ subsets we decide $\det X_J\ne0$ and compute
+$\|XX_J^{-1}\|_F^2$ exactly by fraction-free elimination over the integers. The certificate is
+therefore for an explicit frame, with no rounding error. An independent evaluation in $50$-digit
+arithmetic confirms that every entry of Table~\ref{tab:extremal}, and the bounds for $B_7$, $B_8$,
+and $B_9$, is at most $B(U)$ for a stored or exact frame.
+
+\section{Reproducibility}\label{SM-repro}
+Code, data, and tests are at \url{https://github.com/Syed-OS/square-subset-selection}. The
+following table lists, for each numerical statement of the main text and of these supplementary
+materials, the scripts that produce or check it and their outputs (paths relative to the
+repository root). The unit tests run with \texttt{pytest -q tests}.
+
+{\small
+\setlength{\LTpre}{\smallskipamount}\setlength{\LTpost}{0pt}
+\begin{longtable}{@{}p{0.32\textwidth}p{0.64\textwidth}@{}}
+\toprule
+Statement & Scripts and outputs\tabularnewline
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\footnotesize\itshape (continued)}\tabularnewline
+\toprule
+Statement & Scripts and outputs\tabularnewline
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Sections~\ref{sec:intro} and~\ref{sec:prelim}}\tabularnewline*
+\raggedright Section~\ref{sec:intro}, Table~\ref{tab:known} &
+\raggedright summaries of the results below; see their rows\tabularnewline
+\raggedright Proposition~\ref{prop:alpha}; equality criterion for $\alpha=1$ &
+\raggedright \texttt{tests/test\_barrier.py\allowbreak::test\_volume\_sampling\_mean\_equality\_criterion};
+\texttt{experiments/verify\_identities.py} (power-sampler formula)\tabularnewline
+\addlinespace
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Section~\ref{sec:algo} and Appendix~\ref{app:lemma31}: the bound and the algorithm}\tabularnewline*
+\raggedright Lemma~\ref{lem:2x2}, Appendix~\ref{app:lemma31} &
+\raggedright \texttt{experiments/algA\_limits/}: \texttt{verify34\_algebra.py} (symbolic),
+\texttt{verify34\_lemma.py} (numerical), logs alongside; step-by-step map
+\texttt{theory/lemma31\_proof\_map.md};
+\texttt{tests/test\_theorem\_A.py\allowbreak::test\_local\_inequality\_Phi}\tabularnewline
+\raggedright Lemma~\ref{lem:pivot} &
+\raggedright \texttt{tests/test\_theorem\_A.py\allowbreak::test\_pivot\_identity\_and\_closed\_form}\tabularnewline
+\raggedright Theorem~\ref{thm:A} &
+\raggedright \texttt{experiments/algA\_limits/}: \texttt{verify34\_global.py}, \texttt{adversary34.py},
+logs alongside; \texttt{tests/test\_theorem\_A.py} (random feasible tableaux); notes
+\texttt{theory/algA\_three\_quarters.md}\tabularnewline
+\raggedright Theorem~\ref{thm:algo} &
+\raggedright \texttt{src/bvs/algorithms.py} (\texttt{algorithm\_A});
+\texttt{tests/test\_theorem\_A.py\allowbreak::test\_algorithm\_meets\_theorem\_bound\_end\_to\_end}\tabularnewline
+\raggedright Early stopping (after Theorem~\ref{thm:algo}) &
+\raggedright \texttt{src/bvs/algorithms.py} (\texttt{algorithm\_A\_early});
+\texttt{tests/test\_theorem\_A.py\allowbreak::test\_early\_stopping\_variant\_keeps\_guarantee};
+no exchange on Haar frames: \texttt{results/ablation\_runtime.log}\tabularnewline
+\raggedright Faster scan (section~\ref{SM-scan}) &
+\raggedright \texttt{src/bvs/minors.py}; \texttt{tests/test\_minors.py} (agreement with the direct
+scan)\tabularnewline
+\addlinespace
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Section~\ref{sec:algo}: limits of the analysis and of the algorithm}\tabularnewline*
+\raggedright Remark~\ref{rem:ingredients}: block law, $2\times2$ relaxation value $\frac34$ &
+\raggedright \texttt{experiments/algA\_limits/}: \texttt{relaxation34.py},
+\texttt{dual\_certificate34.py}, logs alongside\tabularnewline
+\raggedright Remark~\ref{rem:ingredients}: $3\times3$ relaxation, $0.684$ and $0.657$ (section~\ref{SM-lp3}) &
+\raggedright \texttt{experiments/cluster/lp3x3\_relax.py} (local run, with \texttt{-{}-selftest})
+$\to$ \texttt{results/lp3x3\_relax\_local.log}; grids of up to $13$ values:
+\texttt{experiments/cluster/run\_lp3x3.sh} $\to$ \texttt{results/lp3x3\_cluster/pack\_summary\_dec22.txt}\tabularnewline
+\raggedright Proposition~\ref{prop:rankone}; pivoted QR at $c=0.999$ &
+\raggedright \texttt{experiments/step3\_example.py} $\to$ \texttt{results/step3\_example.log};
+\texttt{tests/test\_theorem\_A.py\allowbreak::test\_rank\_one\_tableau\_step3\_needed}\tabularnewline
+\raggedright Proposition~\ref{prop:half} ($0.5795$, $\frac{14}{27}$); values for $m=2,3,4$ (section~\ref{SM-twovalued}) &
+\raggedright \texttt{experiments/algA\_limits/design\_closed\_form.py} (exact signs) $\to$
+\texttt{results/design\_closed\_form.log}; \texttt{tests/test\_design\_closed\_form.py};
+\texttt{experiments/algA\_limits/}: \texttt{design\_two\_point.py}, \texttt{counterexample.py},
+\texttt{lp\_relax.py}; proofs \texttt{theory/algA\_gamma.md}\tabularnewline
+\raggedright Random two-valued tableaux (section~\ref{SM-twovalued}) &
+\raggedright \texttt{experiments/algA\_limits/iid\_two\_point.py}, log alongside\tabularnewline
+\raggedright Exchanges of up to three rows (after Proposition~\ref{prop:half}) &
+\raggedright \texttt{experiments/algA\_limits/three\_row/}: \texttt{full\_opt.py},
+\texttt{twopoint\_c3.py}, \texttt{verify\_*.py}; report \texttt{theory/algA\_three\_row.md}\tabularnewline
+\raggedright Proposition~\ref{prop:algconst} and the checks in section~\ref{SM-structured} ($0.507$, $0.5889\,v^2$) &
+\raggedright \texttt{experiments/algorithm\_half\_example.py} $\to$
+\texttt{results/algorithm\_half\_example.log};
+\texttt{tests/test\_theorem\_A.py\allowbreak::test\_design\_tableau\_algorithm\_constant\_half}\tabularnewline
+\addlinespace
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Section~\ref{sec:colsel}}\tabularnewline*
+\raggedright Corollary~\ref{cor:semirandom} &
+\raggedright \texttt{experiments/semirandom\_css\_check.py} $\to$
+\texttt{results/semirandom\_css\_check.log}; \texttt{tests/test\_semirandom.py}\tabularnewline
+\raggedright Proposition~\ref{prop:sharp} &
+\raggedright \texttt{tests/test\_semirandom.py} (the two \texttt{test\_flat\_tail\_*} tests)\tabularnewline
+\addlinespace
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Sections~\ref{sec:power} and~\ref{sec:nystrom}}\tabularnewline*
+\raggedright Theorem~\ref{thm:barrier} &
+\raggedright \texttt{tests/test\_barrier.py} (parts (i)--(iii), constant for small $N$);
+\texttt{experiments/verify\_identities.py}, \texttt{experiments/sampler\_lab.py}\tabularnewline
+\raggedright Remark~\ref{rem:barrier}(d); spanning trees (section~\ref{SM-ust}) &
+\raggedright \texttt{experiments/ust\_stretch.py} $\to$ \texttt{results/ust\_stretch.json}\tabularnewline
+\raggedright Proposition~\ref{prop:contrast} ($g$, $c_*$); accuracy of $g(c)$, ratios $x_k/y_k$ (section~\ref{SM-nystrom}) &
+\raggedright \texttt{experiments/finite\_contrast.py} $\to$ \texttt{results/finite\_contrast.json};
+\texttt{tests/test\_contrast.py\allowbreak::test\_yk\_formula\_and\_kdpp\_mean}\tabularnewline
+\raggedright Haar orientations, $F_K(I)/y_k$ (section~\ref{SM-nystrom}) &
+\raggedright \texttt{experiments/nystrom\_haar\_algorithm.py} $\to$
+\texttt{results/nystrom\_haar\_algorithm.log}\tabularnewline
+\addlinespace
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Section~\ref{sec:numerics}: lower bounds}\tabularnewline*
+\raggedright Table~\ref{tab:extremal}, search (section~\ref{SM-cert}) &
+\raggedright \texttt{experiments/extremal\_search.py} $\to$ \texttt{results/extremal\_search.csv};
+frames \texttt{results/extremal\_U/U\_best\_n*\_r*.npy}\tabularnewline
+\raggedright Exact certification of Table~\ref{tab:extremal} and of $B_7,B_8,B_9$; $50$-digit check (section~\ref{SM-cert}) &
+\raggedright \texttt{experiments/certify\_exact.py} $\to$ \texttt{results/certify\_exact.log};
+\texttt{tests/test\_certify\_exact.py}; \texttt{experiments/certify\_highprec.py} $\to$
+\texttt{results/certify\_highprec.log}; \texttt{tests/test\_certify.py}\tabularnewline
+\raggedright $B_7,B_8,B_9$ (graphic frames, polish) &
+\raggedright \texttt{experiments/small\_d\_graph\_search.py} $\to$
+\texttt{results/small\_d\_graph\_search.json}; frames
+\texttt{results/extremal\_U/graphsearch\_d*.npy}\tabularnewline
+\addlinespace
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Section~\ref{sec:numerics}: Haar frames, ablation, structured frames}\tabularnewline*
+\raggedright Figure~\ref{SM-fig-scaling}; local search on Haar frames, $4\le d\le120$ &
+\raggedright \texttt{experiments/haar\_scaling.py} $\to$ \texttt{results/haar\_scaling.csv};
+\texttt{paper/fig\_scaling.py} $\to$ \texttt{paper/fig\_scaling.pdf} (open triangles from
+\texttt{results/ablation\_runtime.log})\tabularnewline
+\raggedright Exact $B(U)$ for $d\le10$ ($53$ of $64$ frames) &
+\raggedright \texttt{experiments/haar\_exact\_check.py algo} $\to$
+\texttt{results/haar\_exact\_check\_algorithm.log}; without \texttt{algo} (local search only)
+$\to$ \texttt{results/haar\_exact\_check.log}\tabularnewline
+\raggedright Haar frames, $d=10,\dots,120$: pivoted QR, greedy, local maximum volume (section~\ref{SM-structured}) &
+\raggedright \texttt{experiments/algorithm\_comparison.py haar} $\to$
+\texttt{results/algorithm\_comparison\_haar.log}; arguments \texttt{haar 60 80} and
+\texttt{haar 100 120} $\to$ \texttt{results/algorithm\_comparison\_haar\_large.log},
+\texttt{results/algorithm\_comparison\_haar\_xl.log}\tabularnewline
+\raggedright The $25$ frames of Table~\ref{tab:extremal} &
+\raggedright \texttt{experiments/algorithm\_comparison.py} $\to$
+\texttt{results/algorithm\_comparison.log}\tabularnewline
+\raggedright Table~\ref{tab:ablation}; exchanges for $d\le256$; rank-one and rank-two frames &
+\raggedright \texttt{experiments/ablation\_runtime.py} $\to$ \texttt{results/ablation\_runtime.log};
+row VS: \texttt{experiments/volume\_sampling\_baseline.py} $\to$
+\texttt{results/volume\_sampling\_baseline.log}; methods in \texttt{src/bvs/algorithms.py}\tabularnewline
+\raggedright Exchanges and time for $d\le60$ (section~\ref{SM-structured}) &
+\raggedright \texttt{experiments/algorithm\_runtime.py} $\to$ \texttt{results/algorithm\_runtime.log}\tabularnewline
+\raggedright Tolerance $\tau$; $n/d=4,8$ (section~\ref{SM-structured}) &
+\raggedright \texttt{experiments/ablation\_tau.py} $\to$ \texttt{results/ablation\_tau.log};
+$n/d$: \texttt{results/ablation\_runtime.log}\tabularnewline
+\raggedright Perturbed, graphic, nonuniform-leverage, and kernel frames (section~\ref{SM-structured}) &
+\raggedright \texttt{experiments/ablation\_structured.py} $\to$
+\texttt{results/ablation\_structured.log}\tabularnewline
+\addlinespace
+\multicolumn{2}{@{}p{0.98\textwidth}@{}}{\itshape Section~\ref{sec:numerics}: sensor placement}\tabularnewline*
+\raggedright Table~\ref{SM-tab-cost}, Table~\ref{SM-tab-deim}, and the comparisons in the text &
+\raggedright \texttt{experiments/deim\_sensors.py}, \texttt{experiments/deim\_relaxation.py} $\to$
+\texttt{results/deim\_sensors.log}, \texttt{results/deim\_relaxation.log}\tabularnewline
+\raggedright Mirror images (section~\ref{SM-deim}) &
+\raggedright \texttt{experiments/deim\_mirror\_check.py} $\to$
+\texttt{results/deim\_mirror\_check.log}\tabularnewline
+\end{longtable}}
+
+
+
+\begin{thebibliography}{4}
+\bibitem{bb} {\sc The Blank Beyond}, \emph{Volume sampling under spectral reorientation: Sharp
+constants and asymptotic reductions}, manuscript, version 1.0.0, Zenodo, December 6, 2026,
+\url{https://doi.org/10.5281/zenodo.24886911}.
+\bibitem{chaturantabut} {\sc S.~Chaturantabut and D.~C.~Sorensen}, \emph{Nonlinear model reduction via
+discrete empirical interpolation}, SIAM J. Sci.\ Comput., 32 (2010), pp.~2737--2764, \url{https://doi.org/10.1137/090766498}.
+\bibitem{joshiboyd} {\sc S.~Joshi and S.~Boyd}, \emph{Sensor selection via convex optimization}, IEEE
+Trans.\ Signal Process., 57 (2009), pp.~451--462, \url{https://doi.org/10.1109/TSP.2008.2007095}.
+\bibitem{mns} {\sc P.~Michaeli, A.~Nachmias, and M.~Shalev}, \emph{The diameter of uniform spanning
+trees in high dimensions}, Probab.\ Theory Related Fields, 179 (2021), pp.~261--294, \url{https://doi.org/10.1007/s00440-020-00999-2}.
+\end{thebibliography}
+
+\end{document}

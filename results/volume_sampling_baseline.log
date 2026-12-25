@@ -1,0 +1,9 @@
+# python experiments/volume_sampling_baseline.py   (K = 100 samples per frame)
+Haar frames n = 2d (frames of Table 3): mean over frames of cost / d^{3/2}
+   d  frames   best of K   mean of K   d(p+1)/d^1.5   mean/(d(p+1))   seconds/frame
+  16      10       1.002       3.776          4.250           0.888            0.04
+  32      10       1.334       5.694          5.834           0.976            0.10
+  64      10       1.937       9.634          8.125           1.186            0.30
+ 128       5       2.540      11.840         11.402           1.038            1.13
+ 256       3       3.626      13.613         16.062           0.847           10.23
+ 512       2       5.434      22.245         22.672           0.981          114.42

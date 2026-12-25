@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.thm
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/siamart*.cls
+paper/siamplain.bst
+results/lp3x3_cache/
+results/lp3x3_cluster/*_ckpt/

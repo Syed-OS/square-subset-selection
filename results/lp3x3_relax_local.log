@@ -1,0 +1,1448 @@
+### lp3x3_relax.py local run, started Fri Dec 18 05:05:07 UTC 2026
+### (1) self-test: G-invariance of features, orbit coverage of the enumeration, constraints on genuine matrices
+[selftest] feature invariance under G: max deviation 0.00e+00
+[selftest] grid [0.0, 1.0]: full enumeration 19683 atoms -> 27 distinct columns; normalised enumeration -> 27; equal sets: True
+[selftest] OK
+[selftest] feature invariance under G: max deviation 0.00e+00
+[selftest] grid [0.0, 0.5, 1.0]: full enumeration 1953125 atoms -> 769 distinct columns; normalised enumeration -> 769; equal sets: True
+[selftest] OK
+[genuine] iid 0/1, P(1)=0.75     s=0.7479 t_B=0.4192: max |eq row| = 2.20e-04 (IND3), min ub slack = -1.10e-04 (CS3)
+[genuine] band {0,1/2,1}+noise   s=0.5600 t_B=0.3023: max |eq row| = 3.88e-04 (DIS2[11]), min ub slack = -1.96e-04 (CS3)
+[genuine] signed band            s=0.5753 t_B=0.4465: max |eq row| = 1.44e-04 (DIS2[5]), min ub slack = -3.35e-04 (CS3)
+[genuine] 3x3 block pattern      s=0.5313 t_B=0.3880: max |eq row| = 2.90e-04 (D1T2), min ub slack = +3.26e-03 (HK6_0.123)
+[genuine] worst equality deviation 3.88e-04, worst inequality slack -3.35e-04 (sampling error ~ 5e-03, finite-size ~ 1e-02)
+[genuine] OK
+
+real	0m25.131s
+user	0m19.581s
+sys	0m6.143s
+
+### (2) coarse grids, direct LP, all constraint sets, 2x2 comparison (lp_relax.py) and s-crossing
+[run] grids=['01', 'half', 'rt2', 'h3'] cons=['base', 'base+dis1+dis2', 'base+dis1+dis2+hank'] c3=False s=[0.6, 0.65, 0.7, 0.75, 0.8] tol=0.0001 mode=auto
+[pool] grid=01 V+=[0.0, 1.0] c3=False abs-patterns=113 admissible atoms enumerated=318 distinct columns=27 2x2 classes=6 features=15 build 0.0s
+  [2x2] grid=01 s=0.600 t*_2x2=0.90000 (0.1s)
+  grid=01     cons=base                   s=0.600  t*_3x3 in [0.71310,0.71320]  t*_2x2=0.90000  min(s,t)=0.6000  cols=27 rows=9 solves=18 lp=0.03s total=0.05s  CHECK OK
+  [2x2] grid=01 s=0.650 t*_2x2=0.97500 (0.1s)
+  grid=01     cons=base                   s=0.650  t*_3x3 in [0.69910,0.69920]  t*_2x2=0.97500  min(s,t)=0.6500  cols=27 rows=9 solves=18 lp=0.03s total=0.05s  CHECK OK
+  [2x2] grid=01 s=0.700 t*_2x2=0.90000 (0.1s)
+  grid=01     cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=27 rows=9 solves=18 lp=0.03s total=0.05s  CHECK OK
+  [2x2] grid=01 s=0.750 t*_2x2=0.75000 (0.1s)
+  grid=01     cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=27 rows=9 solves=18 lp=0.03s total=0.04s  CHECK OK
+  [2x2] grid=01 s=0.800 t*_2x2=0.60000 (0.1s)
+  grid=01     cons=base                   s=0.800  t*_3x3 in [0.49658,0.49668]  t*_2x2=0.60000  min(s,t)=0.4966  cols=27 rows=9 solves=18 lp=0.03s total=0.05s  CHECK OK
+  grid=01     cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.02s
+  grid=01     cons=base+dis1+dis2         s=0.600  t*_3x3 in [0.68198,0.68208]  t*_2x2=0.90000  min(s,t)=0.6000  cols=27 rows=19 solves=18 lp=0.04s total=0.05s  CHECK OK
+  grid=01     cons=base+dis1+dis2         s=0.650  t*_3x3 in [0.66495,0.66505]  t*_2x2=0.97500  min(s,t)=0.6500  cols=27 rows=19 solves=18 lp=0.04s total=0.05s  CHECK OK
+  grid=01     cons=base+dis1+dis2         s=0.700  t*_3x3 in [0.61111,0.61121]  t*_2x2=0.90000  min(s,t)=0.6111  cols=27 rows=19 solves=18 lp=0.04s total=0.05s  CHECK OK
+  grid=01     cons=base+dis1+dis2         s=0.750  t*_3x3 in [0.55032,0.55042]  t*_2x2=0.75000  min(s,t)=0.5503  cols=27 rows=19 solves=18 lp=0.04s total=0.05s  CHECK OK
+  grid=01     cons=base+dis1+dis2         s=0.800  t*_3x3 in [0.48395,0.48405]  t*_2x2=0.60000  min(s,t)=0.4839  cols=27 rows=19 solves=18 lp=0.06s total=0.08s  CHECK OK
+  grid=01     cons=base+dis1+dis2         crossing: LP(s, t=s) feasible at s=0.6578125, infeasible at s=0.6585937500000001  (bound s* in [0.6578125, 0.6585937500000001])  solves=6 total=0.02s
+  grid=01     cons=base+dis1+dis2+hank    s=0.600  t*_3x3 in [0.68198,0.68208]  t*_2x2=0.90000  min(s,t)=0.6000  cols=27 rows=53 solves=18 lp=0.04s total=0.06s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank    s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.97500  min(s,t)=0.6500  cols=27 rows=53 solves=18 lp=0.05s total=0.06s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank    s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=27 rows=53 solves=18 lp=0.04s total=0.06s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank    s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=27 rows=53 solves=18 lp=0.04s total=0.06s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank    s=0.800  t*_3x3 in [0.48349,0.48359]  t*_2x2=0.60000  min(s,t)=0.4835  cols=27 rows=53 solves=18 lp=0.05s total=0.06s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.02s
+[pool] grid=half V+=[0.0, 0.5, 1.0] c3=False abs-patterns=2138 admissible atoms enumerated=8609 distinct columns=769 2x2 classes=24 features=19 build 0.1s
+  [2x2] grid=half s=0.600 t*_2x2=0.97022 (0.1s)
+  grid=half   cons=base                   s=0.600  t*_3x3 in [0.75146,0.75156]  t*_2x2=0.97022  min(s,t)=0.6000  cols=769 rows=10 solves=18 lp=0.11s total=0.12s  CHECK OK
+  [2x2] grid=half s=0.650 t*_2x2=0.99300 (0.1s)
+  grid=half   cons=base                   s=0.650  t*_3x3 in [0.71310,0.71320]  t*_2x2=0.99300  min(s,t)=0.6500  cols=769 rows=10 solves=18 lp=0.11s total=0.12s  CHECK OK
+  [2x2] grid=half s=0.700 t*_2x2=0.90000 (0.1s)
+  grid=half   cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=769 rows=10 solves=18 lp=0.12s total=0.13s  CHECK OK
+  [2x2] grid=half s=0.750 t*_2x2=0.75000 (0.1s)
+  grid=half   cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=769 rows=10 solves=18 lp=0.11s total=0.12s  CHECK OK
+  [2x2] grid=half s=0.800 t*_2x2=0.60000 (0.1s)
+  grid=half   cons=base                   s=0.800  t*_3x3 in [0.49658,0.49668]  t*_2x2=0.60000  min(s,t)=0.4966  cols=769 rows=10 solves=18 lp=0.11s total=0.12s  CHECK OK
+  grid=half   cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.04s
+  grid=half   cons=base+dis1+dis2         s=0.600  t*_3x3 in [0.68472,0.68482]  t*_2x2=0.97022  min(s,t)=0.6000  cols=769 rows=40 solves=18 lp=0.17s total=0.19s  CHECK OK
+  grid=half   cons=base+dis1+dis2         s=0.650  t*_3x3 in [0.66495,0.66505]  t*_2x2=0.99300  min(s,t)=0.6500  cols=769 rows=40 solves=18 lp=0.2s total=0.22s  CHECK OK
+  grid=half   cons=base+dis1+dis2         s=0.700  t*_3x3 in [0.61111,0.61121]  t*_2x2=0.90000  min(s,t)=0.6111  cols=769 rows=40 solves=18 lp=0.16s total=0.18s  CHECK OK
+  grid=half   cons=base+dis1+dis2         s=0.750  t*_3x3 in [0.55032,0.55042]  t*_2x2=0.75000  min(s,t)=0.5503  cols=769 rows=40 solves=18 lp=0.16s total=0.18s  CHECK OK
+  grid=half   cons=base+dis1+dis2         s=0.800  t*_3x3 in [0.48395,0.48405]  t*_2x2=0.60000  min(s,t)=0.4839  cols=769 rows=40 solves=18 lp=0.15s total=0.17s  CHECK OK
+  grid=half   cons=base+dis1+dis2         crossing: LP(s, t=s) feasible at s=0.6578125, infeasible at s=0.6585937500000001  (bound s* in [0.6578125, 0.6585937500000001])  solves=6 total=0.06s
+  grid=half   cons=base+dis1+dis2+hank    s=0.600  t*_3x3 in [0.68472,0.68482]  t*_2x2=0.97022  min(s,t)=0.6000  cols=769 rows=74 solves=18 lp=0.4s total=0.49s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank    s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99300  min(s,t)=0.6500  cols=769 rows=74 solves=18 lp=0.37s total=0.46s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank    s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=769 rows=74 solves=18 lp=0.56s total=0.66s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank    s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=769 rows=74 solves=18 lp=0.35s total=0.4s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank    s=0.800  t*_3x3 in [0.48349,0.48359]  t*_2x2=0.60000  min(s,t)=0.4835  cols=769 rows=74 solves=18 lp=0.38s total=0.46s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.16s
+[pool] grid=rt2 V+=[0.0, 0.7071, 1.0] c3=False abs-patterns=2138 admissible atoms enumerated=5923 distinct columns=482 2x2 classes=22 features=19 build 0.0s
+  [2x2] grid=rt2 s=0.600 t*_2x2=0.90000 (0.1s)
+  grid=rt2    cons=base                   s=0.600  t*_3x3 in [0.72638,0.72648]  t*_2x2=0.90000  min(s,t)=0.6000  cols=482 rows=10 solves=18 lp=0.08s total=0.09s  CHECK OK
+  [2x2] grid=rt2 s=0.650 t*_2x2=0.97500 (0.1s)
+  grid=rt2    cons=base                   s=0.650  t*_3x3 in [0.70422,0.70432]  t*_2x2=0.97500  min(s,t)=0.6500  cols=482 rows=10 solves=18 lp=0.08s total=0.09s  CHECK OK
+  [2x2] grid=rt2 s=0.700 t*_2x2=0.90000 (0.1s)
+  grid=rt2    cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=482 rows=10 solves=18 lp=0.08s total=0.09s  CHECK OK
+  [2x2] grid=rt2 s=0.750 t*_2x2=0.75000 (0.1s)
+  grid=rt2    cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=482 rows=10 solves=18 lp=0.08s total=0.09s  CHECK OK
+  [2x2] grid=rt2 s=0.800 t*_2x2=0.60000 (0.1s)
+  grid=rt2    cons=base                   s=0.800  t*_3x3 in [0.49658,0.49668]  t*_2x2=0.60000  min(s,t)=0.4966  cols=482 rows=10 solves=18 lp=0.08s total=0.1s  CHECK OK
+  grid=rt2    cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.03s
+  grid=rt2    cons=base+dis1+dis2         s=0.600  t*_3x3 in [0.68198,0.68208]  t*_2x2=0.90000  min(s,t)=0.6000  cols=482 rows=38 solves=18 lp=0.13s total=0.15s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2         s=0.650  t*_3x3 in [0.66495,0.66505]  t*_2x2=0.97500  min(s,t)=0.6500  cols=482 rows=38 solves=18 lp=0.12s total=0.14s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2         s=0.700  t*_3x3 in [0.61111,0.61121]  t*_2x2=0.90000  min(s,t)=0.6111  cols=482 rows=38 solves=18 lp=0.12s total=0.14s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2         s=0.750  t*_3x3 in [0.55032,0.55042]  t*_2x2=0.75000  min(s,t)=0.5503  cols=482 rows=38 solves=18 lp=0.11s total=0.13s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2         s=0.800  t*_3x3 in [0.48395,0.48405]  t*_2x2=0.60000  min(s,t)=0.4839  cols=482 rows=38 solves=18 lp=0.12s total=0.14s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2         crossing: LP(s, t=s) feasible at s=0.6578125, infeasible at s=0.6585937500000001  (bound s* in [0.6578125, 0.6585937500000001])  solves=6 total=0.05s
+  grid=rt2    cons=base+dis1+dis2+hank    s=0.600  t*_3x3 in [0.68198,0.68208]  t*_2x2=0.90000  min(s,t)=0.6000  cols=482 rows=72 solves=18 lp=0.21s total=0.24s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank    s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.97500  min(s,t)=0.6500  cols=482 rows=72 solves=18 lp=0.21s total=0.24s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank    s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=482 rows=72 solves=18 lp=0.2s total=0.23s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank    s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=482 rows=72 solves=18 lp=0.22s total=0.25s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank    s=0.800  t*_3x3 in [0.48349,0.48359]  t*_2x2=0.60000  min(s,t)=0.4835  cols=482 rows=72 solves=18 lp=0.2s total=0.23s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.08s
+[pool] grid=h3 V+=[0.0, 0.5, 0.866, 1.0] c3=False abs-patterns=18778 admissible atoms enumerated=59760 distinct columns=6943 2x2 classes=62 features=23 build 0.4s
+  [2x2] grid=h3 s=0.600 t*_2x2=0.97083 (0.4s)
+  grid=h3     cons=base                   s=0.600  t*_3x3 in [0.75146,0.75156]  t*_2x2=0.97083  min(s,t)=0.6000  cols=6943 rows=11 solves=18 lp=2.47s total=2.88s  CHECK OK
+  [2x2] grid=h3 s=0.650 t*_2x2=0.99425 (0.5s)
+  grid=h3     cons=base                   s=0.650  t*_3x3 in [0.71310,0.71320]  t*_2x2=0.99425  min(s,t)=0.6500  cols=6943 rows=11 solves=18 lp=2.52s total=3.12s  CHECK OK
+  [2x2] grid=h3 s=0.700 t*_2x2=0.90000 (0.4s)
+  grid=h3     cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=6943 rows=11 solves=18 lp=2.74s total=3.26s  CHECK OK
+  [2x2] grid=h3 s=0.750 t*_2x2=0.75000 (0.5s)
+  grid=h3     cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=6943 rows=11 solves=18 lp=2.71s total=3.17s  CHECK OK
+  [2x2] grid=h3 s=0.800 t*_2x2=0.60000 (0.4s)
+  grid=h3     cons=base                   s=0.800  t*_3x3 in [0.49658,0.49668]  t*_2x2=0.60000  min(s,t)=0.4966  cols=6943 rows=11 solves=18 lp=2.39s total=2.94s  CHECK OK
+  grid=h3     cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=1.04s
+  grid=h3     cons=base+dis1+dis2         s=0.600  t*_3x3 in [0.68472,0.68482]  t*_2x2=0.97083  min(s,t)=0.6000  cols=6943 rows=81 solves=18 lp=3.6s total=4.75s  CHECK OK
+  grid=h3     cons=base+dis1+dis2         s=0.650  t*_3x3 in [0.66495,0.66505]  t*_2x2=0.99425  min(s,t)=0.6500  cols=6943 rows=81 solves=18 lp=3.42s total=4.55s  CHECK OK
+  grid=h3     cons=base+dis1+dis2         s=0.700  t*_3x3 in [0.61111,0.61121]  t*_2x2=0.90000  min(s,t)=0.6111  cols=6943 rows=81 solves=18 lp=3.54s total=4.67s  CHECK OK
+  grid=h3     cons=base+dis1+dis2         s=0.750  t*_3x3 in [0.55032,0.55042]  t*_2x2=0.75000  min(s,t)=0.5503  cols=6943 rows=81 solves=18 lp=3.2s total=4.35s  CHECK OK
+  grid=h3     cons=base+dis1+dis2         s=0.800  t*_3x3 in [0.48395,0.48405]  t*_2x2=0.60000  min(s,t)=0.4839  cols=6943 rows=81 solves=18 lp=3.13s total=4.36s  CHECK OK
+  grid=h3     cons=base+dis1+dis2         crossing: LP(s, t=s) feasible at s=0.6578125, infeasible at s=0.6585937500000001  (bound s* in [0.6578125, 0.6585937500000001])  solves=6 total=1.48s
+  grid=h3     cons=base+dis1+dis2+hank    s=0.600  t*_3x3 in [0.68472,0.68482]  t*_2x2=0.97083  min(s,t)=0.6000  cols=6943 rows=115 solves=18 lp=5.21s total=7.09s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank    s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99425  min(s,t)=0.6500  cols=6943 rows=115 solves=18 lp=5.15s total=7.11s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank    s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=6943 rows=115 solves=18 lp=4.75s total=6.73s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank    s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=6943 rows=115 solves=18 lp=4.65s total=6.58s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank    s=0.800  t*_3x3 in [0.48349,0.48359]  t*_2x2=0.60000  min(s,t)=0.4835  cols=6943 rows=115 solves=18 lp=4.74s total=6.68s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=2.08s
+
+[summary] bound = max over the s-list of min(s, t*_3x3(s))  (2x2 LP on the same grid in brackets)
+  01     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7131 0.65:0.6991 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7264 0.65:0.7042 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+[done] total 88.9s
+
+real	1m29.714s
+user	1m30.198s
+sys	0m0.314s
+
+### (3) 9-value grids, column generation over the in-memory pool
+[run] grids=['h3rt2', 'q4'] cons=['base', 'base+dis1+dis2', 'base+dis1+dis2+hank'] c3=False s=[0.6, 0.65, 0.7, 0.75, 0.8] tol=0.0001 mode=cg
+[pool] grid=h3rt2 V+=[0.0, 0.5, 0.7071, 0.866, 1.0] c3=False abs-patterns=106278 admissible atoms enumerated=318706 distinct columns=48500 2x2 classes=139 features=27 build 2.5s
+  [2x2] grid=h3rt2 s=0.600 t*_2x2=0.98318 (0.9s)
+    cg round 1: t=0.73023 phase1=4.122e-05 min rc=-4.901e-02 added 85 -> 3107 cols (0.4s)
+    cg round 2: t=0.75298 phase1=3.426e-05 min rc=-7.064e-02 added 25 -> 3132 cols (0.9s)
+    cg round 3: t=0.75298 phase1=3.426e-05 min rc=0.000e+00 added 0 -> 3132 cols (1.0s)
+  grid=h3rt2  cons=base                   s=0.600  t*_3x3 in [0.75288,0.75298]  t*_2x2=0.98318  min(s,t)=0.6000  cols=3132 rows=12 solves=36 lp=0.91s total=1.04s  CHECK OK
+  [2x2] grid=h3rt2 s=0.650 t*_2x2=0.99626 (0.9s)
+    cg round 1: t=0.71320 phase1=1.092e-05 min rc=0.000e+00 added 0 -> 3132 cols (0.4s)
+  grid=h3rt2  cons=base                   s=0.650  t*_3x3 in [0.71310,0.71320]  t*_2x2=0.99626  min(s,t)=0.6500  cols=3132 rows=12 solves=18 lp=0.42s total=0.47s  CHECK OK
+  [2x2] grid=h3rt2 s=0.700 t*_2x2=0.90000 (0.9s)
+    cg round 1: t=0.65919 phase1=1.378e-05 min rc=-2.483e-02 added 5 -> 3137 cols (0.4s)
+    cg round 2: t=0.65919 phase1=1.378e-05 min rc=0.000e+00 added 0 -> 3137 cols (0.5s)
+  grid=h3rt2  cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=3137 rows=12 solves=19 lp=0.48s total=0.53s  CHECK OK
+  [2x2] grid=h3rt2 s=0.750 t*_2x2=0.75000 (0.9s)
+    cg round 1: t=0.57816 phase1=2.494e-05 min rc=0.000e+00 added 0 -> 3137 cols (0.4s)
+  grid=h3rt2  cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=3137 rows=12 solves=18 lp=0.43s total=0.47s  CHECK OK
+  [2x2] grid=h3rt2 s=0.800 t*_2x2=0.60000 (1.0s)
+    cg round 1: t=0.49668 phase1=9.807e-06 min rc=0.000e+00 added 0 -> 3137 cols (0.4s)
+  grid=h3rt2  cons=base                   s=0.800  t*_3x3 in [0.49658,0.49668]  t*_2x2=0.60000  min(s,t)=0.4966  cols=3137 rows=12 solves=18 lp=0.42s total=0.47s  CHECK OK
+    cg (s=t=0.68750) round 1: phase1=5.483e-03 min rc=0.000e+00 added 0 -> 3137 cols
+    cg (s=t=0.68437) round 1: phase1=6.720e-04 min rc=0.000e+00 added 0 -> 3137 cols
+  grid=h3rt2  cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.32s
+    cg round 1: t=0.68208 phase1=5.961e-05 min rc=-2.451e-01 added 935 -> 3957 cols (2.1s)
+    cg round 2: t=0.68437 phase1=5.516e-05 min rc=-2.638e-01 added 827 -> 4784 cols (5.5s)
+    cg round 3: t=0.68503 phase1=2.909e-05 min rc=-8.978e-02 added 254 -> 5038 cols (8.6s)
+    cg round 4: t=0.68503 phase1=2.909e-05 min rc=-9.229e-02 added 124 -> 5162 cols (8.9s)
+    cg round 5: t=0.68503 phase1=2.909e-05 min rc=-4.298e-02 added 70 -> 5232 cols (9.1s)
+    cg round 6: t=0.68503 phase1=2.909e-05 min rc=-2.846e-02 added 49 -> 5281 cols (9.3s)
+    cg round 7: t=0.68503 phase1=2.909e-05 min rc=-4.642e-02 added 158 -> 5439 cols (9.6s)
+    cg round 8: t=0.68503 phase1=2.909e-05 min rc=-4.807e-02 added 34 -> 5473 cols (9.8s)
+    cg round 9: t=0.68503 phase1=2.909e-05 min rc=-2.603e-02 added 105 -> 5578 cols (10.0s)
+    cg round 10: t=0.68503 phase1=2.909e-05 min rc=-3.438e-02 added 51 -> 5629 cols (10.3s)
+    cg round 11: t=0.68503 phase1=2.909e-05 min rc=-1.353e-02 added 34 -> 5663 cols (10.5s)
+    cg round 12: t=0.68503 phase1=2.909e-05 min rc=-8.198e-03 added 16 -> 5679 cols (10.8s)
+    cg round 13: t=0.68503 phase1=2.909e-05 min rc=-1.825e-03 added 2 -> 5681 cols (11.0s)
+    cg round 14: t=0.68503 phase1=2.909e-05 min rc=-5.535e-03 added 7 -> 5688 cols (11.2s)
+    cg round 15: t=0.68503 phase1=2.909e-05 min rc=-1.144e-02 added 16 -> 5704 cols (11.5s)
+    cg round 16: t=0.68503 phase1=2.909e-05 min rc=-2.464e-02 added 6 -> 5710 cols (11.7s)
+    cg round 17: t=0.68503 phase1=2.909e-05 min rc=-2.464e-02 added 13 -> 5723 cols (11.9s)
+    cg round 18: t=0.68503 phase1=2.909e-05 min rc=-3.044e-02 added 24 -> 5747 cols (12.1s)
+    cg round 19: t=0.68503 phase1=2.909e-05 min rc=-5.370e-03 added 10 -> 5757 cols (12.4s)
+    cg round 20: t=0.68503 phase1=2.909e-05 min rc=-1.113e-02 added 8 -> 5765 cols (12.6s)
+    cg round 21: t=0.68503 phase1=2.909e-05 min rc=-2.895e-02 added 30 -> 5795 cols (12.9s)
+    cg round 22: t=0.68503 phase1=2.909e-05 min rc=-1.210e-02 added 9 -> 5804 cols (13.1s)
+    cg round 23: t=0.68503 phase1=2.909e-05 min rc=-3.537e-03 added 2 -> 5806 cols (13.4s)
+    cg round 24: t=0.68503 phase1=2.909e-05 min rc=-3.142e-02 added 15 -> 5821 cols (13.6s)
+    cg round 25: t=0.68503 phase1=2.909e-05 min rc=-5.811e-02 added 31 -> 5852 cols (13.8s)
+    cg round 26: t=0.68503 phase1=2.909e-05 min rc=-2.811e-02 added 19 -> 5871 cols (14.1s)
+    cg round 27: t=0.68503 phase1=2.909e-05 min rc=-2.209e-02 added 14 -> 5885 cols (14.3s)
+    cg round 28: t=0.68503 phase1=2.909e-05 min rc=-1.182e-02 added 3 -> 5888 cols (14.6s)
+    cg round 29: t=0.68503 phase1=2.909e-05 min rc=-4.556e-02 added 35 -> 5923 cols (14.8s)
+    cg round 30: t=0.68503 phase1=2.909e-05 min rc=-1.748e-02 added 13 -> 5936 cols (15.0s)
+    cg round 31: t=0.68503 phase1=2.909e-05 min rc=-9.937e-03 added 4 -> 5940 cols (15.3s)
+    cg round 32: t=0.68503 phase1=2.909e-05 min rc=-8.862e-03 added 4 -> 5944 cols (15.5s)
+    cg round 33: t=0.68503 phase1=2.909e-05 min rc=-2.277e-02 added 6 -> 5950 cols (15.8s)
+    cg round 34: t=0.68503 phase1=2.909e-05 min rc=-1.360e-02 added 4 -> 5954 cols (16.0s)
+    cg round 35: t=0.68503 phase1=2.909e-05 min rc=-2.360e-03 added 3 -> 5957 cols (16.2s)
+    cg round 36: t=0.68503 phase1=2.909e-05 min rc=-6.308e-03 added 5 -> 5962 cols (16.5s)
+    cg round 37: t=0.68503 phase1=2.909e-05 min rc=-9.335e-03 added 8 -> 5970 cols (16.7s)
+    cg round 38: t=0.68503 phase1=2.909e-05 min rc=-2.782e-02 added 37 -> 6007 cols (17.1s)
+    cg round 39: t=0.68503 phase1=2.909e-05 min rc=-1.361e-02 added 8 -> 6015 cols (17.3s)
+    cg round 40: t=0.68503 phase1=2.909e-05 min rc=-4.196e-03 added 3 -> 6018 cols (17.6s)
+    cg round 41: t=0.68503 phase1=2.909e-05 min rc=-1.322e-02 added 5 -> 6023 cols (17.8s)
+    cg round 42: t=0.68503 phase1=2.909e-05 min rc=-2.786e-03 added 2 -> 6025 cols (18.1s)
+    cg round 43: t=0.68503 phase1=2.909e-05 min rc=-1.729e-02 added 6 -> 6031 cols (18.3s)
+    cg round 44: t=0.68503 phase1=2.909e-05 min rc=-3.952e-03 added 7 -> 6038 cols (18.5s)
+    cg round 45: t=0.68503 phase1=2.909e-05 min rc=-2.373e-02 added 4 -> 6042 cols (18.8s)
+    cg round 46: t=0.68503 phase1=2.909e-05 min rc=-2.829e-02 added 9 -> 6051 cols (19.0s)
+    cg round 47: t=0.68503 phase1=2.909e-05 min rc=-5.435e-03 added 5 -> 6056 cols (19.2s)
+    cg round 48: t=0.68503 phase1=2.909e-05 min rc=-8.527e-03 added 4 -> 6060 cols (19.4s)
+    cg round 49: t=0.68503 phase1=2.909e-05 min rc=-1.425e-02 added 2 -> 6062 cols (19.6s)
+    cg round 50: t=0.68503 phase1=2.909e-05 min rc=-2.794e-02 added 6 -> 6068 cols (19.8s)
+    cg round 51: t=0.68503 phase1=2.909e-05 min rc=-8.340e-03 added 5 -> 6073 cols (20.1s)
+    cg round 52: t=0.68503 phase1=2.909e-05 min rc=-4.322e-03 added 3 -> 6076 cols (20.3s)
+    cg round 53: t=0.68503 phase1=2.909e-05 min rc=-2.769e-03 added 2 -> 6078 cols (20.6s)
+    cg round 54: t=0.68503 phase1=2.909e-05 min rc=-1.334e-02 added 4 -> 6082 cols (20.8s)
+    cg round 55: t=0.68503 phase1=2.909e-05 min rc=-2.494e-02 added 7 -> 6089 cols (21.1s)
+    cg round 56: t=0.68503 phase1=2.909e-05 min rc=-6.245e-02 added 21 -> 6110 cols (21.3s)
+    cg round 57: t=0.68503 phase1=2.909e-05 min rc=-1.289e-02 added 11 -> 6121 cols (21.5s)
+    cg round 58: t=0.68503 phase1=2.909e-05 min rc=0.000e+00 added 0 -> 6121 cols (21.7s)
+  grid=h3rt2  cons=base+dis1+dis2         s=0.600  t*_3x3 in [0.68493,0.68503]  t*_2x2=0.98318  min(s,t)=0.6000  cols=6121 rows=161 solves=107 lp=18.24s total=21.84s  CHECK OK
+    cg round 1: t=0.66505 phase1=4.792e-05 min rc=-1.220e-02 added 13 -> 6134 cols (3.2s)
+    cg round 2: t=0.66505 phase1=4.792e-05 min rc=-7.959e-03 added 5 -> 6139 cols (3.4s)
+    cg round 3: t=0.66505 phase1=4.792e-05 min rc=-2.794e-02 added 14 -> 6153 cols (3.6s)
+    cg round 4: t=0.66505 phase1=4.792e-05 min rc=-2.349e-02 added 10 -> 6163 cols (3.8s)
+    cg round 5: t=0.66505 phase1=4.792e-05 min rc=-1.007e-02 added 7 -> 6170 cols (4.0s)
+    cg round 6: t=0.66505 phase1=4.792e-05 min rc=-3.152e-02 added 29 -> 6199 cols (4.3s)
+    cg round 7: t=0.66505 phase1=4.792e-05 min rc=-9.130e-03 added 10 -> 6209 cols (4.5s)
+    cg round 8: t=0.66505 phase1=4.792e-05 min rc=-2.114e-02 added 21 -> 6230 cols (4.7s)
+    cg round 9: t=0.66505 phase1=4.792e-05 min rc=-4.488e-02 added 38 -> 6268 cols (5.0s)
+    cg round 10: t=0.66505 phase1=4.792e-05 min rc=-1.967e-02 added 15 -> 6283 cols (5.2s)
+    cg round 11: t=0.66505 phase1=4.792e-05 min rc=-2.071e-02 added 7 -> 6290 cols (5.4s)
+    cg round 12: t=0.66505 phase1=4.792e-05 min rc=-3.050e-02 added 37 -> 6327 cols (5.6s)
+    cg round 13: t=0.66505 phase1=4.792e-05 min rc=-1.242e-02 added 7 -> 6334 cols (5.8s)
+    cg round 14: t=0.66505 phase1=4.792e-05 min rc=-9.440e-04 added 2 -> 6336 cols (6.0s)
+    cg round 15: t=0.66505 phase1=4.792e-05 min rc=0.000e+00 added 0 -> 6336 cols (6.3s)
+  grid=h3rt2  cons=base+dis1+dis2         s=0.650  t*_3x3 in [0.66495,0.66505]  t*_2x2=0.99626  min(s,t)=0.6500  cols=6336 rows=161 solves=32 lp=5.34s total=6.45s  CHECK OK
+    cg round 1: t=0.61121 phase1=6.911e-05 min rc=-1.369e-02 added 12 -> 6348 cols (3.5s)
+    cg round 2: t=0.61121 phase1=6.911e-05 min rc=-3.870e-02 added 42 -> 6390 cols (3.8s)
+    cg round 3: t=0.61121 phase1=6.911e-05 min rc=-9.493e-03 added 10 -> 6400 cols (4.0s)
+    cg round 4: t=0.61121 phase1=6.911e-05 min rc=-6.654e-02 added 14 -> 6414 cols (4.2s)
+    cg round 5: t=0.61121 phase1=6.911e-05 min rc=-3.982e-02 added 18 -> 6432 cols (4.5s)
+    cg round 6: t=0.61121 phase1=6.911e-05 min rc=-7.411e-03 added 14 -> 6446 cols (4.8s)
+    cg round 7: t=0.61121 phase1=6.911e-05 min rc=-4.267e-02 added 20 -> 6466 cols (5.0s)
+    cg round 8: t=0.61121 phase1=6.911e-05 min rc=-2.832e-02 added 10 -> 6476 cols (5.2s)
+    cg round 9: t=0.61121 phase1=6.911e-05 min rc=-4.504e-02 added 8 -> 6484 cols (5.4s)
+    cg round 10: t=0.61121 phase1=6.911e-05 min rc=-2.401e-02 added 17 -> 6501 cols (5.7s)
+    cg round 11: t=0.61121 phase1=6.911e-05 min rc=-2.176e-02 added 29 -> 6530 cols (6.0s)
+    cg round 12: t=0.61121 phase1=6.911e-05 min rc=-3.552e-02 added 20 -> 6550 cols (6.4s)
+    cg round 13: t=0.61121 phase1=6.911e-05 min rc=-2.517e-02 added 51 -> 6601 cols (6.6s)
+    cg round 14: t=0.61121 phase1=6.911e-05 min rc=-8.100e-03 added 8 -> 6609 cols (6.9s)
+    cg round 15: t=0.61121 phase1=6.911e-05 min rc=-2.042e-02 added 23 -> 6632 cols (7.1s)
+    cg round 16: t=0.61121 phase1=6.911e-05 min rc=-3.093e-02 added 19 -> 6651 cols (7.3s)
+    cg round 17: t=0.61121 phase1=6.911e-05 min rc=-3.588e-02 added 32 -> 6683 cols (7.6s)
+    cg round 18: t=0.61121 phase1=6.911e-05 min rc=-1.385e-02 added 10 -> 6693 cols (7.9s)
+    cg round 19: t=0.61121 phase1=6.911e-05 min rc=-2.004e-02 added 7 -> 6700 cols (8.2s)
+    cg round 20: t=0.61121 phase1=6.911e-05 min rc=-2.614e-02 added 17 -> 6717 cols (8.4s)
+    cg round 21: t=0.61121 phase1=6.911e-05 min rc=-4.626e-03 added 7 -> 6724 cols (8.6s)
+    cg round 22: t=0.61121 phase1=6.911e-05 min rc=-6.208e-03 added 17 -> 6741 cols (8.9s)
+    cg round 23: t=0.61121 phase1=6.911e-05 min rc=-1.296e-02 added 16 -> 6757 cols (9.1s)
+    cg round 24: t=0.61121 phase1=6.911e-05 min rc=-9.172e-03 added 12 -> 6769 cols (9.4s)
+    cg round 25: t=0.61121 phase1=6.911e-05 min rc=-1.096e-02 added 21 -> 6790 cols (9.7s)
+    cg round 26: t=0.61121 phase1=6.911e-05 min rc=-6.245e-03 added 18 -> 6808 cols (10.0s)
+    cg round 27: t=0.61121 phase1=6.911e-05 min rc=-3.108e-04 added 1 -> 6809 cols (10.3s)
+    cg round 28: t=0.61121 phase1=6.911e-05 min rc=0.000e+00 added 0 -> 6809 cols (10.5s)
+  grid=h3rt2  cons=base+dis1+dis2         s=0.700  t*_3x3 in [0.61111,0.61121]  t*_2x2=0.90000  min(s,t)=0.6111  cols=6809 rows=161 solves=45 lp=9.03s total=10.72s  CHECK OK
+    cg round 1: t=0.55042 phase1=3.753e-05 min rc=-2.017e-04 added 1 -> 6810 cols (3.2s)
+    cg round 2: t=0.55042 phase1=3.753e-05 min rc=-8.457e-04 added 2 -> 6812 cols (3.4s)
+    cg round 3: t=0.55042 phase1=3.753e-05 min rc=-4.317e-03 added 3 -> 6815 cols (3.6s)
+    cg round 4: t=0.55042 phase1=3.753e-05 min rc=-2.844e-03 added 1 -> 6816 cols (3.9s)
+    cg round 5: t=0.55042 phase1=3.753e-05 min rc=0.000e+00 added 0 -> 6816 cols (4.1s)
+  grid=h3rt2  cons=base+dis1+dis2         s=0.750  t*_3x3 in [0.55032,0.55042]  t*_2x2=0.75000  min(s,t)=0.5503  cols=6816 rows=161 solves=22 lp=3.57s total=4.25s  CHECK OK
+    cg round 1: t=0.48405 phase1=2.097e-05 min rc=-4.683e-03 added 11 -> 6827 cols (3.6s)
+    cg round 2: t=0.48405 phase1=2.097e-05 min rc=-1.215e-02 added 6 -> 6833 cols (3.8s)
+    cg round 3: t=0.48405 phase1=2.097e-05 min rc=0.000e+00 added 0 -> 6833 cols (4.1s)
+  grid=h3rt2  cons=base+dis1+dis2         s=0.800  t*_3x3 in [0.48395,0.48405]  t*_2x2=0.60000  min(s,t)=0.4839  cols=6833 rows=161 solves=20 lp=3.61s total=4.25s  CHECK OK
+    cg (s=t=0.67500) round 1: phase1=2.399e-02 min rc=-1.394e-02 added 2 -> 6835 cols
+    cg (s=t=0.67500) round 2: phase1=2.399e-02 min rc=-2.289e-02 added 5 -> 6840 cols
+    cg (s=t=0.67500) round 3: phase1=2.399e-02 min rc=0.000e+00 added 0 -> 6840 cols
+    cg (s=t=0.66250) round 1: phase1=6.200e-03 min rc=-3.860e-03 added 4 -> 6844 cols
+    cg (s=t=0.66250) round 2: phase1=6.200e-03 min rc=-1.789e-03 added 1 -> 6845 cols
+    cg (s=t=0.66250) round 3: phase1=6.200e-03 min rc=-7.010e-03 added 3 -> 6848 cols
+    cg (s=t=0.66250) round 4: phase1=6.200e-03 min rc=-5.974e-03 added 4 -> 6852 cols
+    cg (s=t=0.66250) round 5: phase1=6.200e-03 min rc=-2.756e-03 added 2 -> 6854 cols
+    cg (s=t=0.66250) round 6: phase1=6.200e-03 min rc=-2.151e-03 added 1 -> 6855 cols
+    cg (s=t=0.66250) round 7: phase1=6.200e-03 min rc=-9.327e-03 added 4 -> 6859 cols
+    cg (s=t=0.66250) round 8: phase1=6.200e-03 min rc=-2.206e-02 added 2 -> 6861 cols
+    cg (s=t=0.66250) round 9: phase1=6.200e-03 min rc=-1.575e-02 added 2 -> 6863 cols
+    cg (s=t=0.66250) round 10: phase1=6.200e-03 min rc=-1.117e-02 added 8 -> 6871 cols
+    cg (s=t=0.66250) round 11: phase1=6.200e-03 min rc=-1.188e-02 added 30 -> 6901 cols
+    cg (s=t=0.66250) round 12: phase1=6.200e-03 min rc=-6.019e-03 added 4 -> 6905 cols
+    cg (s=t=0.66250) round 13: phase1=6.200e-03 min rc=0.000e+00 added 0 -> 6905 cols
+    cg (s=t=0.65938) round 1: phase1=1.886e-03 min rc=-1.041e-02 added 2 -> 6907 cols
+    cg (s=t=0.65938) round 2: phase1=1.886e-03 min rc=-1.176e-02 added 11 -> 6918 cols
+    cg (s=t=0.65938) round 3: phase1=1.886e-03 min rc=-2.134e-02 added 4 -> 6922 cols
+    cg (s=t=0.65938) round 4: phase1=1.886e-03 min rc=-1.817e-02 added 1 -> 6923 cols
+    cg (s=t=0.65938) round 5: phase1=1.886e-03 min rc=-1.556e-02 added 6 -> 6929 cols
+    cg (s=t=0.65938) round 6: phase1=1.886e-03 min rc=-1.969e-02 added 23 -> 6952 cols
+    cg (s=t=0.65938) round 7: phase1=1.886e-03 min rc=-7.126e-03 added 7 -> 6959 cols
+    cg (s=t=0.65938) round 8: phase1=1.886e-03 min rc=-1.194e-02 added 4 -> 6963 cols
+    cg (s=t=0.65938) round 9: phase1=1.886e-03 min rc=-3.338e-02 added 9 -> 6972 cols
+    cg (s=t=0.65938) round 10: phase1=1.886e-03 min rc=-2.927e-02 added 13 -> 6985 cols
+    cg (s=t=0.65938) round 11: phase1=1.886e-03 min rc=-1.601e-02 added 3 -> 6988 cols
+    cg (s=t=0.65938) round 12: phase1=1.886e-03 min rc=0.000e+00 added 0 -> 6988 cols
+    cg (s=t=0.65859) round 1: phase1=8.160e-04 min rc=-1.873e-02 added 17 -> 7005 cols
+    cg (s=t=0.65859) round 2: phase1=8.160e-04 min rc=0.000e+00 added 0 -> 7005 cols
+  grid=h3rt2  cons=base+dis1+dis2         crossing: LP(s, t=s) feasible at s=0.6578125, infeasible at s=0.6585937500000001  (bound s* in [0.6578125, 0.6585937500000001])  solves=32 total=7.9s
+    cg round 1: t=0.68208 phase1=5.961e-05 min rc=-1.629e-01 added 1252 -> 4274 cols (3.9s)
+    cg round 2: t=0.68208 phase1=5.961e-05 min rc=-2.804e-01 added 806 -> 5080 cols (4.3s)
+    cg round 3: t=0.68479 phase1=4.382e-05 min rc=-7.192e-02 added 132 -> 5212 cols (9.0s)
+    cg round 4: t=0.68503 phase1=2.932e-05 min rc=-5.159e-02 added 85 -> 5297 cols (14.1s)
+    cg round 5: t=0.68503 phase1=2.932e-05 min rc=-1.439e-02 added 36 -> 5333 cols (14.4s)
+    cg round 6: t=0.68503 phase1=2.932e-05 min rc=-3.860e-02 added 24 -> 5357 cols (14.7s)
+    cg round 7: t=0.68503 phase1=2.932e-05 min rc=-5.095e-02 added 97 -> 5454 cols (15.1s)
+    cg round 8: t=0.68503 phase1=2.932e-05 min rc=-3.812e-02 added 23 -> 5477 cols (15.4s)
+    cg round 9: t=0.68503 phase1=2.932e-05 min rc=-2.598e-02 added 17 -> 5494 cols (15.7s)
+    cg round 10: t=0.68503 phase1=2.932e-05 min rc=-3.990e-02 added 13 -> 5507 cols (16.0s)
+    cg round 11: t=0.68503 phase1=2.932e-05 min rc=-2.629e-02 added 5 -> 5512 cols (16.3s)
+    cg round 12: t=0.68503 phase1=2.932e-05 min rc=-1.346e-02 added 5 -> 5517 cols (16.7s)
+    cg round 13: t=0.68503 phase1=2.932e-05 min rc=-2.838e-02 added 51 -> 5568 cols (17.0s)
+    cg round 14: t=0.68503 phase1=2.932e-05 min rc=-1.610e-02 added 21 -> 5589 cols (17.4s)
+    cg round 15: t=0.68503 phase1=2.932e-05 min rc=-3.656e-02 added 26 -> 5615 cols (17.7s)
+    cg round 16: t=0.68503 phase1=2.932e-05 min rc=-2.357e-02 added 11 -> 5626 cols (18.0s)
+    cg round 17: t=0.68503 phase1=2.932e-05 min rc=-3.955e-02 added 35 -> 5661 cols (18.4s)
+    cg round 18: t=0.68503 phase1=2.932e-05 min rc=-2.366e-02 added 16 -> 5677 cols (18.8s)
+    cg round 19: t=0.68503 phase1=2.932e-05 min rc=-1.406e-02 added 12 -> 5689 cols (19.1s)
+    cg round 20: t=0.68503 phase1=2.932e-05 min rc=-1.930e-03 added 2 -> 5691 cols (19.4s)
+    cg round 21: t=0.68503 phase1=2.932e-05 min rc=-2.779e-02 added 14 -> 5705 cols (19.8s)
+    cg round 22: t=0.68503 phase1=2.932e-05 min rc=-6.856e-03 added 8 -> 5713 cols (20.1s)
+    cg round 23: t=0.68503 phase1=2.932e-05 min rc=-1.332e-02 added 11 -> 5724 cols (20.5s)
+    cg round 24: t=0.68503 phase1=2.932e-05 min rc=-2.871e-02 added 23 -> 5747 cols (20.8s)
+    cg round 25: t=0.68503 phase1=2.932e-05 min rc=-1.640e-02 added 14 -> 5761 cols (21.2s)
+    cg round 26: t=0.68503 phase1=2.932e-05 min rc=-7.007e-03 added 4 -> 5765 cols (21.5s)
+    cg round 27: t=0.68503 phase1=2.932e-05 min rc=-3.805e-02 added 12 -> 5777 cols (21.9s)
+    cg round 28: t=0.68503 phase1=2.932e-05 min rc=-5.404e-03 added 6 -> 5783 cols (22.2s)
+    cg round 29: t=0.68503 phase1=2.932e-05 min rc=-8.090e-03 added 15 -> 5798 cols (22.6s)
+    cg round 30: t=0.68503 phase1=2.932e-05 min rc=-6.573e-03 added 3 -> 5801 cols (22.9s)
+    cg round 31: t=0.68503 phase1=2.932e-05 min rc=-2.388e-02 added 42 -> 5843 cols (23.3s)
+    cg round 32: t=0.68503 phase1=2.932e-05 min rc=-5.241e-02 added 20 -> 5863 cols (23.6s)
+    cg round 33: t=0.68503 phase1=2.932e-05 min rc=-4.213e-02 added 16 -> 5879 cols (24.0s)
+    cg round 34: t=0.68503 phase1=2.932e-05 min rc=-1.762e-02 added 7 -> 5886 cols (24.3s)
+    cg round 35: t=0.68503 phase1=2.932e-05 min rc=-1.070e-01 added 37 -> 5923 cols (24.7s)
+    cg round 36: t=0.68503 phase1=2.932e-05 min rc=-1.800e-02 added 8 -> 5931 cols (25.0s)
+    cg round 37: t=0.68503 phase1=2.932e-05 min rc=-1.067e-02 added 3 -> 5934 cols (25.4s)
+    cg round 38: t=0.68503 phase1=2.932e-05 min rc=0.000e+00 added 0 -> 5934 cols (25.7s)
+  grid=h3rt2  cons=base+dis1+dis2+hank    s=0.600  t*_3x3 in [0.68493,0.68503]  t*_2x2=0.98318  min(s,t)=0.6000  cols=5934 rows=195 solves=87 lp=21.4s total=26.03s  CHECK OK
+    cg round 1: t=0.66349 phase1=3.625e-05 min rc=-8.503e-03 added 5 -> 5939 cols (5.7s)
+    cg round 2: t=0.66349 phase1=3.625e-05 min rc=-4.482e-02 added 22 -> 5961 cols (6.0s)
+    cg round 3: t=0.66349 phase1=3.625e-05 min rc=-1.118e-02 added 9 -> 5970 cols (6.3s)
+    cg round 4: t=0.66349 phase1=3.625e-05 min rc=-2.498e-02 added 8 -> 5978 cols (6.7s)
+    cg round 5: t=0.66349 phase1=3.625e-05 min rc=-5.061e-02 added 31 -> 6009 cols (7.0s)
+    cg round 6: t=0.66349 phase1=3.625e-05 min rc=-1.395e-02 added 5 -> 6014 cols (7.4s)
+    cg round 7: t=0.66349 phase1=3.625e-05 min rc=-1.808e-02 added 20 -> 6034 cols (7.7s)
+    cg round 8: t=0.66349 phase1=3.625e-05 min rc=-2.075e-02 added 19 -> 6053 cols (8.1s)
+    cg round 9: t=0.66349 phase1=3.625e-05 min rc=-1.374e-02 added 9 -> 6062 cols (8.4s)
+    cg round 10: t=0.66349 phase1=3.625e-05 min rc=-6.030e-03 added 4 -> 6066 cols (8.7s)
+    cg round 11: t=0.66349 phase1=3.625e-05 min rc=-1.864e-02 added 12 -> 6078 cols (9.1s)
+    cg round 12: t=0.66349 phase1=3.625e-05 min rc=-2.222e-02 added 15 -> 6093 cols (9.4s)
+    cg round 13: t=0.66349 phase1=3.625e-05 min rc=-3.695e-03 added 1 -> 6094 cols (9.8s)
+    cg round 14: t=0.66349 phase1=3.625e-05 min rc=-2.210e-04 added 1 -> 6095 cols (10.2s)
+    cg round 15: t=0.66349 phase1=3.625e-05 min rc=0.000e+00 added 0 -> 6095 cols (10.6s)
+  grid=h3rt2  cons=base+dis1+dis2+hank    s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99626  min(s,t)=0.6500  cols=6095 rows=195 solves=32 lp=8.94s total=10.93s  CHECK OK
+    cg round 1: t=0.61012 phase1=1.111e-05 min rc=-1.325e-02 added 8 -> 6103 cols (5.8s)
+    cg round 2: t=0.61012 phase1=1.111e-05 min rc=-3.814e-02 added 16 -> 6119 cols (6.2s)
+    cg round 3: t=0.61012 phase1=1.111e-05 min rc=-1.825e-02 added 7 -> 6126 cols (6.6s)
+    cg round 4: t=0.61012 phase1=1.111e-05 min rc=-1.723e-02 added 12 -> 6138 cols (6.9s)
+    cg round 5: t=0.61012 phase1=1.111e-05 min rc=-1.542e-02 added 19 -> 6157 cols (7.4s)
+    cg round 6: t=0.61012 phase1=1.111e-05 min rc=-5.176e-03 added 5 -> 6162 cols (7.8s)
+    cg round 7: t=0.61012 phase1=1.111e-05 min rc=-5.846e-02 added 19 -> 6181 cols (8.1s)
+    cg round 8: t=0.61012 phase1=1.111e-05 min rc=-1.592e-02 added 11 -> 6192 cols (8.5s)
+    cg round 9: t=0.61012 phase1=1.111e-05 min rc=-8.033e-03 added 4 -> 6196 cols (9.0s)
+    cg round 10: t=0.61012 phase1=1.111e-05 min rc=-3.417e-02 added 28 -> 6224 cols (9.4s)
+    cg round 11: t=0.61012 phase1=1.111e-05 min rc=-1.392e-02 added 5 -> 6229 cols (9.8s)
+    cg round 12: t=0.61012 phase1=1.111e-05 min rc=-4.845e-03 added 16 -> 6245 cols (10.2s)
+    cg round 13: t=0.61012 phase1=1.111e-05 min rc=-2.162e-02 added 8 -> 6253 cols (10.6s)
+    cg round 14: t=0.61012 phase1=1.111e-05 min rc=-2.122e-02 added 17 -> 6270 cols (11.2s)
+    cg round 15: t=0.61012 phase1=1.111e-05 min rc=-1.383e-02 added 12 -> 6282 cols (11.6s)
+    cg round 16: t=0.61012 phase1=1.111e-05 min rc=-1.065e-02 added 1 -> 6283 cols (12.0s)
+    cg round 17: t=0.61012 phase1=1.111e-05 min rc=-4.138e-02 added 25 -> 6308 cols (12.5s)
+    cg round 18: t=0.61012 phase1=1.111e-05 min rc=-4.019e-03 added 3 -> 6311 cols (12.8s)
+    cg round 19: t=0.61012 phase1=1.111e-05 min rc=-7.443e-03 added 8 -> 6319 cols (13.2s)
+    cg round 20: t=0.61012 phase1=1.111e-05 min rc=-1.917e-02 added 2 -> 6321 cols (13.7s)
+    cg round 21: t=0.61012 phase1=1.111e-05 min rc=-9.840e-03 added 3 -> 6324 cols (14.1s)
+    cg round 22: t=0.61012 phase1=1.111e-05 min rc=-1.273e-02 added 12 -> 6336 cols (14.5s)
+    cg round 23: t=0.61012 phase1=1.111e-05 min rc=-8.744e-03 added 7 -> 6343 cols (14.9s)
+    cg round 24: t=0.61012 phase1=1.111e-05 min rc=-6.595e-03 added 4 -> 6347 cols (15.3s)
+    cg round 25: t=0.61012 phase1=1.111e-05 min rc=-9.088e-03 added 16 -> 6363 cols (15.8s)
+    cg round 26: t=0.61012 phase1=1.111e-05 min rc=-5.926e-03 added 5 -> 6368 cols (16.1s)
+    cg round 27: t=0.61012 phase1=1.111e-05 min rc=0.000e+00 added 0 -> 6368 cols (16.6s)
+  grid=h3rt2  cons=base+dis1+dis2+hank    s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=6368 rows=195 solves=44 lp=14.05s total=16.93s  CHECK OK
+    cg round 1: t=0.54997 phase1=4.990e-05 min rc=-3.628e-03 added 8 -> 6376 cols (5.9s)
+    cg round 2: t=0.54997 phase1=4.990e-05 min rc=-6.304e-03 added 4 -> 6380 cols (6.2s)
+    cg round 3: t=0.54997 phase1=4.990e-05 min rc=-8.819e-04 added 3 -> 6383 cols (6.6s)
+    cg round 4: t=0.54997 phase1=4.990e-05 min rc=-1.344e-03 added 6 -> 6389 cols (6.9s)
+    cg round 5: t=0.54997 phase1=4.990e-05 min rc=0.000e+00 added 0 -> 6389 cols (7.3s)
+  grid=h3rt2  cons=base+dis1+dis2+hank    s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=6389 rows=195 solves=22 lp=6.09s total=7.63s  CHECK OK
+    cg round 1: t=0.48359 phase1=7.199e-05 min rc=-1.270e-02 added 33 -> 6422 cols (6.3s)
+    cg round 2: t=0.48359 phase1=7.199e-05 min rc=-9.309e-02 added 38 -> 6460 cols (6.7s)
+    cg round 3: t=0.48359 phase1=7.199e-05 min rc=-1.907e-02 added 48 -> 6508 cols (7.1s)
+    cg round 4: t=0.48359 phase1=7.199e-05 min rc=-2.089e-02 added 24 -> 6532 cols (7.5s)
+    cg round 5: t=0.48359 phase1=7.199e-05 min rc=-1.550e-02 added 28 -> 6560 cols (8.0s)
+    cg round 6: t=0.48359 phase1=7.199e-05 min rc=-1.695e-02 added 15 -> 6575 cols (8.4s)
+    cg round 7: t=0.48359 phase1=7.199e-05 min rc=-3.800e-03 added 3 -> 6578 cols (8.8s)
+    cg round 8: t=0.48359 phase1=7.199e-05 min rc=-4.514e-03 added 11 -> 6589 cols (9.2s)
+    cg round 9: t=0.48359 phase1=7.199e-05 min rc=-2.051e-02 added 29 -> 6618 cols (9.6s)
+    cg round 10: t=0.48359 phase1=7.199e-05 min rc=-1.274e-02 added 12 -> 6630 cols (9.9s)
+    cg round 11: t=0.48359 phase1=7.199e-05 min rc=-2.483e-02 added 7 -> 6637 cols (10.3s)
+    cg round 12: t=0.48359 phase1=7.199e-05 min rc=-1.216e-02 added 8 -> 6645 cols (10.7s)
+    cg round 13: t=0.48359 phase1=7.199e-05 min rc=-1.185e-02 added 14 -> 6659 cols (11.0s)
+    cg round 14: t=0.48359 phase1=7.199e-05 min rc=-4.107e-03 added 3 -> 6662 cols (11.5s)
+    cg round 15: t=0.48359 phase1=7.199e-05 min rc=-8.169e-03 added 3 -> 6665 cols (11.9s)
+    cg round 16: t=0.48359 phase1=7.199e-05 min rc=-6.641e-03 added 22 -> 6687 cols (12.3s)
+    cg round 17: t=0.48359 phase1=7.199e-05 min rc=-3.230e-03 added 2 -> 6689 cols (12.7s)
+    cg round 18: t=0.48359 phase1=7.199e-05 min rc=-1.608e-02 added 18 -> 6707 cols (13.2s)
+    cg round 19: t=0.48359 phase1=7.199e-05 min rc=-1.026e-02 added 11 -> 6718 cols (13.6s)
+    cg round 20: t=0.48359 phase1=7.199e-05 min rc=-5.264e-03 added 8 -> 6726 cols (14.1s)
+    cg round 21: t=0.48359 phase1=7.199e-05 min rc=-1.873e-02 added 33 -> 6759 cols (14.5s)
+    cg round 22: t=0.48359 phase1=7.199e-05 min rc=-8.972e-03 added 9 -> 6768 cols (14.9s)
+    cg round 23: t=0.48359 phase1=7.199e-05 min rc=-1.177e-02 added 6 -> 6774 cols (15.2s)
+    cg round 24: t=0.48359 phase1=7.199e-05 min rc=-3.239e-02 added 4 -> 6778 cols (15.6s)
+    cg round 25: t=0.48359 phase1=7.199e-05 min rc=-2.642e-02 added 29 -> 6807 cols (16.0s)
+    cg round 26: t=0.48359 phase1=7.199e-05 min rc=-1.692e-03 added 1 -> 6808 cols (16.3s)
+    cg round 27: t=0.48359 phase1=7.199e-05 min rc=-5.910e-03 added 12 -> 6820 cols (16.8s)
+    cg round 28: t=0.48359 phase1=7.199e-05 min rc=-1.455e-02 added 7 -> 6827 cols (17.2s)
+    cg round 29: t=0.48359 phase1=7.199e-05 min rc=0.000e+00 added 0 -> 6827 cols (17.5s)
+  grid=h3rt2  cons=base+dis1+dis2+hank    s=0.800  t*_3x3 in [0.48349,0.48359]  t*_2x2=0.60000  min(s,t)=0.4835  cols=6827 rows=195 solves=46 lp=14.88s total=17.86s  CHECK OK
+    cg (s=t=0.67500) round 1: phase1=2.520e-02 min rc=-1.054e-03 added 1 -> 6828 cols
+    cg (s=t=0.67500) round 2: phase1=2.520e-02 min rc=-8.492e-03 added 2 -> 6830 cols
+    cg (s=t=0.67500) round 3: phase1=2.520e-02 min rc=-2.488e-03 added 1 -> 6831 cols
+    cg (s=t=0.67500) round 4: phase1=2.520e-02 min rc=0.000e+00 added 0 -> 6831 cols
+    cg (s=t=0.66250) round 1: phase1=7.761e-03 min rc=-5.410e-03 added 4 -> 6835 cols
+    cg (s=t=0.66250) round 2: phase1=7.761e-03 min rc=0.000e+00 added 0 -> 6835 cols
+    cg (s=t=0.65938) round 1: phase1=3.550e-03 min rc=-3.086e-03 added 5 -> 6840 cols
+    cg (s=t=0.65938) round 2: phase1=3.550e-03 min rc=-6.120e-03 added 4 -> 6844 cols
+    cg (s=t=0.65938) round 3: phase1=3.550e-03 min rc=-3.980e-03 added 7 -> 6851 cols
+    cg (s=t=0.65938) round 4: phase1=3.550e-03 min rc=-3.181e-02 added 7 -> 6858 cols
+    cg (s=t=0.65938) round 5: phase1=3.550e-03 min rc=-8.996e-03 added 1 -> 6859 cols
+    cg (s=t=0.65938) round 6: phase1=3.550e-03 min rc=-5.617e-03 added 5 -> 6864 cols
+    cg (s=t=0.65938) round 7: phase1=3.550e-03 min rc=-1.018e-02 added 4 -> 6868 cols
+    cg (s=t=0.65938) round 8: phase1=3.550e-03 min rc=-3.963e-03 added 3 -> 6871 cols
+    cg (s=t=0.65938) round 9: phase1=3.550e-03 min rc=-9.133e-03 added 4 -> 6875 cols
+    cg (s=t=0.65938) round 10: phase1=3.550e-03 min rc=-2.253e-03 added 3 -> 6878 cols
+    cg (s=t=0.65938) round 11: phase1=3.550e-03 min rc=0.000e+00 added 0 -> 6878 cols
+    cg (s=t=0.65781) round 1: phase1=1.466e-03 min rc=-1.227e-03 added 1 -> 6879 cols
+    cg (s=t=0.65781) round 2: phase1=1.466e-03 min rc=-1.183e-02 added 1 -> 6880 cols
+    cg (s=t=0.65781) round 3: phase1=1.466e-03 min rc=-1.291e-02 added 18 -> 6898 cols
+    cg (s=t=0.65781) round 4: phase1=1.466e-03 min rc=-1.756e-02 added 6 -> 6904 cols
+    cg (s=t=0.65781) round 5: phase1=1.466e-03 min rc=-5.546e-03 added 4 -> 6908 cols
+    cg (s=t=0.65781) round 6: phase1=1.466e-03 min rc=0.000e+00 added 0 -> 6908 cols
+    cg (s=t=0.65703) round 1: phase1=4.296e-04 min rc=0.000e+00 added 0 -> 6908 cols
+  grid=h3rt2  cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=25 total=9.48s
+[pool] grid=q4 V+=[0.0, 0.25, 0.5, 0.75, 1.0] c3=False abs-patterns=106278 admissible atoms enumerated=622387 distinct columns=109669 2x2 classes=159 features=27 build 4.7s
+  [2x2] grid=q4 s=0.600 t*_2x2=0.98264 (1.1s)
+    cg round 1: t=0.74094 phase1=6.106e-06 min rc=-3.292e-02 added 45 -> 3071 cols (0.4s)
+    cg round 2: t=0.76166 phase1=2.634e-05 min rc=0.000e+00 added 0 -> 3071 cols (0.9s)
+  grid=q4     cons=base                   s=0.600  t*_3x3 in [0.76156,0.76166]  t*_2x2=0.98264  min(s,t)=0.6000  cols=3071 rows=12 solves=35 lp=0.85s total=0.94s  CHECK OK
+  [2x2] grid=q4 s=0.650 t*_2x2=0.99616 (1.1s)
+    cg round 1: t=0.71659 phase1=3.080e-05 min rc=0.000e+00 added 0 -> 3071 cols (0.4s)
+  grid=q4     cons=base                   s=0.650  t*_3x3 in [0.71649,0.71659]  t*_2x2=0.99616  min(s,t)=0.6500  cols=3071 rows=12 solves=18 lp=0.42s total=0.47s  CHECK OK
+  [2x2] grid=q4 s=0.700 t*_2x2=0.90000 (1.1s)
+    cg round 1: t=0.65919 phase1=1.378e-05 min rc=-2.702e-02 added 2 -> 3073 cols (0.4s)
+    cg round 2: t=0.65919 phase1=1.378e-05 min rc=0.000e+00 added 0 -> 3073 cols (0.5s)
+  grid=q4     cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=3073 rows=12 solves=19 lp=0.46s total=0.53s  CHECK OK
+  [2x2] grid=q4 s=0.750 t*_2x2=0.75000 (1.1s)
+    cg round 1: t=0.57816 phase1=2.494e-05 min rc=0.000e+00 added 0 -> 3073 cols (0.5s)
+  grid=q4     cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=3073 rows=12 solves=18 lp=0.46s total=0.5s  CHECK OK
+  [2x2] grid=q4 s=0.800 t*_2x2=0.60000 (1.1s)
+    cg round 1: t=0.49668 phase1=9.807e-06 min rc=0.000e+00 added 0 -> 3073 cols (0.4s)
+  grid=q4     cons=base                   s=0.800  t*_3x3 in [0.49658,0.49668]  t*_2x2=0.60000  min(s,t)=0.4966  cols=3073 rows=12 solves=18 lp=0.41s total=0.45s  CHECK OK
+    cg (s=t=0.68750) round 1: phase1=5.483e-03 min rc=0.000e+00 added 0 -> 3073 cols
+    cg (s=t=0.68437) round 1: phase1=6.720e-04 min rc=0.000e+00 added 0 -> 3073 cols
+  grid=q4     cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.3s
+    cg round 1: t=0.68208 phase1=5.961e-05 min rc=-1.716e-01 added 1326 -> 4352 cols (2.0s)
+    cg round 2: t=0.68208 phase1=5.961e-05 min rc=-1.393e-01 added 1318 -> 5670 cols (2.3s)
+    cg round 3: t=0.68486 phase1=4.116e-05 min rc=-5.398e-02 added 625 -> 6295 cols (6.5s)
+    cg round 4: t=0.68518 phase1=2.458e-05 min rc=-4.242e-02 added 242 -> 6537 cols (10.1s)
+    cg round 5: t=0.68518 phase1=2.458e-05 min rc=-9.261e-02 added 200 -> 6737 cols (10.6s)
+    cg round 6: t=0.68518 phase1=2.458e-05 min rc=-1.042e-02 added 140 -> 6877 cols (10.9s)
+    cg round 7: t=0.68518 phase1=2.458e-05 min rc=-2.326e-02 added 66 -> 6943 cols (11.3s)
+    cg round 8: t=0.68518 phase1=2.458e-05 min rc=-3.726e-02 added 145 -> 7088 cols (11.7s)
+    cg round 9: t=0.68518 phase1=2.458e-05 min rc=-1.685e-02 added 27 -> 7115 cols (12.2s)
+    cg round 10: t=0.68518 phase1=2.458e-05 min rc=-9.246e-03 added 40 -> 7155 cols (12.6s)
+    cg round 11: t=0.68518 phase1=2.458e-05 min rc=-3.323e-02 added 34 -> 7189 cols (12.9s)
+    cg round 12: t=0.68518 phase1=2.458e-05 min rc=-1.892e-02 added 52 -> 7241 cols (13.4s)
+    cg round 13: t=0.68518 phase1=2.458e-05 min rc=-2.448e-02 added 23 -> 7264 cols (13.7s)
+    cg round 14: t=0.68518 phase1=2.458e-05 min rc=-2.228e-02 added 32 -> 7296 cols (14.1s)
+    cg round 15: t=0.68518 phase1=2.458e-05 min rc=-1.943e-02 added 13 -> 7309 cols (14.5s)
+    cg round 16: t=0.68518 phase1=2.458e-05 min rc=-6.529e-03 added 9 -> 7318 cols (14.9s)
+    cg round 17: t=0.68518 phase1=2.458e-05 min rc=-1.131e-02 added 17 -> 7335 cols (15.3s)
+    cg round 18: t=0.68518 phase1=2.458e-05 min rc=-8.604e-03 added 13 -> 7348 cols (15.8s)
+    cg round 19: t=0.68518 phase1=2.458e-05 min rc=-7.372e-03 added 13 -> 7361 cols (16.2s)
+    cg round 20: t=0.68518 phase1=2.458e-05 min rc=-9.725e-03 added 19 -> 7380 cols (16.6s)
+    cg round 21: t=0.68518 phase1=2.458e-05 min rc=-2.428e-03 added 17 -> 7397 cols (16.9s)
+    cg round 22: t=0.68518 phase1=2.458e-05 min rc=-4.678e-02 added 112 -> 7509 cols (17.4s)
+    cg round 23: t=0.68518 phase1=2.458e-05 min rc=-2.932e-02 added 36 -> 7545 cols (17.8s)
+    cg round 24: t=0.68518 phase1=2.458e-05 min rc=-3.159e-03 added 15 -> 7560 cols (18.3s)
+    cg round 25: t=0.68518 phase1=2.458e-05 min rc=-7.133e-03 added 12 -> 7572 cols (18.6s)
+    cg round 26: t=0.68518 phase1=2.458e-05 min rc=-1.720e-02 added 23 -> 7595 cols (19.1s)
+    cg round 27: t=0.68518 phase1=2.458e-05 min rc=-1.807e-03 added 2 -> 7597 cols (19.4s)
+    cg round 28: t=0.68518 phase1=2.458e-05 min rc=-1.043e-03 added 4 -> 7601 cols (19.8s)
+    cg round 29: t=0.68518 phase1=2.458e-05 min rc=-1.817e-02 added 47 -> 7648 cols (20.2s)
+    cg round 30: t=0.68518 phase1=2.458e-05 min rc=-2.026e-03 added 14 -> 7662 cols (20.6s)
+    cg round 31: t=0.68518 phase1=2.458e-05 min rc=-1.487e-03 added 11 -> 7673 cols (21.0s)
+    cg round 32: t=0.68518 phase1=2.458e-05 min rc=-1.409e-02 added 13 -> 7686 cols (21.4s)
+    cg round 33: t=0.68518 phase1=2.458e-05 min rc=-8.336e-04 added 5 -> 7691 cols (21.8s)
+    cg round 34: t=0.68518 phase1=2.458e-05 min rc=-5.996e-03 added 10 -> 7701 cols (22.2s)
+    cg round 35: t=0.68518 phase1=2.458e-05 min rc=-1.019e-03 added 4 -> 7705 cols (22.7s)
+    cg round 36: t=0.68518 phase1=2.458e-05 min rc=-1.286e-02 added 9 -> 7714 cols (23.1s)
+    cg round 37: t=0.68518 phase1=2.458e-05 min rc=-4.018e-03 added 7 -> 7721 cols (23.4s)
+    cg round 38: t=0.68518 phase1=2.458e-05 min rc=-7.054e-03 added 11 -> 7732 cols (23.8s)
+    cg round 39: t=0.68518 phase1=2.458e-05 min rc=-1.334e-02 added 7 -> 7739 cols (24.2s)
+    cg round 40: t=0.68518 phase1=2.458e-05 min rc=-1.288e-03 added 3 -> 7742 cols (24.6s)
+    cg round 41: t=0.68518 phase1=2.458e-05 min rc=-1.228e-03 added 3 -> 7745 cols (25.0s)
+    cg round 42: t=0.68518 phase1=2.458e-05 min rc=-1.269e-02 added 12 -> 7757 cols (25.4s)
+    cg round 43: t=0.68518 phase1=2.458e-05 min rc=-1.057e-02 added 17 -> 7774 cols (25.7s)
+    cg round 44: t=0.68518 phase1=2.458e-05 min rc=-3.739e-02 added 26 -> 7800 cols (26.1s)
+    cg round 45: t=0.68518 phase1=2.458e-05 min rc=-1.062e-03 added 4 -> 7804 cols (26.4s)
+    cg round 46: t=0.68518 phase1=2.458e-05 min rc=-6.250e-03 added 15 -> 7819 cols (26.8s)
+    cg round 47: t=0.68518 phase1=2.458e-05 min rc=-2.037e-03 added 6 -> 7825 cols (27.2s)
+    cg round 48: t=0.68518 phase1=2.458e-05 min rc=-1.877e-03 added 8 -> 7833 cols (27.6s)
+    cg round 49: t=0.68518 phase1=2.458e-05 min rc=-5.645e-03 added 8 -> 7841 cols (28.0s)
+    cg round 50: t=0.68518 phase1=2.458e-05 min rc=-3.133e-03 added 21 -> 7862 cols (28.5s)
+    cg round 51: t=0.68518 phase1=2.458e-05 min rc=-1.997e-03 added 3 -> 7865 cols (28.9s)
+    cg round 52: t=0.68518 phase1=2.458e-05 min rc=-5.055e-03 added 5 -> 7870 cols (29.4s)
+    cg round 53: t=0.68518 phase1=2.458e-05 min rc=-3.879e-03 added 9 -> 7879 cols (29.9s)
+    cg round 54: t=0.68518 phase1=2.458e-05 min rc=-8.387e-03 added 10 -> 7889 cols (30.2s)
+    cg round 55: t=0.68518 phase1=2.458e-05 min rc=-5.681e-04 added 5 -> 7894 cols (30.6s)
+    cg round 56: t=0.68518 phase1=2.458e-05 min rc=-3.000e-04 added 3 -> 7897 cols (31.0s)
+    cg round 57: t=0.68518 phase1=2.458e-05 min rc=-1.022e-04 added 1 -> 7898 cols (31.3s)
+    cg round 58: t=0.68518 phase1=2.458e-05 min rc=-8.164e-03 added 10 -> 7908 cols (31.8s)
+    cg round 59: t=0.68518 phase1=2.458e-05 min rc=-7.329e-03 added 1 -> 7909 cols (32.2s)
+    cg round 60: t=0.68518 phase1=2.458e-05 min rc=-8.399e-03 added 12 -> 7921 cols (32.6s)
+    cg round 61: t=0.68518 phase1=2.458e-05 min rc=-2.513e-03 added 17 -> 7938 cols (33.0s)
+    cg round 62: t=0.68518 phase1=2.458e-05 min rc=-3.969e-04 added 3 -> 7941 cols (33.4s)
+    cg round 63: t=0.68518 phase1=2.458e-05 min rc=-1.058e-03 added 1 -> 7942 cols (33.8s)
+    cg round 64: t=0.68518 phase1=2.458e-05 min rc=-9.066e-04 added 3 -> 7945 cols (34.3s)
+    cg round 65: t=0.68518 phase1=2.458e-05 min rc=-1.026e-03 added 3 -> 7948 cols (34.8s)
+    cg round 66: t=0.68518 phase1=2.458e-05 min rc=-6.003e-03 added 9 -> 7957 cols (35.3s)
+    cg round 67: t=0.68518 phase1=2.458e-05 min rc=-9.903e-03 added 5 -> 7962 cols (35.7s)
+    cg round 68: t=0.68518 phase1=2.458e-05 min rc=-2.222e-03 added 15 -> 7977 cols (36.3s)
+    cg round 69: t=0.68518 phase1=2.458e-05 min rc=-5.579e-03 added 7 -> 7984 cols (36.8s)
+    cg round 70: t=0.68518 phase1=2.458e-05 min rc=-1.106e-02 added 4 -> 7988 cols (37.2s)
+    cg round 71: t=0.68518 phase1=2.458e-05 min rc=-9.741e-03 added 13 -> 8001 cols (37.7s)
+    cg round 72: t=0.68518 phase1=2.458e-05 min rc=-2.713e-03 added 3 -> 8004 cols (38.2s)
+    cg round 73: t=0.68518 phase1=2.458e-05 min rc=-1.709e-02 added 5 -> 8009 cols (38.7s)
+    cg round 74: t=0.68518 phase1=2.458e-05 min rc=-4.780e-03 added 3 -> 8012 cols (39.2s)
+    cg round 75: t=0.68518 phase1=2.458e-05 min rc=-7.237e-04 added 7 -> 8019 cols (39.7s)
+    cg round 76: t=0.68518 phase1=2.458e-05 min rc=-1.337e-02 added 5 -> 8024 cols (40.2s)
+    cg round 77: t=0.68518 phase1=2.458e-05 min rc=-2.732e-05 added 1 -> 8025 cols (40.7s)
+    cg round 78: t=0.68518 phase1=2.458e-05 min rc=-6.118e-03 added 7 -> 8032 cols (41.1s)
+    cg round 79: t=0.68518 phase1=2.458e-05 min rc=-1.168e-02 added 10 -> 8042 cols (41.6s)
+    cg round 80: t=0.68518 phase1=2.458e-05 min rc=-6.079e-04 added 2 -> 8044 cols (42.0s)
+    cg round 81: t=0.68518 phase1=2.458e-05 min rc=-4.306e-03 added 10 -> 8054 cols (42.5s)
+    cg round 82: t=0.68518 phase1=2.458e-05 min rc=-1.413e-02 added 19 -> 8073 cols (43.0s)
+    cg round 83: t=0.68518 phase1=2.458e-05 min rc=-6.153e-04 added 2 -> 8075 cols (43.4s)
+    cg round 84: t=0.68518 phase1=2.458e-05 min rc=-5.608e-03 added 12 -> 8087 cols (44.0s)
+    cg round 85: t=0.68518 phase1=2.458e-05 min rc=-1.003e-03 added 2 -> 8089 cols (44.4s)
+    cg round 86: t=0.68518 phase1=2.458e-05 min rc=-1.811e-02 added 5 -> 8094 cols (44.8s)
+    cg round 87: t=0.68518 phase1=2.458e-05 min rc=-3.368e-03 added 1 -> 8095 cols (45.3s)
+    cg round 88: t=0.68518 phase1=2.458e-05 min rc=-1.183e-04 added 4 -> 8099 cols (45.7s)
+    cg round 89: t=0.68518 phase1=2.458e-05 min rc=-7.134e-04 added 15 -> 8114 cols (46.2s)
+    cg round 90: t=0.68518 phase1=2.458e-05 min rc=-2.001e-03 added 2 -> 8116 cols (46.7s)
+    cg round 91: t=0.68518 phase1=2.458e-05 min rc=-2.500e-04 added 1 -> 8117 cols (47.2s)
+    cg round 92: t=0.68518 phase1=2.458e-05 min rc=-7.467e-03 added 4 -> 8121 cols (47.6s)
+    cg round 93: t=0.68518 phase1=2.458e-05 min rc=-1.157e-03 added 1 -> 8122 cols (48.2s)
+    cg round 94: t=0.68518 phase1=2.458e-05 min rc=0.000e+00 added 0 -> 8122 cols (48.6s)
+  grid=q4     cons=base+dis1+dis2         s=0.600  t*_3x3 in [0.68508,0.68518]  t*_2x2=0.98264  min(s,t)=0.6000  cols=8122 rows=181 solves=143 lp=39.91s total=49.04s  CHECK OK
+    cg round 1: t=0.66505 phase1=4.792e-05 min rc=-2.322e-02 added 107 -> 8229 cols (5.6s)
+    cg round 2: t=0.66505 phase1=4.792e-05 min rc=-1.607e-03 added 24 -> 8253 cols (6.0s)
+    cg round 3: t=0.66505 phase1=4.792e-05 min rc=-7.043e-03 added 36 -> 8289 cols (6.4s)
+    cg round 4: t=0.66505 phase1=4.792e-05 min rc=-1.199e-03 added 14 -> 8303 cols (6.8s)
+    cg round 5: t=0.66505 phase1=4.792e-05 min rc=-1.334e-03 added 33 -> 8336 cols (7.1s)
+    cg round 6: t=0.66505 phase1=4.792e-05 min rc=-1.486e-02 added 19 -> 8355 cols (7.5s)
+    cg round 7: t=0.66505 phase1=4.792e-05 min rc=-4.543e-04 added 2 -> 8357 cols (7.8s)
+    cg round 8: t=0.66505 phase1=4.792e-05 min rc=-1.064e-03 added 44 -> 8401 cols (8.2s)
+    cg round 9: t=0.66505 phase1=4.792e-05 min rc=-1.156e-02 added 3 -> 8404 cols (8.6s)
+    cg round 10: t=0.66505 phase1=4.792e-05 min rc=-2.090e-03 added 24 -> 8428 cols (8.9s)
+    cg round 11: t=0.66505 phase1=4.792e-05 min rc=-1.685e-02 added 15 -> 8443 cols (9.3s)
+    cg round 12: t=0.66505 phase1=4.792e-05 min rc=0.000e+00 added 0 -> 8443 cols (9.6s)
+  grid=q4     cons=base+dis1+dis2         s=0.650  t*_3x3 in [0.66495,0.66505]  t*_2x2=0.99616  min(s,t)=0.6500  cols=8443 rows=181 solves=29 lp=7.11s total=9.92s  CHECK OK
+    cg round 1: t=0.61121 phase1=6.911e-05 min rc=-2.676e-02 added 9 -> 8452 cols (5.4s)
+    cg round 2: t=0.61121 phase1=6.911e-05 min rc=-3.587e-05 added 6 -> 8458 cols (5.7s)
+    cg round 3: t=0.61121 phase1=6.911e-05 min rc=-1.484e-03 added 9 -> 8467 cols (6.1s)
+    cg round 4: t=0.61121 phase1=6.911e-05 min rc=-2.993e-02 added 54 -> 8521 cols (6.5s)
+    cg round 5: t=0.61121 phase1=6.911e-05 min rc=-1.583e-03 added 10 -> 8531 cols (6.8s)
+    cg round 6: t=0.61121 phase1=6.911e-05 min rc=-1.019e-03 added 13 -> 8544 cols (7.2s)
+    cg round 7: t=0.61121 phase1=6.911e-05 min rc=-3.349e-03 added 9 -> 8553 cols (7.6s)
+    cg round 8: t=0.61121 phase1=6.911e-05 min rc=-3.970e-03 added 67 -> 8620 cols (8.0s)
+    cg round 9: t=0.61121 phase1=6.911e-05 min rc=-4.358e-03 added 9 -> 8629 cols (8.3s)
+    cg round 10: t=0.61121 phase1=6.911e-05 min rc=-2.022e-03 added 38 -> 8667 cols (8.7s)
+    cg round 11: t=0.61121 phase1=6.911e-05 min rc=-1.075e-02 added 21 -> 8688 cols (9.1s)
+    cg round 12: t=0.61121 phase1=6.911e-05 min rc=-9.292e-04 added 2 -> 8690 cols (9.4s)
+    cg round 13: t=0.61121 phase1=6.911e-05 min rc=-1.609e-04 added 3 -> 8693 cols (9.8s)
+    cg round 14: t=0.61121 phase1=6.911e-05 min rc=-4.515e-04 added 11 -> 8704 cols (10.2s)
+    cg round 15: t=0.61121 phase1=6.911e-05 min rc=-1.988e-03 added 6 -> 8710 cols (10.5s)
+    cg round 16: t=0.61121 phase1=6.911e-05 min rc=-1.352e-04 added 2 -> 8712 cols (10.9s)
+    cg round 17: t=0.61121 phase1=6.911e-05 min rc=-1.651e-03 added 10 -> 8722 cols (11.3s)
+    cg round 18: t=0.61121 phase1=6.911e-05 min rc=-2.121e-02 added 3 -> 8725 cols (11.6s)
+    cg round 19: t=0.61121 phase1=6.911e-05 min rc=-2.568e-03 added 4 -> 8729 cols (12.0s)
+    cg round 20: t=0.61121 phase1=6.911e-05 min rc=-1.851e-03 added 3 -> 8732 cols (12.3s)
+    cg round 21: t=0.61121 phase1=6.911e-05 min rc=-2.970e-03 added 3 -> 8735 cols (12.7s)
+    cg round 22: t=0.61121 phase1=6.911e-05 min rc=-4.431e-04 added 4 -> 8739 cols (13.1s)
+    cg round 23: t=0.61121 phase1=6.911e-05 min rc=-4.846e-03 added 33 -> 8772 cols (13.4s)
+    cg round 24: t=0.61121 phase1=6.911e-05 min rc=0.000e+00 added 0 -> 8772 cols (13.8s)
+  grid=q4     cons=base+dis1+dis2         s=0.700  t*_3x3 in [0.61111,0.61121]  t*_2x2=0.90000  min(s,t)=0.6111  cols=8772 rows=181 solves=41 lp=9.69s total=14.08s  CHECK OK
+    cg round 1: t=0.55042 phase1=3.753e-05 min rc=-2.544e-03 added 2 -> 8774 cols (5.3s)
+    cg round 2: t=0.55042 phase1=3.753e-05 min rc=-4.569e-03 added 2 -> 8776 cols (5.7s)
+    cg round 3: t=0.55042 phase1=3.753e-05 min rc=-6.101e-03 added 2 -> 8778 cols (6.0s)
+    cg round 4: t=0.55042 phase1=3.753e-05 min rc=-3.139e-03 added 10 -> 8788 cols (6.3s)
+    cg round 5: t=0.55042 phase1=3.753e-05 min rc=-7.066e-04 added 5 -> 8793 cols (6.6s)
+    cg round 6: t=0.55042 phase1=3.753e-05 min rc=-1.635e-02 added 5 -> 8798 cols (6.9s)
+    cg round 7: t=0.55042 phase1=3.753e-05 min rc=-8.772e-03 added 1 -> 8799 cols (7.2s)
+    cg round 8: t=0.55042 phase1=3.753e-05 min rc=-1.117e-03 added 7 -> 8806 cols (7.5s)
+    cg round 9: t=0.55042 phase1=3.753e-05 min rc=-1.085e-03 added 3 -> 8809 cols (7.8s)
+    cg round 10: t=0.55042 phase1=3.753e-05 min rc=-1.120e-03 added 7 -> 8816 cols (8.1s)
+    cg round 11: t=0.55042 phase1=3.753e-05 min rc=0.000e+00 added 0 -> 8816 cols (8.4s)
+  grid=q4     cons=base+dis1+dis2         s=0.750  t*_3x3 in [0.55032,0.55042]  t*_2x2=0.75000  min(s,t)=0.5503  cols=8816 rows=181 solves=28 lp=6.71s total=8.68s  CHECK OK
+    cg round 1: t=0.48405 phase1=2.097e-05 min rc=-1.535e-03 added 5 -> 8821 cols (4.2s)
+    cg round 2: t=0.48405 phase1=2.097e-05 min rc=-3.182e-03 added 1 -> 8822 cols (4.5s)
+    cg round 3: t=0.48405 phase1=2.097e-05 min rc=0.000e+00 added 0 -> 8822 cols (4.8s)
+  grid=q4     cons=base+dis1+dis2         s=0.800  t*_3x3 in [0.48395,0.48405]  t*_2x2=0.60000  min(s,t)=0.4839  cols=8822 rows=181 solves=20 lp=4.13s total=4.98s  CHECK OK
+    cg (s=t=0.67500) round 1: phase1=2.399e-02 min rc=0.000e+00 added 0 -> 8822 cols
+    cg (s=t=0.66250) round 1: phase1=6.200e-03 min rc=-1.425e-02 added 34 -> 8856 cols
+    cg (s=t=0.66250) round 2: phase1=6.200e-03 min rc=-1.065e-03 added 1 -> 8857 cols
+    cg (s=t=0.66250) round 3: phase1=6.200e-03 min rc=-2.288e-03 added 4 -> 8861 cols
+    cg (s=t=0.66250) round 4: phase1=6.200e-03 min rc=0.000e+00 added 0 -> 8861 cols
+    cg (s=t=0.65938) round 1: phase1=1.886e-03 min rc=-3.423e-03 added 1 -> 8862 cols
+    cg (s=t=0.65938) round 2: phase1=1.886e-03 min rc=-5.353e-04 added 1 -> 8863 cols
+    cg (s=t=0.65938) round 3: phase1=1.886e-03 min rc=-2.366e-03 added 3 -> 8866 cols
+    cg (s=t=0.65938) round 4: phase1=1.886e-03 min rc=0.000e+00 added 0 -> 8866 cols
+    cg (s=t=0.65859) round 1: phase1=8.160e-04 min rc=-2.189e-02 added 18 -> 8884 cols
+    cg (s=t=0.65859) round 2: phase1=8.160e-04 min rc=0.000e+00 added 0 -> 8884 cols
+  grid=q4     cons=base+dis1+dis2         crossing: LP(s, t=s) feasible at s=0.6578125, infeasible at s=0.6585937500000001  (bound s* in [0.6578125, 0.6585937500000001])  solves=13 total=4.01s
+    cg round 1: t=0.68208 phase1=5.961e-05 min rc=-2.080e-01 added 1642 -> 4668 cols (3.8s)
+    cg round 2: t=0.68225 phase1=3.954e-05 min rc=-2.276e-01 added 2000 -> 6668 cols (10.6s)
+    cg round 3: t=0.68489 phase1=2.354e-05 min rc=-8.630e-02 added 804 -> 7472 cols (18.2s)
+    cg round 4: t=0.68513 phase1=4.434e-05 min rc=-2.104e-02 added 279 -> 7751 cols (25.9s)
+    cg round 5: t=0.68513 phase1=1.112e-05 min rc=-7.528e-03 added 38 -> 7789 cols (26.5s)
+    cg round 6: t=0.68513 phase1=1.270e-06 min rc=-5.684e-02 added 88 -> 7877 cols (27.1s)
+    cg round 7: t=0.68513 phase1=1.270e-06 min rc=-9.458e-03 added 128 -> 8005 cols (27.7s)
+    cg round 8: t=0.68513 phase1=1.270e-06 min rc=-8.703e-03 added 19 -> 8024 cols (28.4s)
+    cg round 9: t=0.68513 phase1=1.270e-06 min rc=-8.349e-03 added 30 -> 8054 cols (29.1s)
+    cg round 10: t=0.68513 phase1=1.270e-06 min rc=-1.894e-02 added 54 -> 8108 cols (29.7s)
+    cg round 11: t=0.68513 phase1=1.270e-06 min rc=-6.531e-03 added 68 -> 8176 cols (30.2s)
+    cg round 12: t=0.68513 phase1=1.270e-06 min rc=-1.409e-03 added 13 -> 8189 cols (30.8s)
+    cg round 13: t=0.68513 phase1=1.270e-06 min rc=-3.670e-03 added 43 -> 8232 cols (31.3s)
+    cg round 14: t=0.68513 phase1=1.270e-06 min rc=-3.003e-03 added 18 -> 8250 cols (31.9s)
+    cg round 15: t=0.68513 phase1=1.270e-06 min rc=-9.948e-03 added 25 -> 8275 cols (32.4s)
+    cg round 16: t=0.68513 phase1=1.270e-06 min rc=-1.702e-02 added 34 -> 8309 cols (32.9s)
+    cg round 17: t=0.68513 phase1=1.270e-06 min rc=-2.751e-03 added 15 -> 8324 cols (33.5s)
+    cg round 18: t=0.68513 phase1=1.270e-06 min rc=-8.727e-03 added 6 -> 8330 cols (34.1s)
+    cg round 19: t=0.68513 phase1=1.270e-06 min rc=-1.325e-02 added 10 -> 8340 cols (34.7s)
+    cg round 20: t=0.68513 phase1=1.270e-06 min rc=-4.503e-03 added 32 -> 8372 cols (35.3s)
+    cg round 21: t=0.68513 phase1=1.270e-06 min rc=-1.664e-02 added 21 -> 8393 cols (35.8s)
+    cg round 22: t=0.68513 phase1=1.270e-06 min rc=-1.571e-03 added 23 -> 8416 cols (36.4s)
+    cg round 23: t=0.68513 phase1=1.270e-06 min rc=-5.172e-03 added 17 -> 8433 cols (36.9s)
+    cg round 24: t=0.68513 phase1=1.270e-06 min rc=-2.410e-02 added 18 -> 8451 cols (37.5s)
+    cg round 25: t=0.68513 phase1=1.270e-06 min rc=-3.063e-02 added 27 -> 8478 cols (38.1s)
+    cg round 26: t=0.68513 phase1=1.270e-06 min rc=-5.354e-03 added 37 -> 8515 cols (38.7s)
+    cg round 27: t=0.68513 phase1=1.270e-06 min rc=-3.854e-04 added 3 -> 8518 cols (39.2s)
+    cg round 28: t=0.68513 phase1=1.270e-06 min rc=-5.118e-03 added 13 -> 8531 cols (39.8s)
+    cg round 29: t=0.68513 phase1=1.270e-06 min rc=-4.043e-03 added 16 -> 8547 cols (40.5s)
+    cg round 30: t=0.68513 phase1=1.270e-06 min rc=-1.377e-02 added 16 -> 8563 cols (41.0s)
+    cg round 31: t=0.68513 phase1=1.270e-06 min rc=-8.031e-04 added 9 -> 8572 cols (41.6s)
+    cg round 32: t=0.68513 phase1=1.270e-06 min rc=-2.675e-04 added 2 -> 8574 cols (42.2s)
+    cg round 33: t=0.68513 phase1=1.270e-06 min rc=-1.549e-02 added 10 -> 8584 cols (42.7s)
+    cg round 34: t=0.68513 phase1=1.270e-06 min rc=-7.345e-03 added 9 -> 8593 cols (43.2s)
+    cg round 35: t=0.68513 phase1=1.270e-06 min rc=-8.132e-03 added 6 -> 8599 cols (43.7s)
+    cg round 36: t=0.68513 phase1=1.270e-06 min rc=-7.976e-04 added 2 -> 8601 cols (44.2s)
+    cg round 37: t=0.68513 phase1=1.270e-06 min rc=-1.106e-02 added 17 -> 8618 cols (44.8s)
+    cg round 38: t=0.68513 phase1=1.270e-06 min rc=-1.229e-02 added 22 -> 8640 cols (45.4s)
+    cg round 39: t=0.68513 phase1=1.270e-06 min rc=0.000e+00 added 0 -> 8640 cols (46.0s)
+  grid=q4     cons=base+dis1+dis2+hank    s=0.600  t*_3x3 in [0.68503,0.68513]  t*_2x2=0.98264  min(s,t)=0.6000  cols=8640 rows=215 solves=104 lp=38.61s total=46.48s  CHECK OK
+    cg round 1: t=0.66349 phase1=3.625e-05 min rc=-1.553e-02 added 167 -> 8807 cols (7.7s)
+    cg round 2: t=0.66349 phase1=3.625e-05 min rc=-2.146e-02 added 56 -> 8863 cols (8.2s)
+    cg round 3: t=0.66349 phase1=3.625e-05 min rc=-1.138e-02 added 38 -> 8901 cols (8.6s)
+    cg round 4: t=0.66349 phase1=3.625e-05 min rc=-1.867e-03 added 12 -> 8913 cols (9.1s)
+    cg round 5: t=0.66349 phase1=3.625e-05 min rc=-5.047e-04 added 24 -> 8937 cols (9.5s)
+    cg round 6: t=0.66349 phase1=3.625e-05 min rc=-7.171e-03 added 105 -> 9042 cols (10.1s)
+    cg round 7: t=0.66349 phase1=3.625e-05 min rc=-5.676e-03 added 64 -> 9106 cols (10.6s)
+    cg round 8: t=0.66349 phase1=3.625e-05 min rc=-6.758e-03 added 18 -> 9124 cols (11.1s)
+    cg round 9: t=0.66349 phase1=3.625e-05 min rc=-3.455e-02 added 24 -> 9148 cols (11.5s)
+    cg round 10: t=0.66349 phase1=3.625e-05 min rc=-7.066e-04 added 10 -> 9158 cols (12.0s)
+    cg round 11: t=0.66349 phase1=3.625e-05 min rc=-9.260e-04 added 31 -> 9189 cols (12.5s)
+    cg round 12: t=0.66349 phase1=3.625e-05 min rc=-2.251e-03 added 30 -> 9219 cols (13.0s)
+    cg round 13: t=0.66349 phase1=3.625e-05 min rc=-1.795e-02 added 47 -> 9266 cols (13.5s)
+    cg round 14: t=0.66349 phase1=3.625e-05 min rc=-1.466e-03 added 8 -> 9274 cols (14.0s)
+    cg round 15: t=0.66349 phase1=3.625e-05 min rc=-2.931e-02 added 9 -> 9283 cols (14.6s)
+    cg round 16: t=0.66349 phase1=3.625e-05 min rc=-3.169e-04 added 11 -> 9294 cols (15.1s)
+    cg round 17: t=0.66349 phase1=3.625e-05 min rc=-4.008e-04 added 5 -> 9299 cols (15.6s)
+    cg round 18: t=0.66349 phase1=3.625e-05 min rc=-2.811e-04 added 6 -> 9305 cols (16.0s)
+    cg round 19: t=0.66349 phase1=3.625e-05 min rc=-7.883e-03 added 36 -> 9341 cols (16.6s)
+    cg round 20: t=0.66349 phase1=3.625e-05 min rc=-3.933e-02 added 97 -> 9438 cols (17.1s)
+    cg round 21: t=0.66349 phase1=3.625e-05 min rc=-6.941e-04 added 6 -> 9444 cols (17.6s)
+    cg round 22: t=0.66349 phase1=3.625e-05 min rc=-4.379e-04 added 3 -> 9447 cols (18.1s)
+    cg round 23: t=0.66349 phase1=3.625e-05 min rc=-1.511e-03 added 1 -> 9448 cols (18.5s)
+    cg round 24: t=0.66349 phase1=3.625e-05 min rc=-4.071e-02 added 15 -> 9463 cols (19.0s)
+    cg round 25: t=0.66349 phase1=3.625e-05 min rc=0.000e+00 added 0 -> 9463 cols (19.6s)
+  grid=q4     cons=base+dis1+dis2+hank    s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99616  min(s,t)=0.6500  cols=9463 rows=215 solves=42 lp=16.58s total=20.09s  CHECK OK
+    cg round 1: t=0.61012 phase1=1.111e-05 min rc=-1.297e-04 added 3 -> 9466 cols (7.8s)
+    cg round 2: t=0.61012 phase1=1.111e-05 min rc=-4.857e-04 added 2 -> 9468 cols (8.2s)
+    cg round 3: t=0.61012 phase1=1.111e-05 min rc=-1.253e-04 added 4 -> 9472 cols (8.7s)
+    cg round 4: t=0.61012 phase1=1.111e-05 min rc=-1.271e-02 added 55 -> 9527 cols (9.2s)
+    cg round 5: t=0.61012 phase1=1.111e-05 min rc=-6.606e-04 added 10 -> 9537 cols (9.6s)
+    cg round 6: t=0.61012 phase1=1.111e-05 min rc=0.000e+00 added 0 -> 9537 cols (10.1s)
+  grid=q4     cons=base+dis1+dis2+hank    s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=9537 rows=215 solves=23 lp=9.04s total=10.54s  CHECK OK
+    cg round 1: t=0.54997 phase1=4.990e-05 min rc=0.000e+00 added 0 -> 9537 cols (7.5s)
+  grid=q4     cons=base+dis1+dis2+hank    s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=9537 rows=215 solves=18 lp=6.8s total=7.89s  CHECK OK
+    cg round 1: t=0.48359 phase1=7.199e-05 min rc=-2.663e-02 added 10 -> 9547 cols (7.4s)
+    cg round 2: t=0.48359 phase1=7.199e-05 min rc=-1.046e-03 added 5 -> 9552 cols (7.8s)
+    cg round 3: t=0.48359 phase1=7.199e-05 min rc=-6.244e-03 added 28 -> 9580 cols (8.3s)
+    cg round 4: t=0.48359 phase1=7.199e-05 min rc=-2.319e-03 added 34 -> 9614 cols (8.7s)
+    cg round 5: t=0.48359 phase1=7.199e-05 min rc=-3.767e-02 added 106 -> 9720 cols (9.3s)
+    cg round 6: t=0.48359 phase1=7.199e-05 min rc=-4.029e-03 added 36 -> 9756 cols (9.9s)
+    cg round 7: t=0.48359 phase1=7.199e-05 min rc=0.000e+00 added 0 -> 9756 cols (10.3s)
+  grid=q4     cons=base+dis1+dis2+hank    s=0.800  t*_3x3 in [0.48349,0.48359]  t*_2x2=0.60000  min(s,t)=0.4835  cols=9756 rows=215 solves=24 lp=9.21s total=10.78s  CHECK OK
+    cg (s=t=0.67500) round 1: phase1=2.520e-02 min rc=-2.402e-03 added 7 -> 9763 cols
+    cg (s=t=0.67500) round 2: phase1=2.520e-02 min rc=0.000e+00 added 0 -> 9763 cols
+    cg (s=t=0.66250) round 1: phase1=7.761e-03 min rc=-3.338e-04 added 5 -> 9768 cols
+    cg (s=t=0.66250) round 2: phase1=7.761e-03 min rc=-6.262e-03 added 1 -> 9769 cols
+    cg (s=t=0.66250) round 3: phase1=7.761e-03 min rc=0.000e+00 added 0 -> 9769 cols
+    cg (s=t=0.65938) round 1: phase1=3.550e-03 min rc=-3.279e-04 added 4 -> 9773 cols
+    cg (s=t=0.65938) round 2: phase1=3.550e-03 min rc=-1.563e-04 added 1 -> 9774 cols
+    cg (s=t=0.65938) round 3: phase1=3.550e-03 min rc=0.000e+00 added 0 -> 9774 cols
+    cg (s=t=0.65781) round 1: phase1=1.466e-03 min rc=-6.709e-03 added 1 -> 9775 cols
+    cg (s=t=0.65781) round 2: phase1=1.466e-03 min rc=0.000e+00 added 0 -> 9775 cols
+    cg (s=t=0.65703) round 1: phase1=4.296e-04 min rc=-1.167e-04 added 3 -> 9778 cols
+    cg (s=t=0.65703) round 2: phase1=4.296e-04 min rc=-4.920e-04 added 3 -> 9781 cols
+    cg (s=t=0.65703) round 3: phase1=4.296e-04 min rc=-6.873e-05 added 7 -> 9788 cols
+    cg (s=t=0.65703) round 4: phase1=4.296e-04 min rc=-1.754e-02 added 16 -> 9804 cols
+    cg (s=t=0.65703) round 5: phase1=4.296e-04 min rc=-3.666e-04 added 2 -> 9806 cols
+    cg (s=t=0.65703) round 6: phase1=4.296e-04 min rc=0.000e+00 added 0 -> 9806 cols
+  grid=q4     cons=base+dis1+dis2+hank    crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=17 total=8.03s
+
+[summary] bound = max over the s-list of min(s, t*_3x3(s))  (2x2 LP on the same grid in brackets)
+  01     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7131 0.65:0.6991 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7264 0.65:0.7042 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7529 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6849 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6849 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7616 0.65:0.7165 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6851 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6850 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+[done] total 363.1s
+
+real	6m3.757s
+user	7m59.214s
+sys	0m1.873s
+
+### (4) pivot-conditional PSD cuts (piv2) on the coarse grids
+[run] grids=['01', 'half', 'rt2', 'h3'] cons=['base+piv2', 'base+dis1+dis2+hank+piv2'] c3=False s=[0.6, 0.65, 0.7, 0.75, 0.8] tol=0.0001 mode=auto
+[pool] grid=01 V+=[0.0, 1.0] c3=False abs-patterns=113 admissible atoms enumerated=318 distinct columns=27 2x2 classes=6 features=16 build 0.0s
+  grid=01     cons=base+piv2              s=0.600  t*_3x3 in [0.71136,0.71146]  t*_2x2=0.90000  min(s,t)=0.6000  cols=27 rows=26 solves=18 lp=0.04s total=0.06s  CHECK OK
+  grid=01     cons=base+piv2              s=0.650  t*_3x3 in [0.69278,0.69288]  t*_2x2=0.97500  min(s,t)=0.6500  cols=27 rows=26 solves=18 lp=0.04s total=0.05s  CHECK OK
+  grid=01     cons=base+piv2              s=0.700  t*_3x3 in [0.65460,0.65470]  t*_2x2=0.90000  min(s,t)=0.6546  cols=27 rows=26 solves=18 lp=0.05s total=0.06s  CHECK OK
+  grid=01     cons=base+piv2              s=0.750  t*_3x3 in [0.57092,0.57102]  t*_2x2=0.75000  min(s,t)=0.5709  cols=27 rows=26 solves=18 lp=0.04s total=0.06s  CHECK OK
+  grid=01     cons=base+piv2              s=0.800  t*_3x3 in [0.47919,0.47929]  t*_2x2=0.60000  min(s,t)=0.4792  cols=27 rows=26 solves=18 lp=0.04s total=0.06s  CHECK OK
+  grid=01     cons=base+piv2              crossing: LP(s, t=s) feasible at s=0.6781250000000001, infeasible at s=0.67890625  (bound s* in [0.6781250000000001, 0.67890625])  solves=6 total=0.02s
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.600  t*_3x3 in [0.68198,0.68208]  t*_2x2=0.90000  min(s,t)=0.6000  cols=27 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.97500  min(s,t)=0.6500  cols=27 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=27 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=27 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.800  t*_3x3 in [0.46573,0.46583]  t*_2x2=0.60000  min(s,t)=0.4657  cols=27 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.02s
+[pool] grid=half V+=[0.0, 0.5, 1.0] c3=False abs-patterns=2138 admissible atoms enumerated=8609 distinct columns=769 2x2 classes=24 features=21 build 0.0s
+  grid=half   cons=base+piv2              s=0.600  t*_3x3 in [0.74799,0.74809]  t*_2x2=0.97022  min(s,t)=0.6000  cols=769 rows=44 solves=18 lp=0.25s total=0.28s  CHECK OK
+  grid=half   cons=base+piv2              s=0.650  t*_3x3 in [0.70596,0.70606]  t*_2x2=0.99300  min(s,t)=0.6500  cols=769 rows=44 solves=18 lp=0.27s total=0.29s  CHECK OK
+  grid=half   cons=base+piv2              s=0.700  t*_3x3 in [0.65460,0.65470]  t*_2x2=0.90000  min(s,t)=0.6546  cols=769 rows=44 solves=18 lp=0.26s total=0.29s  CHECK OK
+  grid=half   cons=base+piv2              s=0.750  t*_3x3 in [0.57092,0.57102]  t*_2x2=0.75000  min(s,t)=0.5709  cols=769 rows=44 solves=18 lp=0.26s total=0.29s  CHECK OK
+  grid=half   cons=base+piv2              s=0.800  t*_3x3 in [0.47919,0.47929]  t*_2x2=0.60000  min(s,t)=0.4792  cols=769 rows=44 solves=18 lp=0.25s total=0.28s  CHECK OK
+  grid=half   cons=base+piv2              crossing: LP(s, t=s) feasible at s=0.6796875, infeasible at s=0.68046875  (bound s* in [0.6796875, 0.68046875])  solves=6 total=0.09s
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.600  t*_3x3 in [0.68472,0.68482]  t*_2x2=0.97022  min(s,t)=0.6000  cols=769 rows=108 solves=18 lp=1.14s total=1.47s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99300  min(s,t)=0.6500  cols=769 rows=108 solves=18 lp=1.12s total=1.44s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=769 rows=108 solves=18 lp=1.11s total=1.45s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=769 rows=108 solves=18 lp=1.29s total=1.62s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.800  t*_3x3 in [0.46573,0.46583]  t*_2x2=0.60000  min(s,t)=0.4657  cols=769 rows=108 solves=18 lp=1.45s total=1.84s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.81s
+[pool] grid=rt2 V+=[0.0, 0.7071, 1.0] c3=False abs-patterns=2138 admissible atoms enumerated=5923 distinct columns=482 2x2 classes=22 features=21 build 0.0s
+  grid=rt2    cons=base+piv2              s=0.600  t*_3x3 in [0.72162,0.72172]  t*_2x2=0.90000  min(s,t)=0.6000  cols=482 rows=44 solves=18 lp=0.18s total=0.21s  CHECK OK
+  grid=rt2    cons=base+piv2              s=0.650  t*_3x3 in [0.69617,0.69627]  t*_2x2=0.97500  min(s,t)=0.6500  cols=482 rows=44 solves=18 lp=0.18s total=0.21s  CHECK OK
+  grid=rt2    cons=base+piv2              s=0.700  t*_3x3 in [0.65460,0.65470]  t*_2x2=0.90000  min(s,t)=0.6546  cols=482 rows=44 solves=18 lp=0.17s total=0.2s  CHECK OK
+  grid=rt2    cons=base+piv2              s=0.750  t*_3x3 in [0.57092,0.57102]  t*_2x2=0.75000  min(s,t)=0.5709  cols=482 rows=44 solves=18 lp=0.18s total=0.2s  CHECK OK
+  grid=rt2    cons=base+piv2              s=0.800  t*_3x3 in [0.47919,0.47929]  t*_2x2=0.60000  min(s,t)=0.4792  cols=482 rows=44 solves=18 lp=0.18s total=0.21s  CHECK OK
+  grid=rt2    cons=base+piv2              crossing: LP(s, t=s) feasible at s=0.6781250000000001, infeasible at s=0.67890625  (bound s* in [0.6781250000000001, 0.67890625])  solves=6 total=0.07s
+  grid=rt2    cons=base+dis1+dis2+hank+piv2 s=0.600  t*_3x3 in [0.68198,0.68208]  t*_2x2=0.90000  min(s,t)=0.6000  cols=482 rows=106 solves=18 lp=0.35s total=0.4s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.97500  min(s,t)=0.6500  cols=482 rows=106 solves=18 lp=0.36s total=0.41s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=482 rows=106 solves=18 lp=0.38s total=0.42s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=482 rows=106 solves=18 lp=0.35s total=0.4s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank+piv2 s=0.800  t*_3x3 in [0.46573,0.46583]  t*_2x2=0.60000  min(s,t)=0.4657  cols=482 rows=106 solves=18 lp=0.39s total=0.43s  CHECK OK
+  grid=rt2    cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.14s
+[pool] grid=h3 V+=[0.0, 0.5, 0.866, 1.0] c3=False abs-patterns=18778 admissible atoms enumerated=59760 distinct columns=6943 2x2 classes=62 features=26 build 0.4s
+  grid=h3     cons=base+piv2              s=0.600  t*_3x3 in [0.74799,0.74809]  t*_2x2=0.97083  min(s,t)=0.6000  cols=6943 rows=62 solves=18 lp=4.63s total=5.44s  CHECK OK
+  grid=h3     cons=base+piv2              s=0.650  t*_3x3 in [0.70596,0.70606]  t*_2x2=0.99425  min(s,t)=0.6500  cols=6943 rows=62 solves=18 lp=4.36s total=5.15s  CHECK OK
+  grid=h3     cons=base+piv2              s=0.700  t*_3x3 in [0.65460,0.65470]  t*_2x2=0.90000  min(s,t)=0.6546  cols=6943 rows=62 solves=18 lp=4.43s total=5.3s  CHECK OK
+  grid=h3     cons=base+piv2              s=0.750  t*_3x3 in [0.57092,0.57102]  t*_2x2=0.75000  min(s,t)=0.5709  cols=6943 rows=62 solves=18 lp=4.4s total=5.43s  CHECK OK
+  grid=h3     cons=base+piv2              s=0.800  t*_3x3 in [0.47919,0.47929]  t*_2x2=0.60000  min(s,t)=0.4792  cols=6943 rows=62 solves=18 lp=4.71s total=5.62s  CHECK OK
+  grid=h3     cons=base+piv2              crossing: LP(s, t=s) feasible at s=0.6796875, infeasible at s=0.68046875  (bound s* in [0.6796875, 0.68046875])  solves=6 total=2.02s
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.600  t*_3x3 in [0.68472,0.68482]  t*_2x2=0.97083  min(s,t)=0.6000  cols=6943 rows=166 solves=18 lp=9.12s total=10.74s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99425  min(s,t)=0.6500  cols=6943 rows=166 solves=18 lp=8.32s total=10.29s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=6943 rows=166 solves=18 lp=8.26s total=9.74s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=6943 rows=166 solves=18 lp=7.81s total=9.37s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.800  t*_3x3 in [0.46573,0.46583]  t*_2x2=0.60000  min(s,t)=0.4657  cols=6943 rows=166 solves=18 lp=7.42s total=8.52s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=2.98s
+
+[summary] bound = max over the s-list of min(s, t*_3x3(s))  (2x2 LP on the same grid in brackets)
+  01     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7131 0.65:0.6991 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7264 0.65:0.7042 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7529 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6849 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6849 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7616 0.65:0.7165 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6851 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6850 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6781250000000001, 0.67890625]
+      t*(s): 0.60:0.7114 0.65:0.6928 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6796875, 0.68046875]
+      t*(s): 0.60:0.7480 0.65:0.7060 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6781250000000001, 0.67890625]
+      t*(s): 0.60:0.7216 0.65:0.6962 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6796875, 0.68046875]
+      t*(s): 0.60:0.7480 0.65:0.7060 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+[done] total 95.3s
+
+real	1m35.844s
+user	2m4.308s
+sys	0m1.716s
+
+### (5) optional |det M| <= 1 (--c3; NOT implied by the hypotheses), coarse grids
+[run] grids=['01', 'half', 'h3'] cons=['base', 'base+dis1+dis2+hank+piv2'] c3=True s=[0.65, 0.7, 0.75] tol=0.0001 mode=auto
+[pool] grid=01 V+=[0.0, 1.0] c3=True abs-patterns=113 admissible atoms enumerated=314 distinct columns=26 2x2 classes=6 features=16 build 0.0s
+  grid=01     cons=base                   s=0.650  t*_3x3 in [0.69910,0.69920]  t*_2x2=0.97500  min(s,t)=0.6500  cols=26 rows=9 solves=18 lp=0.03s total=0.05s  CHECK OK
+  grid=01     cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=26 rows=9 solves=18 lp=0.04s total=0.05s  CHECK OK
+  grid=01     cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=26 rows=9 solves=18 lp=0.03s total=0.05s  CHECK OK
+  grid=01     cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.02s
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.97500  min(s,t)=0.6500  cols=26 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=26 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=26 rows=70 solves=18 lp=0.05s total=0.07s  CHECK OK
+  grid=01     cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.02s
+[pool] grid=half V+=[0.0, 0.5, 1.0] c3=True abs-patterns=2138 admissible atoms enumerated=8471 distinct columns=752 2x2 classes=24 features=21 build 0.0s
+  grid=half   cons=base                   s=0.650  t*_3x3 in [0.71310,0.71320]  t*_2x2=0.99300  min(s,t)=0.6500  cols=752 rows=10 solves=18 lp=0.12s total=0.14s  CHECK OK
+  grid=half   cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=752 rows=10 solves=18 lp=0.11s total=0.12s  CHECK OK
+  grid=half   cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=752 rows=10 solves=18 lp=0.1s total=0.12s  CHECK OK
+  grid=half   cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.04s
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99300  min(s,t)=0.6500  cols=752 rows=108 solves=18 lp=1.0s total=1.31s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=752 rows=108 solves=18 lp=1.09s total=1.39s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=752 rows=108 solves=18 lp=1.14s total=1.46s  CHECK OK
+  grid=half   cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=0.5s
+[pool] grid=h3 V+=[0.0, 0.5, 0.866, 1.0] c3=True abs-patterns=18778 admissible atoms enumerated=58519 distinct columns=6774 2x2 classes=62 features=26 build 0.4s
+  grid=h3     cons=base                   s=0.650  t*_3x3 in [0.71310,0.71320]  t*_2x2=0.99425  min(s,t)=0.6500  cols=6774 rows=11 solves=18 lp=1.68s total=1.89s  CHECK OK
+  grid=h3     cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=6774 rows=11 solves=18 lp=1.66s total=1.83s  CHECK OK
+  grid=h3     cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=6774 rows=11 solves=18 lp=1.68s total=1.9s  CHECK OK
+  grid=h3     cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.64s
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99425  min(s,t)=0.6500  cols=6774 rows=166 solves=18 lp=8.02s total=9.08s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=6774 rows=166 solves=18 lp=8.04s total=9.34s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=6774 rows=166 solves=18 lp=7.41s total=8.62s  CHECK OK
+  grid=h3     cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=6 total=2.98s
+
+[summary] bound = max over the s-list of min(s, t*_3x3(s))  (2x2 LP on the same grid in brackets)
+  01     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7131 0.65:0.6991 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7264 0.65:0.7042 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7529 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6849 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6849 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7616 0.65:0.7165 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6851 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6850 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6781250000000001, 0.67890625]
+      t*(s): 0.60:0.7114 0.65:0.6928 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6796875, 0.68046875]
+      t*(s): 0.60:0.7480 0.65:0.7060 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6781250000000001, 0.67890625]
+      t*(s): 0.60:0.7216 0.65:0.6962 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6796875, 0.68046875]
+      t*(s): 0.60:0.7480 0.65:0.7060 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base                   c3=True  bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.65:0.6991 0.70:0.6591 0.75:0.5781
+      2x2 : 0.65:0.9750 0.70:0.9000 0.75:0.7500
+  01     base+dis1+dis2+hank+piv2 c3=True  bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.65:0.6634 0.70:0.6100 0.75:0.5499
+      2x2 : 0.65:0.9750 0.70:0.9000 0.75:0.7500
+  half   base                   c3=True  bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.65:0.7131 0.70:0.6591 0.75:0.5781
+      2x2 : 0.65:0.9930 0.70:0.9000 0.75:0.7500
+  half   base+dis1+dis2+hank+piv2 c3=True  bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.65:0.6634 0.70:0.6100 0.75:0.5499
+      2x2 : 0.65:0.9930 0.70:0.9000 0.75:0.7500
+  h3     base                   c3=True  bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.65:0.7131 0.70:0.6591 0.75:0.5781
+      2x2 : 0.65:0.9943 0.70:0.9000 0.75:0.7500
+  h3     base+dis1+dis2+hank+piv2 c3=True  bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.65:0.6634 0.70:0.6100 0.75:0.5499
+      2x2 : 0.65:0.9943 0.70:0.9000 0.75:0.7500
+[done] total 42.4s
+
+real	0m42.810s
+user	1m1.119s
+sys	0m2.541s
+
+### (6) 11-value grid q4h3, column generation over the in-memory pool
+[run] grids=['q4h3'] cons=['base', 'base+dis1+dis2+hank+piv2'] c3=False s=[0.65, 0.7, 0.75] tol=0.0001 mode=cg
+[pool] grid=q4h3 V+=[0.0, 0.25, 0.5, 0.75, 0.866, 1.0] c3=False abs-patterns=451014 admissible atoms enumerated=2164841 distinct columns=467227 2x2 classes=304 features=36 build 21.9s
+  [2x2] grid=q4h3 s=0.650 t*_2x2=0.99809 (2.5s)
+    cg round 1: t=0.71357 phase1=1.830e-05 min rc=-1.423e-01 added 542 -> 3569 cols (0.6s)
+    cg round 2: t=0.71807 phase1=3.086e-05 min rc=-3.908e-02 added 6 -> 3575 cols (1.6s)
+    cg round 3: t=0.71984 phase1=4.203e-05 min rc=-1.104e-02 added 1 -> 3576 cols (2.5s)
+    cg round 4: t=0.71984 phase1=4.203e-05 min rc=0.000e+00 added 0 -> 3576 cols (2.5s)
+  grid=q4h3   cons=base                   s=0.650  t*_3x3 in [0.71974,0.71984]  t*_2x2=0.99809  min(s,t)=0.6500  cols=3576 rows=13 solves=53 lp=2.13s total=2.58s  CHECK OK
+  [2x2] grid=q4h3 s=0.700 t*_2x2=0.90000 (2.6s)
+    cg round 1: t=0.65919 phase1=1.378e-05 min rc=-8.936e-02 added 15 -> 3591 cols (0.9s)
+    cg round 2: t=0.65919 phase1=1.378e-05 min rc=0.000e+00 added 0 -> 3591 cols (0.9s)
+  grid=q4h3   cons=base                   s=0.700  t*_3x3 in [0.65909,0.65919]  t*_2x2=0.90000  min(s,t)=0.6591  cols=3591 rows=13 solves=19 lp=0.83s total=0.99s  CHECK OK
+  [2x2] grid=q4h3 s=0.750 t*_2x2=0.75000 (2.4s)
+    cg round 1: t=0.57816 phase1=2.494e-05 min rc=0.000e+00 added 0 -> 3591 cols (0.9s)
+  grid=q4h3   cons=base                   s=0.750  t*_3x3 in [0.57806,0.57816]  t*_2x2=0.75000  min(s,t)=0.5781  cols=3591 rows=13 solves=18 lp=0.79s total=0.92s  CHECK OK
+    cg (s=t=0.68750) round 1: phase1=5.483e-03 min rc=0.000e+00 added 0 -> 3591 cols
+    cg (s=t=0.68437) round 1: phase1=6.720e-04 min rc=0.000e+00 added 0 -> 3591 cols
+  grid=q4h3   cons=base                   crossing: LP(s, t=s) feasible at s=0.68359375, infeasible at s=0.684375  (bound s* in [0.68359375, 0.684375])  solves=6 total=0.38s
+    cg round 1: t=0.66349 phase1=3.625e-05 min rc=-9.943e-02 added 2000 -> 5027 cols (5.9s)
+    cg round 2: t=0.66349 phase1=3.625e-05 min rc=-1.163e-01 added 2000 -> 7027 cols (6.6s)
+    cg round 3: t=0.66349 phase1=3.625e-05 min rc=-4.334e-02 added 179 -> 7206 cols (7.4s)
+    cg round 4: t=0.66349 phase1=3.625e-05 min rc=-6.655e-02 added 1872 -> 9078 cols (8.4s)
+    cg round 5: t=0.66349 phase1=3.625e-05 min rc=-3.050e-02 added 73 -> 9151 cols (9.5s)
+    cg round 6: t=0.66349 phase1=3.625e-05 min rc=-2.713e-02 added 111 -> 9262 cols (10.6s)
+    cg round 7: t=0.66349 phase1=3.625e-05 min rc=-4.171e-02 added 112 -> 9374 cols (11.8s)
+    cg round 8: t=0.66349 phase1=3.625e-05 min rc=-1.241e-03 added 40 -> 9414 cols (12.9s)
+    cg round 9: t=0.66349 phase1=3.625e-05 min rc=-2.586e-02 added 168 -> 9582 cols (14.3s)
+    cg round 10: t=0.66349 phase1=3.625e-05 min rc=-1.130e-02 added 63 -> 9645 cols (15.6s)
+    cg round 11: t=0.66349 phase1=3.625e-05 min rc=-1.627e-02 added 36 -> 9681 cols (16.8s)
+    cg round 12: t=0.66349 phase1=3.625e-05 min rc=-3.519e-02 added 81 -> 9762 cols (18.1s)
+    cg round 13: t=0.66349 phase1=3.625e-05 min rc=-7.736e-02 added 254 -> 10016 cols (19.3s)
+    cg round 14: t=0.66349 phase1=3.625e-05 min rc=-2.442e-02 added 39 -> 10055 cols (20.5s)
+    cg round 15: t=0.66349 phase1=3.625e-05 min rc=-4.535e-02 added 205 -> 10260 cols (21.8s)
+    cg round 16: t=0.66349 phase1=3.625e-05 min rc=-1.396e-02 added 12 -> 10272 cols (23.1s)
+    cg round 17: t=0.66349 phase1=3.625e-05 min rc=-2.026e-02 added 21 -> 10293 cols (24.4s)
+    cg round 18: t=0.66349 phase1=3.625e-05 min rc=-2.198e-03 added 15 -> 10308 cols (25.6s)
+    cg round 19: t=0.66349 phase1=3.625e-05 min rc=-2.091e-03 added 7 -> 10315 cols (26.9s)
+    cg round 20: t=0.66349 phase1=3.625e-05 min rc=-3.527e-03 added 9 -> 10324 cols (28.2s)
+    cg round 21: t=0.66349 phase1=3.625e-05 min rc=-2.478e-03 added 25 -> 10349 cols (29.5s)
+    cg round 22: t=0.66349 phase1=3.625e-05 min rc=-1.338e-01 added 538 -> 10887 cols (30.9s)
+    cg round 23: t=0.66349 phase1=3.625e-05 min rc=-1.913e-02 added 22 -> 10909 cols (32.3s)
+    cg round 24: t=0.66349 phase1=3.625e-05 min rc=-5.451e-02 added 35 -> 10944 cols (33.6s)
+    cg round 25: t=0.66349 phase1=3.625e-05 min rc=-1.950e-02 added 18 -> 10962 cols (34.9s)
+    cg round 26: t=0.66349 phase1=3.625e-05 min rc=-2.371e-03 added 5 -> 10967 cols (36.1s)
+    cg round 27: t=0.66349 phase1=3.625e-05 min rc=-2.075e-03 added 24 -> 10991 cols (37.4s)
+    cg round 28: t=0.66349 phase1=3.625e-05 min rc=-6.210e-02 added 48 -> 11039 cols (38.7s)
+    cg round 29: t=0.66349 phase1=3.625e-05 min rc=-1.396e-02 added 13 -> 11052 cols (40.0s)
+    cg round 30: t=0.66349 phase1=3.625e-05 min rc=-1.380e-02 added 19 -> 11071 cols (41.3s)
+    cg round 31: t=0.66349 phase1=3.625e-05 min rc=-4.009e-03 added 36 -> 11107 cols (42.7s)
+    cg round 32: t=0.66349 phase1=3.625e-05 min rc=-1.197e-03 added 10 -> 11117 cols (44.1s)
+    cg round 33: t=0.66349 phase1=3.625e-05 min rc=-1.093e-03 added 23 -> 11140 cols (45.4s)
+    cg round 34: t=0.66349 phase1=3.625e-05 min rc=-1.947e-03 added 23 -> 11163 cols (46.8s)
+    cg round 35: t=0.66349 phase1=3.625e-05 min rc=-5.272e-03 added 12 -> 11175 cols (48.1s)
+    cg round 36: t=0.66349 phase1=3.625e-05 min rc=-5.606e-03 added 11 -> 11186 cols (49.5s)
+    cg round 37: t=0.66349 phase1=3.625e-05 min rc=-8.033e-03 added 73 -> 11259 cols (50.9s)
+    cg round 38: t=0.66349 phase1=3.625e-05 min rc=-1.700e-03 added 12 -> 11271 cols (52.2s)
+    cg round 39: t=0.66349 phase1=3.625e-05 min rc=-3.295e-05 added 1 -> 11272 cols (53.5s)
+    cg round 40: t=0.66349 phase1=3.625e-05 min rc=-3.170e-02 added 49 -> 11321 cols (54.9s)
+    cg round 41: t=0.66349 phase1=3.625e-05 min rc=-1.647e-03 added 14 -> 11335 cols (56.3s)
+    cg round 42: t=0.66349 phase1=3.625e-05 min rc=-1.232e-04 added 4 -> 11339 cols (57.7s)
+    cg round 43: t=0.66349 phase1=3.625e-05 min rc=-6.218e-02 added 10 -> 11349 cols (59.1s)
+    cg round 44: t=0.66349 phase1=3.625e-05 min rc=-5.207e-03 added 8 -> 11357 cols (60.5s)
+    cg round 45: t=0.66349 phase1=3.625e-05 min rc=-6.007e-03 added 25 -> 11382 cols (62.0s)
+    cg round 46: t=0.66349 phase1=3.625e-05 min rc=-6.643e-04 added 8 -> 11390 cols (63.3s)
+    cg round 47: t=0.66349 phase1=3.625e-05 min rc=-4.156e-03 added 15 -> 11405 cols (64.6s)
+    cg round 48: t=0.66349 phase1=3.625e-05 min rc=-6.961e-03 added 10 -> 11415 cols (66.0s)
+    cg round 49: t=0.66349 phase1=3.625e-05 min rc=-3.021e-02 added 9 -> 11424 cols (67.4s)
+    cg round 50: t=0.66349 phase1=3.625e-05 min rc=-5.482e-03 added 13 -> 11437 cols (68.8s)
+    cg round 51: t=0.66349 phase1=3.625e-05 min rc=-4.793e-03 added 15 -> 11452 cols (70.1s)
+    cg round 52: t=0.66349 phase1=3.625e-05 min rc=-9.962e-03 added 4 -> 11456 cols (71.4s)
+    cg round 53: t=0.66349 phase1=3.625e-05 min rc=-1.741e-02 added 5 -> 11461 cols (72.7s)
+    cg round 54: t=0.66349 phase1=3.625e-05 min rc=-5.811e-02 added 21 -> 11482 cols (74.0s)
+    cg round 55: t=0.66349 phase1=3.625e-05 min rc=-4.685e-02 added 12 -> 11494 cols (75.4s)
+    cg round 56: t=0.66349 phase1=3.625e-05 min rc=-7.573e-04 added 3 -> 11497 cols (77.0s)
+    cg round 57: t=0.66349 phase1=3.625e-05 min rc=-3.964e-03 added 4 -> 11501 cols (78.3s)
+    cg round 58: t=0.66349 phase1=3.625e-05 min rc=-1.345e-02 added 12 -> 11513 cols (79.5s)
+    cg round 59: t=0.66349 phase1=3.625e-05 min rc=-7.926e-02 added 142 -> 11655 cols (81.1s)
+    cg round 60: t=0.66349 phase1=3.625e-05 min rc=-4.623e-03 added 4 -> 11659 cols (82.5s)
+    cg round 61: t=0.66349 phase1=3.625e-05 min rc=-1.404e-03 added 15 -> 11674 cols (83.7s)
+    cg round 62: t=0.66349 phase1=3.625e-05 min rc=-2.343e-03 added 15 -> 11689 cols (85.0s)
+    cg round 63: t=0.66349 phase1=3.625e-05 min rc=-4.698e-02 added 19 -> 11708 cols (86.6s)
+    cg round 64: t=0.66349 phase1=3.625e-05 min rc=-2.351e-03 added 20 -> 11728 cols (88.1s)
+    cg round 65: t=0.66349 phase1=3.625e-05 min rc=-6.663e-03 added 16 -> 11744 cols (89.7s)
+    cg round 66: t=0.66349 phase1=3.625e-05 min rc=-1.168e-02 added 15 -> 11759 cols (91.2s)
+    cg round 67: t=0.66349 phase1=3.625e-05 min rc=-1.064e-03 added 4 -> 11763 cols (92.5s)
+    cg round 68: t=0.66349 phase1=3.625e-05 min rc=-1.058e-03 added 6 -> 11769 cols (93.9s)
+    cg round 69: t=0.66349 phase1=3.625e-05 min rc=-5.426e-02 added 127 -> 11896 cols (95.5s)
+    cg round 70: t=0.66349 phase1=3.625e-05 min rc=-2.063e-02 added 69 -> 11965 cols (97.0s)
+    cg round 71: t=0.66349 phase1=3.625e-05 min rc=-1.019e-03 added 5 -> 11970 cols (98.3s)
+    cg round 72: t=0.66349 phase1=3.625e-05 min rc=-2.184e-02 added 33 -> 12003 cols (99.6s)
+    cg round 73: t=0.66349 phase1=3.625e-05 min rc=-5.710e-04 added 2 -> 12005 cols (101.0s)
+    cg round 74: t=0.66349 phase1=3.625e-05 min rc=-9.864e-02 added 34 -> 12039 cols (102.5s)
+    cg round 75: t=0.66349 phase1=3.625e-05 min rc=-4.810e-03 added 68 -> 12107 cols (104.0s)
+    cg round 76: t=0.66349 phase1=3.625e-05 min rc=0.000e+00 added 0 -> 12107 cols (105.4s)
+  grid=q4h3   cons=base+dis1+dis2+hank+piv2 s=0.650  t*_3x3 in [0.66339,0.66349]  t*_2x2=0.99809  min(s,t)=0.6500  cols=12107 rows=448 solves=93 lp=85.88s total=106.8s  CHECK OK
+    cg round 1: t=0.61012 phase1=1.111e-05 min rc=-4.173e-02 added 138 -> 12245 cols (23.9s)
+    cg round 2: t=0.61012 phase1=1.111e-05 min rc=-6.901e-03 added 8 -> 12253 cols (25.3s)
+    cg round 3: t=0.61012 phase1=1.111e-05 min rc=-5.193e-04 added 7 -> 12260 cols (26.8s)
+    cg round 4: t=0.61012 phase1=1.111e-05 min rc=-8.930e-03 added 37 -> 12297 cols (28.3s)
+    cg round 5: t=0.61012 phase1=1.111e-05 min rc=-2.158e-02 added 15 -> 12312 cols (30.0s)
+    cg round 6: t=0.61012 phase1=1.111e-05 min rc=-5.588e-03 added 14 -> 12326 cols (31.4s)
+    cg round 7: t=0.61012 phase1=1.111e-05 min rc=-6.892e-03 added 20 -> 12346 cols (32.9s)
+    cg round 8: t=0.61012 phase1=1.111e-05 min rc=-1.636e-03 added 4 -> 12350 cols (34.4s)
+    cg round 9: t=0.61012 phase1=1.111e-05 min rc=-7.368e-04 added 3 -> 12353 cols (35.8s)
+    cg round 10: t=0.61012 phase1=1.111e-05 min rc=-2.067e-03 added 22 -> 12375 cols (37.5s)
+    cg round 11: t=0.61012 phase1=1.111e-05 min rc=-1.728e-04 added 1 -> 12376 cols (38.8s)
+    cg round 12: t=0.61012 phase1=1.111e-05 min rc=-3.200e-04 added 10 -> 12386 cols (40.4s)
+    cg round 13: t=0.61012 phase1=1.111e-05 min rc=-1.273e-02 added 50 -> 12436 cols (41.8s)
+    cg round 14: t=0.61012 phase1=1.111e-05 min rc=-1.133e-02 added 20 -> 12456 cols (43.3s)
+    cg round 15: t=0.61012 phase1=1.111e-05 min rc=-1.093e-04 added 1 -> 12457 cols (44.7s)
+    cg round 16: t=0.61012 phase1=1.111e-05 min rc=-5.422e-04 added 3 -> 12460 cols (46.0s)
+    cg round 17: t=0.61012 phase1=1.111e-05 min rc=-2.065e-02 added 125 -> 12585 cols (47.8s)
+    cg round 18: t=0.61012 phase1=1.111e-05 min rc=-7.714e-03 added 15 -> 12600 cols (49.3s)
+    cg round 19: t=0.61012 phase1=1.111e-05 min rc=-1.114e-02 added 29 -> 12629 cols (50.8s)
+    cg round 20: t=0.61012 phase1=1.111e-05 min rc=-1.710e-02 added 24 -> 12653 cols (52.3s)
+    cg round 21: t=0.61012 phase1=1.111e-05 min rc=-9.225e-03 added 8 -> 12661 cols (53.8s)
+    cg round 22: t=0.61012 phase1=1.111e-05 min rc=-5.680e-05 added 1 -> 12662 cols (55.2s)
+    cg round 23: t=0.61012 phase1=1.111e-05 min rc=-2.712e-04 added 8 -> 12670 cols (56.8s)
+    cg round 24: t=0.61012 phase1=1.111e-05 min rc=-2.046e-03 added 8 -> 12678 cols (58.2s)
+    cg round 25: t=0.61012 phase1=1.111e-05 min rc=-1.572e-04 added 4 -> 12682 cols (59.7s)
+    cg round 26: t=0.61012 phase1=1.111e-05 min rc=-1.022e-02 added 99 -> 12781 cols (61.4s)
+    cg round 27: t=0.61012 phase1=1.111e-05 min rc=-1.358e-02 added 15 -> 12796 cols (62.9s)
+    cg round 28: t=0.61012 phase1=1.111e-05 min rc=-4.303e-03 added 5 -> 12801 cols (64.3s)
+    cg round 29: t=0.61012 phase1=1.111e-05 min rc=-2.897e-03 added 8 -> 12809 cols (65.7s)
+    cg round 30: t=0.61012 phase1=1.111e-05 min rc=-2.375e-03 added 5 -> 12814 cols (67.3s)
+    cg round 31: t=0.61012 phase1=1.111e-05 min rc=-3.610e-04 added 3 -> 12817 cols (68.6s)
+    cg round 32: t=0.61012 phase1=1.111e-05 min rc=-1.661e-03 added 6 -> 12823 cols (70.1s)
+    cg round 33: t=0.61012 phase1=1.111e-05 min rc=-2.670e-02 added 83 -> 12906 cols (71.8s)
+    cg round 34: t=0.61012 phase1=1.111e-05 min rc=-1.288e-04 added 8 -> 12914 cols (73.2s)
+    cg round 35: t=0.61012 phase1=1.111e-05 min rc=-5.379e-04 added 5 -> 12919 cols (74.5s)
+    cg round 36: t=0.61012 phase1=1.111e-05 min rc=-6.165e-04 added 4 -> 12923 cols (75.8s)
+    cg round 37: t=0.61012 phase1=1.111e-05 min rc=0.000e+00 added 0 -> 12923 cols (77.2s)
+  grid=q4h3   cons=base+dis1+dis2+hank+piv2 s=0.700  t*_3x3 in [0.61002,0.61012]  t*_2x2=0.90000  min(s,t)=0.6100  cols=12923 rows=448 solves=54 lp=65.54s total=78.32s  CHECK OK
+    cg round 1: t=0.54997 phase1=4.990e-05 min rc=-1.772e-03 added 6 -> 12929 cols (24.9s)
+    cg round 2: t=0.54997 phase1=4.990e-05 min rc=-1.211e-02 added 16 -> 12945 cols (26.2s)
+    cg round 3: t=0.54997 phase1=4.990e-05 min rc=-1.219e-02 added 35 -> 12980 cols (27.8s)
+    cg round 4: t=0.54997 phase1=4.990e-05 min rc=-1.062e-02 added 2 -> 12982 cols (29.2s)
+    cg round 5: t=0.54997 phase1=4.990e-05 min rc=-3.631e-03 added 6 -> 12988 cols (30.6s)
+    cg round 6: t=0.54997 phase1=4.990e-05 min rc=-1.398e-02 added 5 -> 12993 cols (31.9s)
+    cg round 7: t=0.54997 phase1=4.990e-05 min rc=-2.564e-02 added 13 -> 13006 cols (33.3s)
+    cg round 8: t=0.54997 phase1=4.990e-05 min rc=-3.821e-03 added 15 -> 13021 cols (34.8s)
+    cg round 9: t=0.54997 phase1=4.990e-05 min rc=-3.960e-03 added 4 -> 13025 cols (36.1s)
+    cg round 10: t=0.54997 phase1=4.990e-05 min rc=-2.345e-02 added 8 -> 13033 cols (37.5s)
+    cg round 11: t=0.54997 phase1=4.990e-05 min rc=0.000e+00 added 0 -> 13033 cols (38.7s)
+  grid=q4h3   cons=base+dis1+dis2+hank+piv2 s=0.750  t*_3x3 in [0.54987,0.54997]  t*_2x2=0.75000  min(s,t)=0.5499  cols=13033 rows=448 solves=28 lp=35.52s total=39.77s  CHECK OK
+    cg (s=t=0.67500) round 1: phase1=2.520e-02 min rc=-6.636e-04 added 4 -> 13037 cols
+    cg (s=t=0.67500) round 2: phase1=2.520e-02 min rc=-7.261e-03 added 7 -> 13044 cols
+    cg (s=t=0.67500) round 3: phase1=2.520e-02 min rc=-1.684e-02 added 183 -> 13227 cols
+    cg (s=t=0.67500) round 4: phase1=2.520e-02 min rc=-4.192e-04 added 3 -> 13230 cols
+    cg (s=t=0.67500) round 5: phase1=2.520e-02 min rc=0.000e+00 added 0 -> 13230 cols
+    cg (s=t=0.66250) round 1: phase1=7.761e-03 min rc=-4.177e-03 added 8 -> 13238 cols
+    cg (s=t=0.66250) round 2: phase1=7.761e-03 min rc=-7.195e-03 added 5 -> 13243 cols
+    cg (s=t=0.66250) round 3: phase1=7.761e-03 min rc=-1.228e-02 added 14 -> 13257 cols
+    cg (s=t=0.66250) round 4: phase1=7.761e-03 min rc=-1.724e-03 added 4 -> 13261 cols
+    cg (s=t=0.66250) round 5: phase1=7.761e-03 min rc=0.000e+00 added 0 -> 13261 cols
+    cg (s=t=0.65938) round 1: phase1=3.550e-03 min rc=-2.499e-02 added 15 -> 13276 cols
+    cg (s=t=0.65938) round 2: phase1=3.550e-03 min rc=-2.429e-02 added 18 -> 13294 cols
+    cg (s=t=0.65938) round 3: phase1=3.550e-03 min rc=-2.645e-04 added 2 -> 13296 cols
+    cg (s=t=0.65938) round 4: phase1=3.550e-03 min rc=-1.304e-03 added 5 -> 13301 cols
+    cg (s=t=0.65938) round 5: phase1=3.550e-03 min rc=-3.475e-03 added 13 -> 13314 cols
+    cg (s=t=0.65938) round 6: phase1=3.550e-03 min rc=-4.068e-03 added 17 -> 13331 cols
+    cg (s=t=0.65938) round 7: phase1=3.550e-03 min rc=-2.060e-03 added 4 -> 13335 cols
+    cg (s=t=0.65938) round 8: phase1=3.550e-03 min rc=0.000e+00 added 0 -> 13335 cols
+    cg (s=t=0.65781) round 1: phase1=1.466e-03 min rc=-2.098e-02 added 12 -> 13347 cols
+    cg (s=t=0.65781) round 2: phase1=1.466e-03 min rc=-1.079e-05 added 1 -> 13348 cols
+    cg (s=t=0.65781) round 3: phase1=1.466e-03 min rc=-9.748e-03 added 8 -> 13356 cols
+    cg (s=t=0.65781) round 4: phase1=1.466e-03 min rc=-4.566e-04 added 3 -> 13359 cols
+    cg (s=t=0.65781) round 5: phase1=1.466e-03 min rc=-2.265e-03 added 5 -> 13364 cols
+    cg (s=t=0.65781) round 6: phase1=1.466e-03 min rc=-1.705e-02 added 65 -> 13429 cols
+    cg (s=t=0.65781) round 7: phase1=1.466e-03 min rc=-5.291e-03 added 24 -> 13453 cols
+    cg (s=t=0.65781) round 8: phase1=1.466e-03 min rc=-3.414e-04 added 2 -> 13455 cols
+    cg (s=t=0.65781) round 9: phase1=1.466e-03 min rc=-6.999e-03 added 21 -> 13476 cols
+    cg (s=t=0.65781) round 10: phase1=1.466e-03 min rc=-9.954e-03 added 3 -> 13479 cols
+    cg (s=t=0.65781) round 11: phase1=1.466e-03 min rc=-1.768e-02 added 17 -> 13496 cols
+    cg (s=t=0.65781) round 12: phase1=1.466e-03 min rc=0.000e+00 added 0 -> 13496 cols
+    cg (s=t=0.65703) round 1: phase1=4.296e-04 min rc=-4.886e-03 added 5 -> 13501 cols
+    cg (s=t=0.65703) round 2: phase1=4.296e-04 min rc=-1.276e-02 added 7 -> 13508 cols
+    cg (s=t=0.65703) round 3: phase1=4.296e-04 min rc=-1.105e-02 added 16 -> 13524 cols
+    cg (s=t=0.65703) round 4: phase1=4.296e-04 min rc=-1.060e-02 added 14 -> 13538 cols
+    cg (s=t=0.65703) round 5: phase1=4.296e-04 min rc=-1.093e-02 added 7 -> 13545 cols
+    cg (s=t=0.65703) round 6: phase1=4.296e-04 min rc=-2.121e-03 added 4 -> 13549 cols
+    cg (s=t=0.65703) round 7: phase1=4.296e-04 min rc=-1.384e-03 added 7 -> 13556 cols
+    cg (s=t=0.65703) round 8: phase1=4.296e-04 min rc=-8.758e-03 added 2 -> 13558 cols
+    cg (s=t=0.65703) round 9: phase1=4.296e-04 min rc=-1.399e-02 added 35 -> 13593 cols
+    cg (s=t=0.65703) round 10: phase1=4.296e-04 min rc=-6.144e-04 added 4 -> 13597 cols
+    cg (s=t=0.65703) round 11: phase1=4.296e-04 min rc=-1.053e-02 added 4 -> 13601 cols
+    cg (s=t=0.65703) round 12: phase1=4.296e-04 min rc=-1.517e-02 added 11 -> 13612 cols
+    cg (s=t=0.65703) round 13: phase1=4.296e-04 min rc=-1.109e-02 added 19 -> 13631 cols
+    cg (s=t=0.65703) round 14: phase1=4.296e-04 min rc=-9.788e-04 added 3 -> 13634 cols
+    cg (s=t=0.65703) round 15: phase1=4.296e-04 min rc=-1.182e-02 added 4 -> 13638 cols
+    cg (s=t=0.65703) round 16: phase1=4.296e-04 min rc=-4.832e-03 added 12 -> 13650 cols
+    cg (s=t=0.65703) round 17: phase1=4.296e-04 min rc=-9.422e-04 added 1 -> 13651 cols
+    cg (s=t=0.65703) round 18: phase1=4.296e-04 min rc=-7.671e-03 added 16 -> 13667 cols
+    cg (s=t=0.65703) round 19: phase1=4.296e-04 min rc=-1.930e-02 added 5 -> 13672 cols
+    cg (s=t=0.65703) round 20: phase1=4.296e-04 min rc=-1.240e-02 added 7 -> 13679 cols
+    cg (s=t=0.65703) round 21: phase1=4.296e-04 min rc=-9.640e-03 added 8 -> 13687 cols
+    cg (s=t=0.65703) round 22: phase1=4.296e-04 min rc=-3.443e-02 added 98 -> 13785 cols
+    cg (s=t=0.65703) round 23: phase1=4.296e-04 min rc=-1.564e-02 added 16 -> 13801 cols
+    cg (s=t=0.65703) round 24: phase1=4.296e-04 min rc=-1.038e-03 added 7 -> 13808 cols
+    cg (s=t=0.65703) round 25: phase1=4.296e-04 min rc=-2.062e-02 added 36 -> 13844 cols
+    cg (s=t=0.65703) round 26: phase1=4.296e-04 min rc=-2.582e-02 added 15 -> 13859 cols
+    cg (s=t=0.65703) round 27: phase1=4.296e-04 min rc=-1.432e-02 added 13 -> 13872 cols
+    cg (s=t=0.65703) round 28: phase1=4.296e-04 min rc=-2.532e-03 added 6 -> 13878 cols
+    cg (s=t=0.65703) round 29: phase1=4.296e-04 min rc=-5.670e-03 added 15 -> 13893 cols
+    cg (s=t=0.65703) round 30: phase1=4.296e-04 min rc=-1.365e-03 added 3 -> 13896 cols
+    cg (s=t=0.65703) round 31: phase1=4.296e-04 min rc=-1.472e-02 added 14 -> 13910 cols
+    cg (s=t=0.65703) round 32: phase1=4.296e-04 min rc=-1.998e-04 added 1 -> 13911 cols
+    cg (s=t=0.65703) round 33: phase1=4.296e-04 min rc=-1.272e-02 added 9 -> 13920 cols
+    cg (s=t=0.65703) round 34: phase1=4.296e-04 min rc=-1.467e-03 added 1 -> 13921 cols
+    cg (s=t=0.65703) round 35: phase1=4.296e-04 min rc=-1.081e-02 added 26 -> 13947 cols
+    cg (s=t=0.65703) round 36: phase1=4.296e-04 min rc=-6.902e-03 added 6 -> 13953 cols
+    cg (s=t=0.65703) round 37: phase1=4.296e-04 min rc=0.000e+00 added 0 -> 13953 cols
+  grid=q4h3   cons=base+dis1+dis2+hank+piv2 crossing: LP(s, t=s) feasible at s=0.65625, infeasible at s=0.65703125  (bound s* in [0.65625, 0.65703125])  solves=68 total=111.99s
+
+[summary] bound = max over the s-list of min(s, t*_3x3(s))  (2x2 LP on the same grid in brackets)
+  01     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7131 0.65:0.6991 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7264 0.65:0.7042 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6820 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7515 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6847 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7529 0.65:0.7131 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6849 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3rt2  base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6849 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9832 0.65:0.9963 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.60:0.7616 0.65:0.7165 0.70:0.6591 0.75:0.5781 0.80:0.4966
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2         c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.6578125, 0.6585937500000001]
+      t*(s): 0.60:0.6851 0.65:0.6649 0.70:0.6111 0.75:0.5503 0.80:0.4839
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  q4     base+dis1+dis2+hank    c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6850 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4835
+      2x2 : 0.60:0.9826 0.65:0.9962 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6781250000000001, 0.67890625]
+      t*(s): 0.60:0.7114 0.65:0.6928 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6796875, 0.68046875]
+      t*(s): 0.60:0.7480 0.65:0.7060 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  half   base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9702 0.65:0.9930 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6781250000000001, 0.67890625]
+      t*(s): 0.60:0.7216 0.65:0.6962 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  rt2    base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6820 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9000 0.65:0.9750 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+piv2              c3=False bound3x3=0.6546  [2x2: 0.7500] crossing s* in [0.6796875, 0.68046875]
+      t*(s): 0.60:0.7480 0.65:0.7060 0.70:0.6546 0.75:0.5709 0.80:0.4792
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  h3     base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.60:0.6847 0.65:0.6634 0.70:0.6100 0.75:0.5499 0.80:0.4657
+      2x2 : 0.60:0.9708 0.65:0.9943 0.70:0.9000 0.75:0.7500 0.80:0.6000
+  01     base                   c3=True  bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.65:0.6991 0.70:0.6591 0.75:0.5781
+      2x2 : 0.65:0.9750 0.70:0.9000 0.75:0.7500
+  01     base+dis1+dis2+hank+piv2 c3=True  bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.65:0.6634 0.70:0.6100 0.75:0.5499
+      2x2 : 0.65:0.9750 0.70:0.9000 0.75:0.7500
+  half   base                   c3=True  bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.65:0.7131 0.70:0.6591 0.75:0.5781
+      2x2 : 0.65:0.9930 0.70:0.9000 0.75:0.7500
+  half   base+dis1+dis2+hank+piv2 c3=True  bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.65:0.6634 0.70:0.6100 0.75:0.5499
+      2x2 : 0.65:0.9930 0.70:0.9000 0.75:0.7500
+  h3     base                   c3=True  bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.65:0.7131 0.70:0.6591 0.75:0.5781
+      2x2 : 0.65:0.9943 0.70:0.9000 0.75:0.7500
+  h3     base+dis1+dis2+hank+piv2 c3=True  bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.65:0.6634 0.70:0.6100 0.75:0.5499
+      2x2 : 0.65:0.9943 0.70:0.9000 0.75:0.7500
+  q4h3   base                   c3=False bound3x3=0.6591  [2x2: 0.7500] crossing s* in [0.68359375, 0.684375]
+      t*(s): 0.65:0.7197 0.70:0.6591 0.75:0.5781
+      2x2 : 0.65:0.9981 0.70:0.9000 0.75:0.7500
+  q4h3   base+dis1+dis2+hank+piv2 c3=False bound3x3=0.6500  [2x2: 0.7500] crossing s* in [0.65625, 0.65703125]
+      t*(s): 0.65:0.6634 0.70:0.6100 0.75:0.5499
+      2x2 : 0.65:0.9981 0.70:0.9000 0.75:0.7500
+[done] total 371.4s
+
+real	6m11.875s
+user	6m49.491s
+sys	0m12.024s
+### local run finished Fri Dec 18 05:21:37 UTC 2026
+
+### (7) self-test of the final code version (includes the piv2 family in the genuine-matrix check)
+[selftest] feature invariance under G: max deviation 0.00e+00
+[selftest] grid [0.0, 1.0]: full enumeration 19683 atoms -> 27 distinct columns; normalised enumeration -> 27; equal sets: True
+[selftest] OK
+[selftest] feature invariance under G: max deviation 0.00e+00
+[selftest] grid [0.0, 0.5, 1.0]: full enumeration 1953125 atoms -> 769 distinct columns; normalised enumeration -> 769; equal sets: True
+[selftest] OK
+[genuine] iid 0/1, P(1)=0.75     s=0.7479 t_B=0.4192: max |eq row| = 2.20e-04 (IND3), min ub slack = -1.10e-04 (CS3)
+[genuine] band {0,1/2,1}+noise   s=0.5600 t_B=0.3023: max |eq row| = 3.88e-04 (DIS2[11]), min ub slack = -1.96e-04 (CS3)
+[genuine] signed band            s=0.5753 t_B=0.4465: max |eq row| = 1.44e-04 (DIS2[5]), min ub slack = -3.35e-04 (CS3)
+[genuine] 3x3 block pattern      s=0.5313 t_B=0.3880: max |eq row| = 2.90e-04 (D1T2), min ub slack = +3.18e-04 (PIV2_1_0.312)
+[genuine] worst equality deviation 3.88e-04, worst inequality slack -3.35e-04 (sampling error ~ 5e-03, finite-size ~ 1e-02)
+[genuine] OK
+
+real	0m26.728s
+user	0m22.173s
+sys	0m6.330s
+
+# Dec 18 00:45 NY: irregular grid (values chosen away from any known construction)
+# python experiments/cluster/lp3x3_relax.py --grid "vals:0.37,0.61,0.79,0.95" --cons base --crossing
+# (run under a 15-min limit; the base+dis1+dis2+hank run and the second grid did not finish)
+tstar  vals:0.37,0.61,0.79,0.95 base s=0.60 t*=0.76593  s=0.70 t*=0.65909  s=0.75 t*=0.57806  s=0.80 t*=0.49658
+crossing vals:0.37,0.61,0.79,0.95 base s* in [0.68359375, 0.684375]   (same as every other grid)
+# Dec 18 00:49 NY: second irregular grid, base constraints (113 s)
+tstar  vals:0.7071,0.8660,0.9500,0.9900 base s=0.60 t*=0.7264  s=0.70 t*=0.6591  s=0.75 t*=0.5781  s=0.80 t*=0.4966
+crossing vals:0.7071,0.8660,0.9500,0.9900 base s* in [0.68359375, 0.684375]   (same again)
+# Note: t*(s) at s=0.6 depends on the grid (0.7659 vs 0.7264), but the crossing does not: near the
+# crossing the extremal law is supported on 0/1 blocks, which every grid contains. Adding grid
+# points can only raise the value, and none of the grids tried raises it.
+# Dec 18 01:27 NY: irregular grid 0.37,0.61,0.79,0.95 with base+dis1+dis2+hank (40-min local limit
+# reached before the crossing search): t*(0.60) = 0.6820, t*(0.70) = 0.6100, so the crossing lies in
+# (0.60, 0.70), consistent with 0.657 on the other grids.

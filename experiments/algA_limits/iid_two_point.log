@@ -1,0 +1,6 @@
+optimal two-point: a=0.883352 b=0.248700 pi=0.732705  s=0.588270 m=0.580760 n(a)=0.588270 n(-b)=7.7585  value=0.588270
+d=200 S/d^2=0.5846 minN/d^2=0.5274 min/d^2=0.5274 excess/(2d)=2.7  maxminor(60x60 sub)=1.000000
+d=400 S/d^2=0.5886 minN/d^2=0.5485 min/d^2=0.5485 excess/(2d)=9.7  maxminor(60x60 sub)=1.000000
+d=800 S/d^2=0.5883 minN/d^2=0.5554 min/d^2=0.5554 excess/(2d)=22.2  maxminor(60x60 sub)=nan
+d=1600 S/d^2=0.5885 minN/d^2=0.5642 min/d^2=0.5642 excess/(2d)=51.4  maxminor(60x60 sub)=nan
+d=3200 S/d^2=0.5883 minN/d^2=0.5650 min/d^2=0.5650 excess/(2d)=104.1  maxminor(60x60 sub)=nan

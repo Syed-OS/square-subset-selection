@@ -1,0 +1,36 @@
+round 0: LP t=0.33333  true value=0.33333 (S=0.6111, minN=0.3333) |supp|=5 |active|=300
+round 1: LP t=0.33333  true value=0.28481 (S=0.5638, minN=0.2848) |supp|=5 |active|=5
+round 2: LP t=0.35417  true value=0.25634 (S=0.5960, minN=0.2563) |supp|=4 |active|=5
+round 3: LP t=0.37708  true value=0.28542 (S=0.5833, minN=0.2854) |supp|=3 |active|=4
+round 4: LP t=0.39583  true value=0.27083 (S=0.7083, minN=0.2708) |supp|=2 |active|=3
+round 5: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 6: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 7: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 8: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 9: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 10: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 11: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 12: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 13: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 14: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 15: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 16: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 17: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 18: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 19: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 20: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 21: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 22: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 23: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 24: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 25: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 26: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 27: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+round 28: LP t=0.41667  true value=0.29167 (S=0.7083, minN=0.2917) |supp|=2 |active|=2
+round 29: LP t=0.35417  true value=0.29167 (S=0.5833, minN=0.2917) |supp|=2 |active|=2
+best (np.float64(0.3333333333333331), np.float64(0.6111111111111115), np.float64(0.3333333333333331))
+(0, 10) 0.3333
+(8, 24) 0.3333
+(0, 16) 0.1667
+(0, 19) 0.1333
+(0, 24) 0.0333

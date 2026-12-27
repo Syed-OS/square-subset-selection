@@ -1,0 +1,13 @@
+hadamard: limit S/(pr)=0.500000, min N/(pr)=0.500000, all minors of M <= 1.000000
+   p=r=12: S/d^2=0.50000  minN/d^2=0.66667  value/d^2=0.50000
+   p=r=48: S/d^2=0.50000  minN/d^2=0.54167  value/d^2=0.50000
+   p=r=192: S/d^2=0.50000  minN/d^2=0.51042  value/d^2=0.50000
+   p=r=768: S/d^2=0.50000  minN/d^2=0.50260  value/d^2=0.50000
+   blow-up d=12 max minors k=1,2,3: [np.float64(0.707107), np.float64(1.0), 0.0]
+spider: limit S/(pr)=0.666667, min N/(pr)=0.444444, all minors of M <= 1.000000
+   p=r=12: S/d^2=0.66667  minN/d^2=0.54861  value/d^2=0.54861
+   p=r=48: S/d^2=0.66667  minN/d^2=0.47179  value/d^2=0.47179
+   p=r=192: S/d^2=0.66667  minN/d^2=0.45136  value/d^2=0.45136
+   p=r=768: S/d^2=0.66667  minN/d^2=0.44618  value/d^2=0.44618
+   blow-up d=12 max minors k=1,2,3: [np.float64(1.0), np.float64(1.0), 0.0]
+closed form vs explicit pivot (spider d=9): 0.0

@@ -1,0 +1,14 @@
+summed: p=2 r=2 max = 0.000e+00
+summed: p=2 r=3 max = 0.000e+00
+summed: p=3 r=3 max = 0.000e+00
+summed: p=3 r=4 max = -2.558e-13
+summed: p=4 r=4 max = -5.949e-07
+summed: p=4 r=5 max = -1.304e-12
+summed: p=5 r=5 max = -1.677e-11
+sharp: p=2 r=2 max = -1.313e+00
+sharp: p=2 r=3 max = -3.306e+00
+sharp: p=3 r=3 max = -7.500e+00
+sharp: p=3 r=4 max = -inf
+sharp: p=4 r=4 max = -2.481e+01
+sharp: p=4 r=5 max = -3.278e+01
+sharp: p=5 r=5 max = -inf

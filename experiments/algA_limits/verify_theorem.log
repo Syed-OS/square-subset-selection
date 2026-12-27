@@ -1,0 +1,11 @@
+random families: 3000 matrices, failures = 0, max min(S,minN)/pr = 0.7984
+adversarial adv_w2_10.npy (np.True_, True, np.True_, np.float64(0.5468809550996897), np.float64(0.62915627594804))
+adversarial adv_w2_12.npy (np.True_, True, np.True_, np.float64(0.499999999999986), np.float64(0.499999999999986))
+adversarial adv_w2_3.npy (np.True_, True, np.True_, np.float64(0.6736630924171518), np.float64(0.7569502952634308))
+adversarial adv_w2_4.npy (np.True_, True, np.True_, np.float64(0.640295654215673), np.float64(0.7082545955004733))
+adversarial adv_w2_5.npy (np.True_, True, np.True_, np.float64(0.6649692724652039), np.float64(0.7068445944095484))
+adversarial adv_w2_6.npy (np.True_, True, np.True_, np.float64(0.5795346739027313), np.float64(0.6620030987907594))
+adversarial adv_w2_8.npy (np.True_, True, np.True_, np.float64(0.566337429401258), np.float64(0.6562760556876382))
+hadamard 4 (np.True_, True, np.True_, np.float64(0.4999999999999999), np.float64(0.4999999999999999))
+hadamard 8 (np.True_, True, np.True_, np.float64(0.49999999999999994), np.float64(0.49999999999999994))
+hadamard 16 (np.True_, True, np.True_, np.float64(0.49999999999999994), np.float64(0.49999999999999994))

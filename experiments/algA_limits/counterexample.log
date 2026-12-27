@@ -1,0 +1,5 @@
+== PG(m,3) complement designs ==
+m=2 v=13 k=9 lam=6  S/v^2=0.69231  minN/v^2=0.59763 maxN(nonzero)/v^2=0.59763 exactN=101 (/v^2=0.59763)  min(S,minN)-v^2/2=16.5  (p+r)=26  ratio excess/(p+r)=0.63
+m=3 v=40 k=27 lam=18  S/v^2=0.67500  minN/v^2=0.54500 maxN(nonzero)/v^2=0.54500 exactN=872 (/v^2=0.54500)  min(S,minN)-v^2/2=72.0  (p+r)=80  ratio excess/(p+r)=0.90
+m=4 v=121 k=81 lam=54  S/v^2=0.66942  minN/v^2=0.52735 maxN(nonzero)/v^2=0.52735 exactN=7721 (/v^2=0.52735)  min(S,minN)-v^2/2=400.5  (p+r)=242  ratio excess/(p+r)=1.65
+m=5 v=364 k=243 lam=162  S/v^2=0.66758  minN/v^2=0.52146 maxN(nonzero)/v^2=0.52146 exactN=69092 (/v^2=0.52146)  min(S,minN)-v^2/2=2844.0  (p+r)=728  ratio excess/(p+r)=3.91

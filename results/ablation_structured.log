@@ -1,0 +1,15 @@
+Structured frames, d = p = 40, tau = 1.01, 5 frames per family
+  graphic: early-stop outcomes: stopped early; LMV: 0 exchanges
+  leverage: early-stop outcomes: stopped early; LMV: 0 exchanges; 1 exchanges; 2 exchanges
+  rbf: early-stop outcomes: stopped early; LMV: 0 exchanges; 2 exchanges; 4 exchanges; 6 exchanges
+  rank2+1e-3: early-stop outcomes: stopped early; LMV: 0 exchanges
+  rank2+1e-2: early-stop outcomes: stopped early; LMV: 0 exchanges; 1 exchanges; 2 exchanges
+  design+1e-3: early-stop outcomes: stopped early; LMV: 0 exchanges
+                          QR          greedy           QR+LS             LMV             ALG           early          ALG+LS
+     graphic   0.266   0.00s   0.152   0.00s   0.123   0.00s   0.266   0.01s   0.203   0.01s   0.203   0.00s   0.123   0.01s
+    leverage   0.051   0.00s   0.046   0.00s   0.045   0.00s   0.046   0.01s   0.045   0.01s   0.045   0.00s   0.045   0.01s
+         rbf   0.069   0.00s   0.063   0.00s   0.061   0.00s   0.061   0.01s   0.060   0.01s   0.063   0.00s   0.059   0.01s
+  rank2+1e-3   0.493   0.00s   0.072   0.00s   0.493   0.00s   0.493   0.01s   0.493   0.01s   0.493   0.00s   0.493   0.01s
+  rank2+1e-2   0.155   0.00s   0.071   0.00s   0.155   0.00s   0.070   0.01s   0.070   0.01s   0.155   0.00s   0.070   0.01s
+  design+1e-3   0.027   0.00s   0.027   0.00s   0.027   0.00s   0.027   0.01s   0.027   0.01s   0.027   0.00s   0.027   0.01s
+  (entries: mean cost / d(p+1), mean seconds)
